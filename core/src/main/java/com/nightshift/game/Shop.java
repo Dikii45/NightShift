@@ -7,17 +7,10 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 import static com.nightshift.game.MainRoom.*;
-import static com.nightshift.game.Room.tileX;
-import static com.nightshift.game.Room.tileY;
+import static com.nightshift.game.Room.*;
 
 /** The rules of a night shift: the cashier, the customers, the money and the rooms they move between. */
 public class Shop {
-    //размер одной клетки 16 на 16 пикселей
-    public static final int T = 16;
-
-    // все комнаты одного размера
-    public static final int COLS = 24, ROWS = 15;
-
     public static final int SHIFT_START_HOUR = 22, SHIFT_HOURS = 8;   //смена
     private static final float SECONDS_PER_HOUR = 25f;        // 1-час 25 минут
     private static final int MAX_CUSTOMERS = 6;        // более 6 покупателей одновременно
@@ -98,7 +91,7 @@ public class Shop {
         coldRoom = new ColdRoom(art);
         current = mainRoom;
         //создаем игрока
-        player = new Player(art.cashier, tileX(8), tileY(ty(7)));
+        player = new Player(art.cashier, tileX(CASHIER_COL), tileY(ty(CASHIER_ROW)));
     }
 
     // ---------------------------------------------------------------- read-only access for drawing
@@ -154,11 +147,6 @@ public class Shop {
 
     public String getPrompt() {
         return prompt;
-    }
-
-    // переворот Y (работает по типу стека "первый зашел последний вышел") особенности реализации Y
-    public static int ty(int row) {
-        return ROWS - 1 - row;
     }
 
     /** Moves the cashier into another room, standing on the given tile. */
@@ -302,8 +290,9 @@ public class Shop {
             player.dropBox();
         }
 
-        //взаимодействие с ящиком
-        interact(Gdx.input.isKeyJustPressed(Input.Keys.E) || Gdx.input.isKeyJustPressed(Input.Keys.SPACE));
+        //взаимодействие: сначала улучшалка под ногами, если её нет — мебель перед героем
+        boolean use = Gdx.input.isKeyJustPressed(Input.Keys.E) || Gdx.input.isKeyJustPressed(Input.Keys.SPACE);
+        if (!interactUpgrade(use)) interact(use);
 
 
     }
@@ -344,14 +333,21 @@ public class Shop {
         switch (f.getKind()) {
             case CRATE: useCrate(f, use); break;
             case SHELF: useShelf(f, use); break;
-            case COUNTER: useCounter(use); break;
+            case COUNTER: useCounter(f, use); break;
             default: break;
         }
     }
 
-    public boolean interactUpgrade(Upgrade upgrade){
-        if(isPlayerOnUpgrade(upgrade) && Gdx.input.isKeyJustPressed(Input.Keys.E)) return true;
-        return false;
+    /** If the cashier stands on an upgrade spot, shows its prompt and buys it on E; returns false when on no spot. */
+    private boolean interactUpgrade(boolean use) {
+        Upgrade found = null;
+        for (int i = 0; i < current.upgrades.size; i++) {
+            if (isPlayerOnUpgrade(current.upgrades.get(i))) found = current.upgrades.get(i);
+        }
+        if (found == null) return false;
+        // покупка здесь, в логике, а не в рисовании: рисование только показывает, что есть
+        if (use) addUpgrade(found);
+        return true;
     }
 
 
@@ -397,7 +393,12 @@ public class Shop {
         }
     }
 
-    private void useCounter(boolean use) {
+    private void useCounter(Fixture counter, boolean use) {
+        // пробивать можно только из-за прилавка: герой стоит под кассой и смотрит вверх на неё
+        if (!isBehindCounter(counter)) {
+            prompt = "Go behind the counter to ring up";
+            return;
+        }
         Customer c = queue.isEmpty() ? null : queue.first();
         if (c == null || c.getState() != Customer.State.QUEUED) {
             prompt = "Nobody at the register";
@@ -405,6 +406,14 @@ public class Shop {
         }
         prompt = "[E] Ring up " + c.basketSize() + (c.basketSize() == 1 ? " item" : " items") + " - $" + c.total();
         if (use) checkout(c);
+    }
+
+    /** The cashier is in the row right below the counter, within its width, and faces up at it. */
+    private boolean isBehindCounter(Fixture counter) {
+        int feetX = MathUtils.floor(player.getX() / T), feetY = MathUtils.floor((player.getY() + 3) / T);
+        boolean below = feetY == counter.getTy() - 1;
+        boolean underIt = feetX >= counter.getTx() && feetX < counter.getTx() + counter.getW();
+        return below && underIt && player.getDir() == Walker.UP;
     }
 
     private void checkout(Customer c) {
@@ -455,7 +464,7 @@ public class Shop {
             case QUEUED:
                 if (arrived && c.getState() == Customer.State.TO_QUEUE) {
                     c.setState(Customer.State.QUEUED);
-                    c.setDir(Walker.UP);
+                    c.setDir(QUEUE_FACING);
                 }
                 if (c.losePatience(delta)) {
                     lost++;
@@ -506,8 +515,8 @@ public class Shop {
     private void refreshQueue() {
         for (int i = 0; i < queue.size; i++) {
             Customer c = queue.get(i);
-            int row = QUEUE_FIRST_ROW + Math.min(i, QUEUE_SLOTS - 1);
-            route(c, mainRoom, QUEUE_COL, ty(row));
+            int[] slot = QUEUE[Math.min(i, QUEUE.length - 1)];      // лишние стоят в последней клетке
+            route(c, mainRoom, slot[0], ty(slot[1]));
             c.setState(Customer.State.TO_QUEUE);
         }
     }
@@ -561,22 +570,9 @@ public class Shop {
         return false;
      }
 
-    public void addUpgrade(Upgrade upgrade) {
-        int x = 0;
-        int y = 0;
+    private void addUpgrade(Upgrade upgrade) {
         if(upgrade.getKind() == Upgrade.Kind.SHELF){
-            for (Fixture f : mainRoom.getFixtures()) {
-                if (f.getProduct() != upgrade.getProduct() || f.getKind() != Fixture.Kind.SHELF) continue;
-                if (x < f.getTx()) x = f.getTx();
-                if (y < f.getTy()) y = f.getTy();
-
-            }
-            //проверка что куда мы хотим поставить ничего нет(shelf имеет 4)
-            for (int i = x + 4; i < x + 8; i++){
-                if(!mainRoom.walkable(i, y)) return;
-            }
-               mainRoom.shelf(Product.CARROT, x + 4, ty(y));
-
+            addShelf(upgrade);
         } else if (upgrade.getKind() == Upgrade.Kind.COLD_ROOM) {
             openColdRoom(upgrade);
         } else if (upgrade.getKind() == Upgrade.Kind.FRIDGE) {
@@ -590,6 +586,9 @@ public class Shop {
     /** The text at the bottom of the screen while the cashier stands on an upgrade. */
     private String upgradePrompt(Upgrade upgrade) {
         switch (upgrade.getKind()) {
+            case SHELF: return "[E] Extra shelf for " + upgrade.getProduct().getTitle()
+                + " (" + (shelfCount(upgrade.getProduct()) - 1) + "/" + mainRoom.extraShelfSlots(upgrade.getProduct()).length
+                + ") - $" + upgrade.getPrice();
             case COLD_ROOM: return "[E] Open the cold room - $" + upgrade.getPrice();
             case FRIDGE: return "[E] New fridge for " + upgrade.getProduct().getTitle() + " - $" + upgrade.getPrice();
             default: return "[E] Upgrade";
@@ -626,5 +625,40 @@ public class Shop {
         say(player, "New fridge!", GOOD);
     }
 
+    // ---------------------------------------------------------------- extra shelves in the sales floor
+
+    /** How many shelves of this product stand in the sales floor, the first one included. */
+    private int shelfCount(Product product) {
+        int count = 0;
+        for (Fixture f : mainRoom.getFixtures()) {
+            if (f.getKind() == Fixture.Kind.SHELF && f.getProduct() == product) count++;
+        }
+        return count;
+    }
+
+    /** Buys the next (empty) extra shelf for the upgrade's product; after the last one the spot disappears. */
+    private void addShelf(Upgrade upgrade) {
+        Product product = upgrade.getProduct();
+        int[][] slots = mainRoom.extraShelfSlots(product);
+        // сколько уже куплено считаем прямо по полкам на карте: первая полка стоит с самого начала
+        int bought = shelfCount(product) - 1;
+        if (bought >= slots.length) return;
+
+        int col = slots[bought][0], row = slots[bought][1];
+        // проверяем место до оплаты: вдруг там уже что-то стоит
+        for (int tx = col; tx < col + 3; tx++) {
+            if (!mainRoom.walkable(tx, ty(row))) {
+                say(player, "No room for another shelf", BAD);
+                return;
+            }
+        }
+        if (!pay(upgrade)) return;
+
+        mainRoom.shelf(product, col, row, 0);           // новая полка пустая — её нужно заполнить
+        mainRoom.findAccessTiles();
+        say(player, "New shelf! (" + (bought + 1) + "/" + slots.length + ")", GOOD);
+        // купили последнюю — квадратик пропадает
+        if (bought + 1 == slots.length) mainRoom.upgrades.removeValue(upgrade, true);
+    }
 
 }

@@ -84,10 +84,10 @@ public class Fixture {
     }
 
     public float px() {
-        return tx * Shop.T;
+        return tx * Room.T;
     }
 
     public float py() {
-        return ty * Shop.T;
+        return ty * Room.T;
     }
 }

@@ -7,10 +7,18 @@ import com.badlogic.gdx.utils.IntArray;
 
 import java.util.Arrays;
 
-import static com.nightshift.game.Shop.*;
-
 /** One map of the shop: its tiles, the furniture on it and how to walk around it. Who walks here is up to {@link Shop}. */
 public abstract class Room {
+    //размер одной клетки 16 на 16 пикселей
+    public static final int T = 16;
+
+    // все комнаты одного размера: камера в NightShiftGame одна на все комнаты
+    public static final int COLS = 24, ROWS = 15;
+
+    // переворот Y: в MAP ряды считаются сверху вниз, а на экране (и в tx/ty) — снизу вверх
+    public static int ty(int row) {
+        return ROWS - 1 - row;
+    }
 
     private static final int[] DX = {1, -1, 0, 0}, DY = {0, 0, 1, -1};
 
@@ -39,7 +47,7 @@ public abstract class Room {
     }
 
     /** The passage between two rooms is two tiles tall, in the same rows in every room. */
-    public static final int PASSAGE_TOP_ROW = 10, PASSAGE_BOTTOM_ROW = 11;
+    public static final int PASSAGE_TOP_ROW = 9, PASSAGE_BOTTOM_ROW = 10;
 
     protected final Art art;                                         //картинка
     /*Карта
@@ -136,8 +144,12 @@ public abstract class Room {
 
     //ставим полку
     void shelf(Product product, int col, int row) {
+        shelf(product, col, row, 4);        // при создании полки добавляем 4 товара
+    }
+
+    void shelf(Product product, int col, int row, int stock) {
         Fixture f = new Fixture(Fixture.Kind.SHELF, col, ty(row), 3, 1, product, art.shelf);
-        f.addStock(4);        // при создании полки добавляем 4 товара
+        f.addStock(stock);
         add(f);
     }
 

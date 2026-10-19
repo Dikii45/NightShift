@@ -17,7 +17,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. Draws the shop and the HUD. */
 public class NightShiftGame extends ApplicationAdapter {
-    private static final int T = Shop.T;
+    private static final int T = Room.T;
     private static final Color GREEN = Color.valueOf("7bd36b"), YELLOW = Color.valueOf("f2c94c"),
         RED = Color.valueOf("e5533d");
 
@@ -46,7 +46,7 @@ public class NightShiftGame extends ApplicationAdapter {
         batch = new SpriteBatch();
         art = new Art();
         shop = new Shop(art);
-        worldView = new FitViewport(Shop.COLS * T, Shop.ROWS * T);
+        worldView = new FitViewport(Room.COLS * T, Room.ROWS * T);
         hudView = new ScreenViewport();
         font = new BitmapFont();
         font.setUseIntegerPositions(true);
@@ -84,8 +84,8 @@ public class NightShiftGame extends ApplicationAdapter {
     private void drawWorld() {
         Room room = shop.getCurrentRoom();
 
-        for (int ty = 0; ty < Shop.ROWS; ty++) {
-            for (int tx = 0; tx < Shop.COLS; tx++) {
+        for (int ty = 0; ty < Room.ROWS; ty++) {
+            for (int tx = 0; tx < Room.COLS; tx++) {
                 TextureRegion region;
                 switch (room.tile(tx, ty)) {
                     case 'w':
@@ -107,11 +107,12 @@ public class NightShiftGame extends ApplicationAdapter {
         }
 
         //рисуем двери (картинка двери шириной в две клетки, рисуем её у левой клетки "DD")
-        for (int ty = 0; ty < Shop.ROWS; ty++) {
-            for (int tx = 0; tx < Shop.COLS; tx++) {
+        for (int ty = 0; ty < Room.ROWS; ty++) {
+            for (int tx = 0; tx < Room.COLS; tx++) {
                 if (room.tile(tx, ty) == 'D' && room.tile(tx - 1, ty) != 'D') batch.draw(art.door, tx * T, ty * T);
             }
         }
+
         for (Room.Decal decal : room.getDecals()) batch.draw(decal.getRegion(), decal.getX(), decal.getY());
 
         //рисуем квадратики(улучшалки)
@@ -139,8 +140,8 @@ public class NightShiftGame extends ApplicationAdapter {
         for (Walker w : walkers) drawWalker(w);
 
         // шторка из полосок в открытом проходе — поверх персонажей, будто они проходят сквозь неё
-        for (int ty = 0; ty < Shop.ROWS; ty++) {
-            for (int tx = 0; tx < Shop.COLS; tx++) {
+        for (int ty = 0; ty < Room.ROWS; ty++) {
+            for (int tx = 0; tx < Room.COLS; tx++) {
                 if (room.tile(tx, ty) == 'P') batch.draw(art.strips, tx * T, ty * T);
             }
         }
@@ -158,10 +159,8 @@ public class NightShiftGame extends ApplicationAdapter {
 
             if (upgrade.getProduct() != null) batch.draw(icon(upgrade.getProduct()), x + 4, y + 3);
 
-            //проверяем стоит ли герой на улучшении и нажал ли он E
-            if (shop.interactUpgrade(upgrade)) shop.addUpgrade(upgrade);
-
-            if (shop.getMoney() > upgrade.getPrice()) {
+            // мигает, если хватает денег (нажатие E обрабатывает Shop.interactUpgrade)
+            if (shop.getMoney() >= upgrade.getPrice()) {
                 batch.draw(art.hireSpot[frame], x, y);
             } else {
                 batch.draw(art.hireSpot[0], x, y);

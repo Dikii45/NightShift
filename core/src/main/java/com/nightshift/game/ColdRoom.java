@@ -2,8 +2,6 @@ package com.nightshift.game;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
-import static com.nightshift.game.Shop.*;
-
 /** The cold room behind the sales floor: fridges with chilled goods, crates to restock them and upgrades for more fridges. */
 public class ColdRoom extends Room {
 
@@ -14,7 +12,7 @@ public class ColdRoom extends Room {
      * P — проход обратно в торговый зал.
      * */
 
-    // Было принято решение что COLS и ROWS будет одно, при необходимости брать из Shop.
+    // Было принято решение что COLS и ROWS будет одно, они лежат в Room.
 
     private static final String[] MAP = {
         "########################",
@@ -26,9 +24,9 @@ public class ColdRoom extends Room {
         "#......................#",
         "#......................#",
         "#......................#",
-        "#......................#",
         "P......................#",    // P — проход в торговый зал
         "P......................#",
+        "#......................#",
         "#......................#",
         "#......................#",
         "########################",

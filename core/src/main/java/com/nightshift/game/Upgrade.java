@@ -6,11 +6,11 @@ public class Upgrade {
     // COLD_ROOM — открыть холодильную комнату, FRIDGE — поставить холодильник
     public enum Kind { SHELF, COUNTER, HELPER, COLD_ROOM, FRIDGE}
 
-    private int shelfPrice = 35;
+    private int shelfPrice = 2;
     private int counterPrice = 90;
     private int helperPrice = 100;
-    private int coldRoomPrice = 80;
-    private int fridgePrice = 40;
+    private int coldRoomPrice = 2;
+    private int fridgePrice = 2;
 
 
 
@@ -34,11 +34,11 @@ public class Upgrade {
     }
 
     public float px() {
-        return tx * Shop.T;
+        return tx * Room.T;
     }
 
     public float py() {
-        return ty * Shop.T;
+        return ty * Room.T;
     }
 
     public int getShelfPrice(){
