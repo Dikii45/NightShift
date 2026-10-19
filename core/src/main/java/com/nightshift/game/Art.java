@@ -59,6 +59,8 @@ public final class Art implements Disposable {
     public final TextureRegion plus, upgradeSign;
     /** Marks that a glowing square is a delivery order: a little truck in its corner and a sign post next to the row. */
     public final TextureRegion truckBadge, deliverySign;
+    /** The coffee machine in the back room that keeps the cashier awake. */
+    public final TextureRegion coffeeMachine;
     public final TextureRegion[] icons = new TextureRegion[Product.values().length];
     public final TextureRegion[][] cashier, helper;
     public final Array<TextureRegion[][]> customers = new Array<>();
@@ -297,6 +299,25 @@ public final class Art implements Disposable {
             rect(p, "e04a3a", 14, 5, 2, 2);
             rect(p, "f08a24", 17, 5, 2, 2);
             rect(p, "7cc35a", 20, 5, 1, 2);
+        });
+        coffeeMachine = region(16, 32, p -> {
+            // a big coffee machine against the right wall, two tiles tall; its front faces left, into the room
+            rect(p, "1e2124", 2, 0, 14, 32);                      // outline
+            rect(p, "4a4f55", 3, 1, 13, 30);                      // steel body
+            rect(p, "5d646b", 3, 1, 2, 30);                       // front edge catching the light
+            rect(p, "c94a3a", 3, 1, 13, 5);                       // red top
+            rect(p, "6b3e26", 6, 2, 8, 3);                        // bean hopper
+            rect(p, "8a5a3a", 7, 2, 2, 1);
+            rect(p, "9fe0c9", 5, 8, 4, 3);                        // green screen
+            rect(p, "f2c94c", 5, 12, 2, 2);                       // buttons
+            rect(p, "e5533d", 8, 12, 2, 2);
+            rect(p, "2b2f33", 4, 16, 9, 9);                       // dark nook with the spout
+            rect(p, "1e2124", 6, 16, 5, 2);
+            rect(p, "f4f0e8", 6, 20, 5, 5);                       // white cup
+            rect(p, "6b3e26", 7, 20, 3, 1);                       // coffee in it
+            rect(p, "f4f0e8", 4, 21, 2, 2);                       // handle
+            rect(p, "c3cfd4", 4, 25, 9, 1);                       // drip tray
+            rect(p, "2b2f33", 3, 28, 13, 3);                      // base
         });
         truckBadge = region(9, 7, p -> paintTruckIcon(p, 0, 0));
         deliverySign = region(16, 16, p -> {

@@ -17,6 +17,8 @@ public class Shop {
     //машина с товаром: приезжает в 02:00 и ждёт полчаса. clock считает часы от начала смены (22:00), поэтому 02:00 — это 4
     private static final float TRUCK_ARRIVES = (24 + 2 - SHIFT_START_HOUR) % 24, TRUCK_WAIT = 0.5f;
     public static final int TRUCK_CAPACITY = 6;        // сколько коробок помещается в машину
+    private static final int COFFEE_PRICE = 3;         // чашка кофе
+    private static final float YAWN_EVERY = 4f;        // как часто сонный герой зевает (секунды)
 
     // Золотой цвет — для заработанных денег, красный — для плохих новостей, белый — для информации.
     public static final Color GOOD = Color.valueOf("f5d76e"), BAD = Color.valueOf("ff7b6b"), INFO = Color.WHITE;
@@ -91,6 +93,7 @@ public class Shop {
     //промт внизу
     private String prompt = "";
     private float spawnTimer = 2f;      //каждые 2 секунды покупатель
+    private float yawnTimer;            //до следующего зевка сонного героя
 
     public Shop(Art art) {
         this.art = art;
@@ -236,6 +239,7 @@ public class Shop {
 
         clock += delta / SECONDS_PER_HOUR;
         updateTruck();
+        updateEnergy(delta);
         //перемещение героя
         updatePlayer(delta);
 
@@ -267,7 +271,42 @@ public class Shop {
         cargo.addAll(order);
         order.clear();
         truckHere = false;
+        player.restoreEnergy();             // за день герой выспался
         phase = Phase.SHIFT;
+    }
+
+    // ---------------------------------------------------------------- energy and coffee
+
+    /** The cashier gets tired as the night goes on; when sleepy, they mumble now and then. */
+    private void updateEnergy(float delta) {
+        player.tire(delta);
+        if (!player.isSleepy()) {
+            yawnTimer = 0;
+            return;
+        }
+        yawnTimer -= delta;
+        if (yawnTimer <= 0) {
+            say(player, player.getEnergy() == 0 ? "Zzz... need coffee" : "*yawn*", BAD);
+            yawnTimer = YAWN_EVERY;
+        }
+    }
+
+    /** Facing the coffee machine: a cup costs money and wakes the cashier up completely. */
+    private void useCoffee(boolean use) {
+        int energy = Math.round(player.energyShare() * 100);
+        if (player.getEnergy() >= Player.MAX_ENERGY) {
+            prompt = "Coffee machine - you are wide awake";
+            return;
+        }
+        prompt = "[E] Coffee - $" + COFFEE_PRICE + " (energy " + energy + "%)";
+        if (!use) return;
+        if (money < COFFEE_PRICE) {
+            say(player, "Not enough money", BAD);
+            return;
+        }
+        money -= COFFEE_PRICE;
+        player.restoreEnergy();
+        say(player, "-$" + COFFEE_PRICE + " Ahh, coffee!", GOOD);
     }
 
     // ---------------------------------------------------------------- the night truck
@@ -370,9 +409,10 @@ public class Shop {
         if (player.isMoving()) {
             player.face(vx, vy);        //поворот лица
 
-            float nx = player.getX() + vx * Player.SPEED * delta;
+            float speed = Player.SPEED * player.speedFactor();       // сонный герой ходит медленнее
+            float nx = player.getX() + vx * speed * delta;
             if (!blocked(nx, player.getY())) player.setPosition(nx, player.getY());         // проверка блокирует передвижение или нет
-            float ny = player.getY() + vy * Player.SPEED * delta;
+            float ny = player.getY() + vy * speed * delta;
             if (!blocked(player.getX(), ny)) player.setPosition(player.getX(), ny);
         }
         player.animate(delta);
@@ -432,6 +472,7 @@ public class Shop {
         switch (f.getKind()) {
             case RACK: useRack(f, use); break;
             case DOCK: useDock(use); break;
+            case COFFEE: useCoffee(use); break;
             case SHELF: useShelf(f, use); break;
             case COUNTER: useCounter(f, use); break;
             default: break;

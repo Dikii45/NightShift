@@ -243,6 +243,7 @@ public class NightShiftGame extends ApplicationAdapter {
         panel(0, h - 26 * ui, w, 26 * ui);
         text("Night " + shop.getNight() + "    " + shop.timeText(), pad, h - pad, Color.WHITE, Align.left);
         text("$" + shop.getMoney(), w - pad, h - pad, Shop.GOOD, Align.right);
+        drawEnergy(w - pad, h - 26 * ui - pad);
 
         if (shop.getPhase() == Shop.Phase.SHIFT) {
             if (shop.closing()) text("06:00 - closing time, serve the last customers", w / 2, h - pad, Shop.BAD, Align.center);
@@ -279,6 +280,7 @@ public class NightShiftGame extends ApplicationAdapter {
                 "Ring up customers at the register before they lose patience.",
                 "Empty shelves? Take boxes from the warehouse (door in the back room) and restock.",
                 "Order a delivery on the truck squares: it comes next night at 02:00, unload it in 30 minutes.",
+                "Sleepy? Grab a coffee from the machine in the back room ($3).",
                 "",
                 "WASD / arrows - walk     E / Space - use     Q - drop box",
                 "",
@@ -293,6 +295,19 @@ public class NightShiftGame extends ApplicationAdapter {
                 "",
                 "Press ENTER to start the next night");
         }
+    }
+
+    /** The cashier's energy under the money: a bar that turns yellow, then red, as they get sleepy. (right, top) is its corner. */
+    private void drawEnergy(float right, float top) {
+        float share = shop.getPlayer().energyShare();
+        float barW = 60 * ui, barH = 6 * ui, x = right - barW, y = top - barH;
+        panel(x - 64 * ui, y - 5 * ui, barW + 69 * ui, barH + 10 * ui);       // тёмная плашка, чтобы читалось на стене
+        batch.setColor(0.1f, 0.07f, 0.06f, 0.85f);
+        batch.draw(art.pixel, x - ui, y - ui, barW + 2 * ui, barH + 2 * ui);
+        batch.setColor(share > 0.5f ? GREEN : share > Player.SLEEPY ? YELLOW : RED);
+        batch.draw(art.pixel, x, y, barW * share, barH);
+        batch.setColor(Color.WHITE);
+        text("Energy", x - 6 * ui, top + 2 * ui, Color.WHITE, Align.right);
     }
 
     private void overlay(String title, String... lines) {

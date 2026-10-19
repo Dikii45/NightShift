@@ -27,6 +27,8 @@ public class MainRoom extends Room {
     static final int WAREHOUSE_DOOR_COL = 18, WAREHOUSE_DOOR_ROW = 2;
     //дверь в холодильную комнату в правой стене (C на карте), ряды PASSAGE_TOP_ROW..PASSAGE_BOTTOM_ROW
     static final int COLD_DOOR_COL = 23;
+    //большая кофемашина: в подсобке у правой стены, под растением. COFFEE_ROW — её верхняя клетка, высота 2 клетки
+    static final int COFFEE_COL = 22, COFFEE_ROW = 4, COFFEE_HEIGHT = 2;
     //касса: левый край прилавка и его ряд. Всё остальное ниже считается от них — двигай кассу только здесь
     static final int COUNTER_COL = 14, COUNTER_ROW = 11, COUNTER_WIDTH = 5;
     //середина прилавка: здесь стоит касса, напротив неё — первый в очереди и кассир
@@ -52,6 +54,7 @@ public class MainRoom extends Room {
      *         012345678901234567890123
      *  ряд 2  #wwwwwwwwwwwwww#wwWWwww#   W — проём на склад (улучшалки полок — там)
      *  ряд 3  #рМММММММММ.р#........р#   М — морковь, у стены
+     *  ряды 4-5, колонка 22 — большая кофемашина у правой стены подсобки
      *  ряд 5  #.ПППППППП.................  П — помидоры
      *  ряд 7  #.ККККККККК.....#########   К — капуста; стена подсобки
      *  ряд 9  #.ТТТТТТТТТ..............C   Т — тыква (C — дверь в холодильную комнату)
@@ -87,6 +90,10 @@ public class MainRoom extends Room {
         decor(art.plant, 1, 3);
         decor(art.plant, 14, 3);
         decor(art.plant, 22, 3);
+
+        //кофемашина в подсобке, у правой стены: подходишь слева, смотришь вправо и пьёшь кофе.
+        //ty() считает снизу, поэтому левая нижняя клетка — это нижний ряд машины (COFFEE_ROW + COFFEE_HEIGHT - 1)
+        add(new Fixture(Fixture.Kind.COFFEE, COFFEE_COL, ty(COFFEE_ROW + COFFEE_HEIGHT - 1), 1, COFFEE_HEIGHT, null, art.coffeeMachine));
         for (int col = 1; col <= 3; col++) decor(art.flowers, col, 13);
         for (int col = 20; col <= 22; col++) decor(art.flowers, col, 13);
 

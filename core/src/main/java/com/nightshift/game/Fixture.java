@@ -4,8 +4,8 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 /** A solid piece of furniture occupying a rectangle of tiles. Tile rows count upwards from the bottom of the map. */
 public class Fixture {
-    // RACK — стеллаж на складе (хранит коробки), DOCK — ворота склада, куда подъезжает машина
-    public enum Kind { SHELF, RACK, DOCK, COUNTER, DECOR }
+    // RACK — стеллаж на складе (хранит коробки), DOCK — ворота склада, куда подъезжает машина, COFFEE — кофемашина
+    public enum Kind { SHELF, RACK, DOCK, COUNTER, COFFEE, DECOR }
 
     public static final int SHELF_CAPACITY = 6;
     /** How many boxes fit on a warehouse rack. */
