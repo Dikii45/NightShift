@@ -1,0 +1,170 @@
+package com.nightshift.game;
+
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+
+/** A shopper: walks to the shelves on their list, queues at the counter, pays and leaves. */
+public class Customer extends Walker {
+    public enum State { TO_SHELF, PICKING, TO_QUEUE, QUEUED, LEAVING }
+
+    public static final float SPEED = 40f, PICK_TIME = 0.8f, PATIENCE = 30f;
+
+    private final Array<Product> wishes = new Array<>();
+    private final Array<Product> basket = new Array<>();
+    private int wishIndex;
+    private State state = State.TO_SHELF;
+    private float timer, patience = PATIENCE;
+    private boolean done;
+    private final Array<Vector2> path = new Array<>();
+    /** The shelf the customer chose for the current wish; picked once so it doesn't change on the way. */
+    private Fixture targetShelf;
+    /** The room the customer is in right now. */
+    private Room room;
+    /** True while walking to the passage; once through it, the customer heads for (nextTx, nextTy) in the other room. */
+    private boolean crossing;
+    private int nextTx, nextTy;
+
+    public Customer(TextureRegion[][] frames, Room room, float x, float y) {
+        super(frames, x, y);
+        this.room = room;
+    }
+
+    public Room getRoom() {
+        return room;
+    }
+
+    void setRoom(Room room) {
+        this.room = room;
+    }
+
+    boolean isCrossing() {
+        return crossing;
+    }
+
+    int getNextTx() {
+        return nextTx;
+    }
+
+    int getNextTy() {
+        return nextTy;
+    }
+
+    /** Remembers where to go after walking through the passage into the other room. */
+    void planCrossing(int tx, int ty) {
+        crossing = true;
+        nextTx = tx;
+        nextTy = ty;
+    }
+
+    void stopCrossing() {
+        crossing = false;
+    }
+
+    public Fixture getTargetShelf() {
+        return targetShelf;
+    }
+
+    void setTargetShelf(Fixture shelf) {
+        targetShelf = shelf;
+    }
+
+    public State getState() {
+        return state;
+    }
+
+    void setState(State state) {
+        this.state = state;
+    }
+
+    public float getPatience() {
+        return patience;
+    }
+
+    /** True once the customer has walked out of the door. */
+    public boolean isDone() {
+        return done;
+    }
+
+    void markDone() {
+        done = true;
+    }
+
+    void addWishes(Array<Product> products) {
+        wishes.addAll(products);
+    }
+
+    /** The product the customer is going for right now. */
+    public Product wish() {
+        return wishes.get(wishIndex);
+    }
+
+    boolean hasWishesLeft() {
+        return wishIndex < wishes.size;
+    }
+
+    void nextWish() {
+        wishIndex++;
+    }
+
+    void addToBasket(Product product) {
+        basket.add(product);
+    }
+
+    public int basketSize() {
+        return basket.size;
+    }
+
+    public int total() {
+        int sum = 0;
+        for (Product product : basket) sum += product.getPrice();
+        return sum;
+    }
+
+    void startTimer(float seconds) {
+        timer = seconds;
+    }
+
+    /** Counts the timer down; returns true once it has run out. */
+    boolean tickTimer(float delta) {
+        timer -= delta;
+        return timer <= 0;
+    }
+
+    void resetPatience() {
+        patience = PATIENCE;
+    }
+
+    /** Patience drains while waiting; returns true once it has run out. */
+    boolean losePatience(float delta) {
+        patience -= delta;
+        return patience <= 0;
+    }
+
+    void setPath(Array<Vector2> newPath) {
+        path.clear();
+        path.addAll(newPath);
+    }
+
+    /** Walks along the current path; returns true once there is nowhere left to go. */
+    boolean followPath(float delta) {
+        if (path.isEmpty()) {
+            setMoving(false);
+            animate(delta);
+            return true;
+        }
+        Vector2 target = path.first();
+        float dx = target.x - getX(), dy = target.y - getY();
+        float dist = (float) Math.sqrt(dx * dx + dy * dy), step = SPEED * delta;
+        if (dist <= step) {
+            setPosition(target.x, target.y);
+            path.removeIndex(0);
+        } else {
+            setPosition(getX() + dx / dist * step, getY() + dy / dist * step);
+        }
+        if (dist > 0) face(dx, dy);
+        setMoving(true);
+        animate(delta);
+        return false;
+    }
+}
