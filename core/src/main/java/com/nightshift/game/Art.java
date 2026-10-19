@@ -48,10 +48,17 @@ public final class Art implements Disposable {
     private final Array<Texture> textures = new Array<>();
 
     public final TextureRegion pixel, floor, wallUpper, wallLower, wallTop, door;
-    public final TextureRegion shelf, counter, crate, box, bubble, shadow;
+    public final TextureRegion shelf, counter, box, bubble, shadow;
     public final TextureRegion rug, plant, flowers, calendar, clock;
-    /** The cold room: tiled floor and walls, fridges, crates of chilled goods, the steel door and the strip curtain. */
-    public final TextureRegion coldFloor, coldWallUpper, coldWallLower, fridge, coldCrate, coldDoor, strips;
+    /** The cold room: tiled floor and walls, fridges, the steel door and the strip curtain. */
+    public final TextureRegion coldFloor, coldWallUpper, coldWallLower, fridge, coldDoor, strips;
+    /** The warehouse: concrete floor, brick walls, racks, the gate, the truck, the street and the doorways in between. */
+    public final TextureRegion warehouseFloor, warehouseWallUpper, warehouseWallLower, rack, coldRack;
+    public final TextureRegion gateClosed, gateOpen, truck, asphalt, backDoor, doorway;
+    /** Marks that a glowing square is an upgrade: a "+" badge in its corner and a sign on the wall above. */
+    public final TextureRegion plus, upgradeSign;
+    /** Marks that a glowing square is a delivery order: a little truck in its corner and a sign post next to the row. */
+    public final TextureRegion truckBadge, deliverySign;
     public final TextureRegion[] icons = new TextureRegion[Product.values().length];
     public final TextureRegion[][] cashier, helper;
     public final Array<TextureRegion[][]> customers = new Array<>();
@@ -104,12 +111,6 @@ public final class Art implements Disposable {
             rect(p, "c9c9c9", 35, 6, 3, 1);
             rect(p, "f4f0e8", 60, 3, 8, 5);    // paper bags
             rect(p, "c9b48f", 60, 3, 8, 1);
-        });
-        crate = region(16, 16, p -> {
-            rect(p, "6b4a2a", 0, 0, 16, 16);
-            rect(p, "c9a26b", 1, 1, 14, 14);
-            rect(p, "b08850", 1, 5, 14, 1);
-            rect(p, "e6cf9a", 7, 1, 2, 4);
         });
         box = region(12, 9, p -> {
             rect(p, "6b4a2a", 0, 0, 12, 9);
@@ -207,12 +208,6 @@ public final class Art implements Disposable {
             rect(p, "c3cfd4", 1, 12, 46, 3);     // base
             rect(p, "9aa9b0", 1, 12, 46, 1);
         });
-        coldCrate = region(16, 16, p -> {
-            rect(p, "3d4b55", 0, 0, 16, 16);
-            rect(p, "a9cfdc", 1, 1, 14, 14);
-            rect(p, "86b3c3", 1, 5, 14, 1);
-            rect(p, "e6f6fb", 7, 1, 2, 4);
-        });
         coldDoor = region(16, 16, p -> {
             rect(p, "3d4b55", 0, 0, 16, 16);
             rect(p, "a7b4ba", 2, 0, 12, 16);     // steel door seen from above, in the side wall
@@ -222,6 +217,98 @@ public final class Art implements Disposable {
         strips = region(16, 16, p -> {
             p.setColor(0.8f, 0.93f, 1f, 0.45f);  // see-through plastic strips of a cold room door
             for (int x = 0; x < 16; x += 3) p.fillRectangle(x, 0, 2, 16);
+        });
+        warehouseFloor = region(16, 16, p -> {
+            rect(p, "b8b2a6", 0, 0, 16, 16);     // concrete slab
+            rect(p, "a39d91", 0, 15, 16, 1);     // seams between slabs
+            rect(p, "a39d91", 15, 0, 1, 16);
+            rect(p, "c6c0b4", 3, 4, 1, 1);
+            rect(p, "c6c0b4", 10, 9, 1, 1);
+            rect(p, "aaa498", 12, 3, 1, 1);
+            rect(p, "aaa498", 5, 11, 1, 1);
+        });
+        warehouseWallUpper = region(16, 16, p -> {
+            paintBricks(p);
+            rect(p, "6b6f75", 0, 0, 16, 2);
+            rect(p, "4f5358", 0, 2, 16, 1);
+        });
+        warehouseWallLower = region(16, 16, p -> {
+            paintBricks(p);
+            rect(p, "7d8288", 0, 11, 16, 5);
+            rect(p, "5a5f66", 0, 11, 16, 1);
+            rect(p, "45494e", 0, 15, 16, 1);
+        });
+        rack = region(48, 16, p -> paintRack(p, "9aa3ab", "7d868e"));
+        coldRack = region(48, 16, p -> paintRack(p, "a9cfdc", "86b3c3"));
+        gateClosed = region(16, 48, p -> {
+            rect(p, "3d4b55", 0, 0, 16, 48);
+            rect(p, "8a959b", 2, 0, 12, 48);                      // roller shutter, seen from above
+            for (int y = 2; y < 48; y += 4) rect(p, "6f7d84", 2, y, 12, 1);
+            for (int y = 0; y < 48; y += 6) rect(p, "f2c94c", 0, y, 2, 3);   // yellow-black edge
+        });
+        gateOpen = region(16, 48, p -> {
+            rect(p, "3d4b55", 0, 0, 16, 48);
+            rect(p, "8b6b4a", 2, 0, 14, 48);                      // the wooden floor of the truck
+            for (int y = 5; y < 48; y += 6) rect(p, "74583a", 2, y, 14, 1);
+        });
+        truck = region(48, 48, p -> {
+            rect(p, "222222", 8, 0, 8, 2);                        // wheels sticking out
+            rect(p, "222222", 34, 0, 8, 2);
+            rect(p, "222222", 8, 46, 8, 2);
+            rect(p, "222222", 34, 46, 8, 2);
+            rect(p, "2b2f33", 0, 1, 48, 46);
+            rect(p, "eceae4", 1, 2, 47, 44);                      // the roof of the cargo box
+            for (int x = 6; x < 48; x += 7) rect(p, "d2d0c8", x, 3, 1, 42);
+            rect(p, "e5533d", 1, 21, 47, 4);                      // red stripe
+            rect(p, "c94a3a", 1, 25, 47, 1);
+            rect(p, "8a8f96", 1, 2, 3, 44);                       // open back doors
+        });
+        asphalt = region(16, 16, p -> {
+            rect(p, "4a4d52", 0, 0, 16, 16);
+            rect(p, "55585e", 3, 2, 1, 1);
+            rect(p, "55585e", 11, 7, 1, 1);
+            rect(p, "55585e", 6, 13, 1, 1);
+            rect(p, "3f4247", 13, 12, 1, 1);
+            rect(p, "3f4247", 2, 9, 1, 1);
+        });
+        backDoor = region(32, 32, p -> {
+            rect(p, "5c3820", 0, 0, 32, 32);                      // door frame in the top wall, two tiles tall
+            rect(p, "9c6a42", 0, 0, 32, 2);
+            rect(p, "2e2620", 3, 4, 26, 28);                      // dark doorway
+            rect(p, "6e6a62", 3, 24, 26, 8);                      // warehouse concrete seen through it
+            rect(p, "8a857b", 3, 24, 26, 1);
+            rect(p, "f5d76e", 12, 7, 8, 6);                       // sign with a box on it
+            rect(p, "6b4a2a", 14, 9, 4, 3);
+        });
+        plus = region(7, 7, p -> {
+            rect(p, "2f6b3a", 1, 0, 5, 7);                        // dark green badge with rounded corners
+            rect(p, "2f6b3a", 0, 1, 7, 5);
+            rect(p, "5cc26a", 1, 1, 5, 5);
+            rect(p, "ffffff", 3, 2, 1, 3);                        // white plus
+            rect(p, "ffffff", 2, 3, 3, 1);
+        });
+        upgradeSign = region(26, 14, p -> {
+            rect(p, "4a2c1a", 0, 0, 26, 14);                      // wooden board on the wall
+            rect(p, "3f8f6b", 1, 1, 24, 12);                      // green, like the shop apron
+            rect(p, "ffffff", 5, 3, 2, 8);                        // big "+"
+            rect(p, "ffffff", 2, 6, 8, 2);
+            rect(p, "b07a48", 12, 3, 11, 8);                      // a little shelf: what you get here
+            rect(p, "7a4e2c", 13, 4, 9, 3);
+            rect(p, "e04a3a", 14, 5, 2, 2);
+            rect(p, "f08a24", 17, 5, 2, 2);
+            rect(p, "7cc35a", 20, 5, 1, 2);
+        });
+        truckBadge = region(9, 7, p -> paintTruckIcon(p, 0, 0));
+        deliverySign = region(16, 16, p -> {
+            rect(p, "6b4a2a", 7, 10, 2, 6);                       // post
+            rect(p, "4a2c1a", 0, 0, 16, 11);                      // board
+            rect(p, "4a90d9", 1, 1, 14, 9);                       // blue, like a delivery company
+            paintTruckIcon(p, 3, 2);
+        });
+        doorway = region(32, 16, p -> {
+            rect(p, "3a2a20", 0, 0, 32, 16);                      // doorway in the bottom wall
+            rect(p, "74ae9d", 2, 0, 28, 16);                      // the sales floor seen through it
+            rect(p, "5f9a8a", 2, 0, 28, 2);
         });
         for (Product product : Product.values()) {
             icons[product.ordinal()] = region(9, 9, p -> {
@@ -276,6 +363,36 @@ public final class Art implements Disposable {
         rect(p, "eef5f7", 0, 0, 16, 16);
         for (int y = 3; y < 16; y += 4) rect(p, "cbdbe1", 0, y, 16, 1);
         for (int y = 0; y < 16; y += 4) rect(p, "cbdbe1", y % 8 == 0 ? 7 : 15, y, 1, 3);
+    }
+
+    /** Bricks in rows, every other row shifted by half a brick. */
+    private static void paintBricks(Pixmap p) {
+        rect(p, "d4c6ae", 0, 0, 16, 16);     // mortar
+        for (int y = 0; y < 16; y += 4) {
+            int shift = y % 8 == 0 ? 0 : 4;
+            for (int x = shift - 8; x < 16; x += 8) rect(p, "a65f48", x + 1, y + 1, 7, 3);
+        }
+    }
+
+    /** A tiny side view of a delivery truck, 9 by 7 pixels, with its top-left corner at (x, y). */
+    private static void paintTruckIcon(Pixmap p, int x, int y) {
+        rect(p, "2b2f33", x, y, 9, 6);                  // outline
+        rect(p, "ffffff", x + 1, y + 1, 5, 4);          // cargo box
+        rect(p, "e5533d", x + 6, y + 2, 2, 3);          // cab
+        rect(p, "9fe0f0", x + 6, y + 2, 1, 1);          // window
+        rect(p, "222222", x + 1, y + 5, 2, 2);          // wheels
+        rect(p, "222222", x + 6, y + 5, 2, 2);
+    }
+
+    /** A metal rack seen from above: frame, shelf and three uprights. */
+    private static void paintRack(Pixmap p, String metal, String shelf) {
+        rect(p, "3a3f44", 0, 0, 48, 16);
+        rect(p, metal, 1, 1, 46, 14);
+        rect(p, shelf, 3, 3, 42, 9);
+        rect(p, "5a6168", 1, 1, 2, 14);
+        rect(p, "5a6168", 23, 1, 2, 14);
+        rect(p, "5a6168", 45, 1, 2, 14);
+        rect(p, "c8ced2", 1, 13, 46, 2);
     }
 
     private static void paintIcon(Pixmap p, Product product) {

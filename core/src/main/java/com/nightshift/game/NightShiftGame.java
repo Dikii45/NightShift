@@ -97,6 +97,9 @@ public class NightShiftGame extends ApplicationAdapter {
                     case 'C':
                         region = art.coldDoor;          // закрытая дверь в холодильную комнату
                         break;
+                    case 'o':
+                        region = art.asphalt;           // улица за воротами склада
+                        break;
                     default:
                         region = room.getFloor();       // у каждой комнаты свой пол
                         break;
@@ -110,6 +113,10 @@ public class NightShiftGame extends ApplicationAdapter {
         for (int ty = 0; ty < Room.ROWS; ty++) {
             for (int tx = 0; tx < Room.COLS; tx++) {
                 if (room.tile(tx, ty) == 'D' && room.tile(tx - 1, ty) != 'D') batch.draw(art.door, tx * T, ty * T);
+                // проём на склад: под ним пол — значит он в верхней стене, рисуем дверь в рост; иначе он в нижней стене
+                if (room.tile(tx, ty) == 'W' && room.tile(tx - 1, ty) != 'W') {
+                    batch.draw(room.tile(tx, ty - 1) == '.' ? art.backDoor : art.doorway, tx * T, ty * T);
+                }
             }
         }
 
@@ -122,12 +129,17 @@ public class NightShiftGame extends ApplicationAdapter {
 
         //рисуем мебель
         for (Fixture f : room.getFixtures()) {
+            if (f.getKind() == Fixture.Kind.DOCK) {
+                drawDock(f);
+                continue;
+            }
             batch.draw(f.getTexture(), f.px(), f.py());
 
             if (f.getKind() == Fixture.Kind.SHELF) {
                 for (int i = 0; i < f.getStock(); i++) batch.draw(icon(f.getProduct()), f.px() + 3 + i * 7, f.py() + 5);
-            } else if (f.getKind() == Fixture.Kind.CRATE) {
-                batch.draw(icon(f.getProduct()), f.px() + 4, f.py() + 3);
+            } else if (f.getKind() == Fixture.Kind.RACK) {
+                batch.draw(icon(f.getProduct()), f.px() + 2, f.py() + 4);        // табличка: чей это стеллаж
+                for (int i = 0; i < f.getStock(); i++) drawBox(f.getProduct(), f.px() + 13 + i * 11, f.py() + 2);
             }
 
         }
@@ -150,13 +162,16 @@ public class NightShiftGame extends ApplicationAdapter {
 
     private void drawUpgradeSpot(Room room) {
 
+
         glowTime += Gdx.graphics.getDeltaTime();
         int frame = PULSE[(int) (glowTime * 6) % PULSE.length];
+
 
         for (Upgrade upgrade : room.upgrades) {
             float x = upgrade.px();
             float y = upgrade.py();
 
+            //рисуем центральную картинку
             if (upgrade.getProduct() != null) batch.draw(icon(upgrade.getProduct()), x + 4, y + 3);
 
             // мигает, если хватает денег (нажатие E обрабатывает Shop.interactUpgrade)
@@ -166,8 +181,30 @@ public class NightShiftGame extends ApplicationAdapter {
                 batch.draw(art.hireSpot[0], x, y);
             }
 
+            // значок в углу: грузовик — это заказ доставки, «+» — улучшение
+            if (upgrade.getKind() == Upgrade.Kind.ORDER) batch.draw(art.truckBadge, x + 7, y + 9);
+            else batch.draw(art.plus, x + 9, y + 9);
+
         }
 
+    }
+
+    /** The warehouse gate: closed, or open with the truck behind it and its next boxes in the doorway. */
+    private void drawDock(Fixture gate) {
+        if (!shop.isTruckHere()) {
+            batch.draw(art.gateClosed, gate.px(), gate.py());
+            return;
+        }
+        batch.draw(art.gateOpen, gate.px(), gate.py());
+        batch.draw(art.truck, gate.px() + T, gate.py());         // машина стоит на улице, сразу за воротами
+        Array<Product> cargo = shop.getCargo();
+        for (int i = 0; i < Math.min(cargo.size, gate.getH()); i++) drawBox(cargo.get(i), gate.px() + 2, gate.py() + 2 + i * T);
+    }
+
+    /** A box with the icon of what is inside; (x, y) is the bottom-left corner of the box. */
+    private void drawBox(Product product, float x, float y) {
+        batch.draw(art.box, x, y);
+        batch.draw(icon(product), x + 2, y + 4);
     }
 
     private void drawWalker(Walker w) {
@@ -175,10 +212,7 @@ public class NightShiftGame extends ApplicationAdapter {
         batch.draw(w.frame(), x - Art.CHAR_W / 2, y - 1);
         if (w instanceof Player) {
             Player p = (Player) w;
-            if (p.getCarrying() != null) {
-                batch.draw(art.box, x - 6, top - 1);
-                batch.draw(icon(p.getCarrying()), x - 4, top + 3);
-            }
+            if (p.getCarrying() != null) drawBox(p.getCarrying(), x - 6, top - 1);
         } else {
             Customer c = (Customer) w;
             Customer.State state = c.getState();
@@ -212,6 +246,11 @@ public class NightShiftGame extends ApplicationAdapter {
 
         if (shop.getPhase() == Shop.Phase.SHIFT) {
             if (shop.closing()) text("06:00 - closing time, serve the last customers", w / 2, h - pad, Shop.BAD, Align.center);
+            if (shop.isTruckHere()) {
+                int boxes = shop.getCargo().size;
+                text("The truck is at the warehouse: " + boxes + (boxes == 1 ? " box" : " boxes") + ", leaves in "
+                    + shop.truckMinutesLeft() + " min", w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
+            }
             float y = 14 * ui;
             Player player = shop.getPlayer();
             if (player.getCarrying() != null) {
@@ -238,7 +277,8 @@ public class NightShiftGame extends ApplicationAdapter {
             overlay("NIGHT SHIFT",
                 "You are the cashier of a little grocery, on duty from 22:00 to 06:00.",
                 "Ring up customers at the register before they lose patience.",
-                "Empty shelves? Buy boxes in the back room (top right) and restock.",
+                "Empty shelves? Take boxes from the warehouse (door in the back room) and restock.",
+                "Order a delivery on the truck squares: it comes next night at 02:00, unload it in 30 minutes.",
                 "",
                 "WASD / arrows - walk     E / Space - use     Q - drop box",
                 "",
@@ -249,6 +289,7 @@ public class NightShiftGame extends ApplicationAdapter {
                 "Customers lost: " + shop.getLost(),
                 "Earned tonight: $" + shop.getEarned(),
                 "Cash: $" + shop.getMoney(),
+                "Boxes ordered for tomorrow: " + shop.getOrderSize() + "/" + Shop.TRUCK_CAPACITY,
                 "",
                 "Press ENTER to start the next night");
         }

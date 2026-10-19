@@ -3,8 +3,8 @@ package com.nightshift.game;
 
 public class Upgrade {
 
-    // COLD_ROOM — открыть холодильную комнату, FRIDGE — поставить холодильник
-    public enum Kind { SHELF, COUNTER, HELPER, COLD_ROOM, FRIDGE}
+    // COLD_ROOM — открыть холодильную комнату, FRIDGE — поставить холодильник, ORDER — заказать коробку на завтра
+    public enum Kind { SHELF, COUNTER, HELPER, COLD_ROOM, FRIDGE, ORDER}
 
     private int shelfPrice = 2;
     private int counterPrice = 90;
@@ -52,6 +52,7 @@ public class Upgrade {
             case HELPER: return helperPrice;
             case COLD_ROOM: return coldRoomPrice;
             case FRIDGE: return fridgePrice;
+            case ORDER: return product.boxCost();       // заказ стоит столько же, сколько коробка товара
             default: return shelfPrice;
         }
     }

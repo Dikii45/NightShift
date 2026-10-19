@@ -21,8 +21,9 @@ public class Customer extends Walker {
     private Fixture targetShelf;
     /** The room the customer is in right now. */
     private Room room;
-    /** True while walking to the passage; once through it, the customer heads for (nextTx, nextTy) in the other room. */
+    /** True while walking to the door; once through it, the customer heads for (nextTx, nextTy) in nextRoom. */
     private boolean crossing;
+    private Room nextRoom;
     private int nextTx, nextTy;
 
     public Customer(TextureRegion[][] frames, Room room, float x, float y) {
@@ -42,6 +43,10 @@ public class Customer extends Walker {
         return crossing;
     }
 
+    Room getNextRoom() {
+        return nextRoom;
+    }
+
     int getNextTx() {
         return nextTx;
     }
@@ -50,9 +55,10 @@ public class Customer extends Walker {
         return nextTy;
     }
 
-    /** Remembers where to go after walking through the passage into the other room. */
-    void planCrossing(int tx, int ty) {
+    /** Remembers where to go after walking through the door into another room. */
+    void planCrossing(Room room, int tx, int ty) {
         crossing = true;
+        nextRoom = room;
         nextTx = tx;
         nextTy = ty;
     }

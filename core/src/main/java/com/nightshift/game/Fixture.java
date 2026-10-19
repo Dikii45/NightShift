@@ -4,16 +4,19 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 /** A solid piece of furniture occupying a rectangle of tiles. Tile rows count upwards from the bottom of the map. */
 public class Fixture {
-    public enum Kind { SHELF, CRATE, COUNTER, DECOR }
+    // RACK — стеллаж на складе (хранит коробки), DOCK — ворота склада, куда подъезжает машина
+    public enum Kind { SHELF, RACK, DOCK, COUNTER, DECOR }
 
     public static final int SHELF_CAPACITY = 6;
+    /** How many boxes fit on a warehouse rack. */
+    public static final int RACK_CAPACITY = 3;
 
     private final Kind kind;
     private final int tx, ty, w, h;
-    /** What a shelf displays or a back-room crate sells; null for other kinds. */
+    /** What a shelf displays or a rack stores; null for other kinds. */
     private final Product product;
     private final TextureRegion texture;
-    private int stock;               // количество товара
+    private int stock;               // количество товара на полке или коробок на стеллаже
     /** Tile customers stand on to use this fixture. */
     private int accessX, accessY;
 

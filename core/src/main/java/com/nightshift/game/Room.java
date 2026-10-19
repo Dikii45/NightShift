@@ -46,7 +46,51 @@ public abstract class Room {
         }
     }
 
-    /** The passage between two rooms is two tiles tall, in the same rows in every room. */
+    /**
+     * A doorway into another room. Stepping onto one of its tiles takes you through: you come out on the
+     * same spot of the arrival area on the other side (a doorway two tiles wide has a two-tile arrival area).
+     */
+    public static final class Door {
+        private final int tx, ty, w, h;        // клетки проёма в этой комнате (tx, ty — левая нижняя)
+        private final Room to;                 // куда ведёт
+        private final int toTx, toTy;          // левая нижняя клетка, где оказываешься в той комнате
+
+        Door(int tx, int ty, int w, int h, Room to, int toTx, int toTy) {
+            this.tx = tx;
+            this.ty = ty;
+            this.w = w;
+            this.h = h;
+            this.to = to;
+            this.toTx = toTx;
+            this.toTy = toTy;
+        }
+
+        boolean contains(int x, int y) {
+            return x >= tx && x < tx + w && y >= ty && y < ty + h;
+        }
+
+        public Room getTo() {
+            return to;
+        }
+
+        public int getTx() {
+            return tx;
+        }
+
+        public int getTy() {
+            return ty;
+        }
+
+        public int getToTx() {
+            return toTx;
+        }
+
+        public int getToTy() {
+            return toTy;
+        }
+    }
+
+    /** The passage between the sales floor and the cold room is two tiles tall, in the same rows in both rooms. */
     public static final int PASSAGE_TOP_ROW = 9, PASSAGE_BOTTOM_ROW = 10;
 
     protected final Art art;                                         //картинка
@@ -56,25 +100,24 @@ public abstract class Room {
      * . — пол;
      * D — входная дверь;
      * C — закрытая дверь в другую комнату (сплошная, как стена);
-     * P — открытый проход в другую комнату (по нему можно ходить).
+     * P — открытый проход со шторкой из полосок (по нему можно ходить);
+     * W — открытый дверной проём (на склад и обратно);
+     * o — улица за стеной (асфальт, туда не пройти).
      * */
     // карта хранится как char[][], а не String[], потому что строки в Java менять нельзя, а дверь должна открываться
     private final char[][] tiles = new char[COLS][ROWS];
-    // колонка прохода в стене и колонка пола сразу за ним (там появляется тот, кто вошёл в комнату)
-    private final int passageCol, entryCol;
+    private final Array<Door> doors = new Array<>();                 //двери в другие комнаты
     private final Array<Fixture> fixtures = new Array<>();           //вся мебель
     private final Array<Decal> decals = new Array<>();               //украшения
     public final Array<Upgrade> upgrades = new Array<>();           //Улучшения
     private final Fixture[][] fixtureAt = new Fixture[COLS][ROWS];
     private final Upgrade[][] upgradeAt = new Upgrade[COLS][ROWS];   //поле с улучшениями
 
-    protected Room(Art art, String[] map, int passageCol, int entryCol) {
+    protected Room(Art art, String[] map) {
         if (map.length != ROWS || map[0].length() != COLS) {
             throw new IllegalArgumentException("A room map must be " + COLS + "x" + ROWS + " tiles");
         }
         this.art = art;
-        this.passageCol = passageCol;
-        this.entryCol = entryCol;
         for (int row = 0; row < ROWS; row++) {
             for (int tx = 0; tx < COLS; tx++) tiles[tx][ty(row)] = map[row].charAt(tx);
         }
@@ -108,14 +151,35 @@ public abstract class Room {
         return tiles[tx][ty];
     }
 
-    // ---------------------------------------------------------------- the passage to the other room
+    // ---------------------------------------------------------------- doors to other rooms
 
-    public int getPassageCol() {
-        return passageCol;
+    /**
+     * Adds a doorway {@code w} by {@code h} tiles with its top-left tile at (col, row), counted like in the map,
+     * leading to {@code to}; you come out in the area of the same size whose top-left tile is (toCol, toRow).
+     * Where a door is, the map already says with C, P or W, so a door anywhere else is a mistake and fails at once.
+     */
+    void addDoor(int col, int row, int w, int h, Room to, int toCol, int toRow) {
+        for (int x = col; x < col + w; x++) {
+            for (int r = row; r < row + h; r++) {
+                char tile = tile(x, ty(r));
+                if (tile != 'C' && tile != 'P' && tile != 'W') {
+                    throw new IllegalArgumentException("No doorway in the map at column " + x + ", row " + r);
+                }
+            }
+        }
+        doors.add(new Door(col, ty(row + h - 1), w, h, to, toCol, ty(toRow + h - 1)));
     }
 
-    public int getEntryCol() {
-        return entryCol;
+    /** The door on a tile, or null if the tile is not a doorway. */
+    public Door doorAt(int tx, int ty) {
+        for (Door door : doors) if (door.contains(tx, ty)) return door;
+        return null;
+    }
+
+    /** The door that leads straight into the given room, or null if there is none. */
+    public Door doorTo(Room room) {
+        for (Door door : doors) if (door.getTo() == room) return door;
+        return null;
     }
 
     /** Turns the closed door ('C') into an open passage ('P'). */
@@ -157,6 +221,14 @@ public abstract class Room {
     void fridge(Product product, int col, int row, int stock) {
         Fixture f = new Fixture(Fixture.Kind.SHELF, col, ty(row), 3, 1, product, art.fridge);
         f.addStock(stock);
+        add(f);
+    }
+
+    //ставим стеллаж склада: на нём хранятся целые коробки одного товара
+    void rack(Product product, int col, int row, int boxes) {
+        TextureRegion texture = product.isChilled() ? art.coldRack : art.rack;
+        Fixture f = new Fixture(Fixture.Kind.RACK, col, ty(row), 3, 1, product, texture);
+        f.addStock(boxes);
         add(f);
     }
 
@@ -205,7 +277,7 @@ public abstract class Room {
     //Проверка стоит что-то на месте или нет
     boolean walkable(int tx, int ty) {
         char tile = tile(tx, ty);
-        return (tile == '.' || tile == 'P') && fixtureAt[tx][ty] == null;
+        return (tile == '.' || tile == 'P' || tile == 'W') && fixtureAt[tx][ty] == null;
     }
 
     Fixture shelfFor(Product product) {

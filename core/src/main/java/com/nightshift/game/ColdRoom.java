@@ -2,7 +2,7 @@ package com.nightshift.game;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
-/** The cold room behind the sales floor: fridges with chilled goods, crates to restock them and upgrades for more fridges. */
+/** The cold room behind the sales floor: fridges with chilled goods and upgrades for more fridges. Boxes come from the warehouse. */
 public class ColdRoom extends Room {
 
     /*Карта
@@ -34,23 +34,12 @@ public class ColdRoom extends Room {
 
 
     public ColdRoom(Art art){
-        super(art, MAP, 0, 1);           // проход в левой стене (колонка 0), заходим на колонку 1
+        super(art, MAP);                 // проход в левой стене (колонка 0) подключает Shop
 
         // холодильники вдоль верхней стены, в них уже лежит немного товара
         fridge(Product.MILK, 3, 3, 4);
         fridge(Product.CHEESE, 8, 3, 4);
 
-        // улучшалки: квадратик стоит прямо перед местом, где появится новый холодильник (пустой)
-        add(new Upgrade(Upgrade.Kind.FRIDGE, Product.ICE_CREAM, 14, ty(4)));   // новый товар — мороженое
-        add(new Upgrade(Upgrade.Kind.FRIDGE, Product.MILK, 4, ty(8)));         // второй холодильник с молоком
-        add(new Upgrade(Upgrade.Kind.FRIDGE, Product.CHEESE, 9, ty(8)));       // второй холодильник с сыром
-
-        // ящики с холодным товаром — отсюда берём коробки, чтобы разложить по холодильникам
-        int col = 19;
-        for (Product product : Product.values()) {
-            if (!product.isChilled()) continue;
-            add(new Fixture(Fixture.Kind.CRATE, col++, ty(13), 1, 1, product, art.coldCrate));
-        }
 
         findAccessTiles();
     }

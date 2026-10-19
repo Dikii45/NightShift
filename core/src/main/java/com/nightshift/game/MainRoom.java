@@ -1,12 +1,12 @@
 package com.nightshift.game;
 
-/** The sales floor with the register, plus the back room with the crates. Customers come in through its door. */
+/** The sales floor with the register, plus the back room with the door to the warehouse. Customers come in through its door. */
 public class MainRoom extends Room {
 
     private static final String[] MAP = {
         "########################",
         "#wwwwwwwwwwwwww#wwwwwww#",
-        "#wwwwwwwwwwwwww#wwwwwww#",
+        "#wwwwwwwwwwwwww#wwWWwww#",    // W — проём на склад
         "#..............#.......#",
         "#......................#",
         "#......................#",
@@ -23,6 +23,10 @@ public class MainRoom extends Room {
 
     public static final int DOOR_COL = 11;
     static final int DOOR_ROW = 13;
+    //проём на склад в верхней стене подсобки: колонки 18-19, ряд 2 (W на карте)
+    static final int WAREHOUSE_DOOR_COL = 18, WAREHOUSE_DOOR_ROW = 2;
+    //дверь в холодильную комнату в правой стене (C на карте), ряды PASSAGE_TOP_ROW..PASSAGE_BOTTOM_ROW
+    static final int COLD_DOOR_COL = 23;
     //касса: левый край прилавка и его ряд. Всё остальное ниже считается от них — двигай кассу только здесь
     static final int COUNTER_COL = 14, COUNTER_ROW = 11, COUNTER_WIDTH = 5;
     //середина прилавка: здесь стоит касса, напротив неё — первый в очереди и кассир
@@ -46,10 +50,10 @@ public class MainRoom extends Room {
      *
      *         0         1         2
      *         012345678901234567890123
-     *  ряд 3  #рМММММММММ.р#.ящики.р#   М — морковь, у стены
+     *  ряд 2  #wwwwwwwwwwwwww#wwWWwww#   W — проём на склад (улучшалки полок — там)
+     *  ряд 3  #рМММММММММ.р#........р#   М — морковь, у стены
      *  ряд 5  #.ПППППППП.................  П — помидоры
-     *  ряд 6  #...............квадратики#   улучшалки полок на складе
-     *  ряд 7  #.ККККККККК.....#########   К — капуста; стена склада
+     *  ряд 7  #.ККККККККК.....#########   К — капуста; стена подсобки
      *  ряд 9  #.ТТТТТТТТТ..............C   Т — тыква (C — дверь в холодильную комнату)
      *  ряд 10 #...........очередь←.....C   покупатели ждут над кассой
      *  ряд 11 #.ЯЯЯЯЯЯЯЯЯ...=касса=....#   Я — яблоки
@@ -62,7 +66,7 @@ public class MainRoom extends Room {
      */
 
     public MainRoom(Art art) {
-        super(art, MAP, 23, 22);         // проход в правой стене (колонка 23), заходим на колонку 22
+        super(art, MAP);                 // двери в другие комнаты подключает Shop — он знает про все комнаты
         //заполняем полочки с продуктами: у каждого товара свой ряд, здесь первая полка ряда
         shelf(Product.CARROT, 2, 3);      // у верхней стены
         shelf(Product.TOMATO, 2, 5);
@@ -70,26 +74,14 @@ public class MainRoom extends Room {
         shelf(Product.PUMPKIN, 2, 9);
         shelf(Product.APPLE, 2, 11);
 
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.CARROT, 22, ty(6)));
-        // улучшалки полок для остальных товаров — в ряд на складе рядом с морковной
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.TOMATO, 21, ty(6)));
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.CABBAGE, 20, ty(6)));
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.PUMPKIN, 19, ty(6)));
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.APPLE, 18, ty(6)));
+        // улучшалки полок стоят на складе (Warehouse), а полки появляются здесь
 
         // улучшение у закрытой двери: открывает холодильную комнату
-        add(new Upgrade(Upgrade.Kind.COLD_ROOM, Product.MILK, 22, ty(PASSAGE_BOTTOM_ROW)));
+        add(new Upgrade(Upgrade.Kind.COLD_ROOM, Product.MILK, 22, ty(11)));
 
 
         //ставим кассу: покупатели подходят сверху, кассир стоит снизу
         add(new Fixture(Fixture.Kind.COUNTER, COUNTER_COL, ty(COUNTER_ROW), COUNTER_WIDTH, 1, null, art.counter));
-
-        //ящики на складе под фрукты (холодные товары лежат в ящиках холодильной комнаты)
-        int crateCol = 17;
-        for (Product product : Product.values()) {
-            if (product.isChilled()) continue;
-            add(new Fixture(Fixture.Kind.CRATE, crateCol++, ty(3), 1, 1, product, art.crate));
-        }
 
         //украшения: растения по краям верхнего ряда, цветы по обе стороны от входа
         decor(art.plant, 1, 3);
@@ -102,7 +94,6 @@ public class MainRoom extends Room {
         decal(art.rug, 10 * T + 8, ty(13) * T);  // коврик у входной двери, ровно по её середине
         decal(art.calendar, 4 * T + 2, ty(2) * T + 8);
         decal(art.clock, 9 * T + 2, ty(2) * T + 10);
-
         //
         findAccessTiles();
     }
