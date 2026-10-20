@@ -1,4 +1,7 @@
-package com.nightshift.game;
+package com.nightshift.game.res;
+
+import com.nightshift.game.people.Walker;
+import com.nightshift.game.world.Product;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;

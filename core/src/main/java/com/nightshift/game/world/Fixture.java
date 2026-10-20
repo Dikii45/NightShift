@@ -1,4 +1,4 @@
-package com.nightshift.game;
+package com.nightshift.game.world;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
@@ -62,17 +62,17 @@ public class Fixture {
         return stock;
     }
 
-    void addStock(int amount) {
+    public void addStock(int amount) {
         stock += amount;
     }
 
     /** Used when a saved game is loaded. */
-    void setStock(int stock) {
+    public void setStock(int stock) {
         this.stock = stock;
     }
 
     /** Takes one item off the shelf; returns false if the shelf was empty. */
-    boolean takeOne() {
+    public boolean takeOne() {
         if (stock == 0) return false;
         stock--;
         return true;

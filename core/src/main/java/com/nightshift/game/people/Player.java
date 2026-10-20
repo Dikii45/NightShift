@@ -1,4 +1,6 @@
-package com.nightshift.game;
+package com.nightshift.game.people;
+
+import com.nightshift.game.world.Product;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
@@ -37,17 +39,17 @@ public class Player extends Walker {
     }
 
     /** The night wears the cashier out. */
-    void tire(float delta) {
+    public void tire(float delta) {
         energy = Math.max(0, energy - ENERGY_DRAIN * delta);
     }
 
     /** A cup of coffee, or a good day's sleep: full energy again. */
-    void restoreEnergy() {
+    public void restoreEnergy() {
         energy = MAX_ENERGY;
     }
 
     /** A small pick-me-up, like a kind word or a purring cat. */
-    void addEnergy(float amount) {
+    public void addEnergy(float amount) {
         energy = Math.min(MAX_ENERGY, energy + amount);
     }
 
@@ -59,25 +61,25 @@ public class Player extends Walker {
      * How fast the cashier walks compared to full speed: 1 while awake, then slower and slower
      * as energy drops below SLEEPY, down to SLEEPY_SPEED at zero.
      */
-    float speedFactor() {
+    public float speedFactor() {
         if (!isSleepy()) return 1f;
         return SLEEPY_SPEED + (1f - SLEEPY_SPEED) * energyShare() / SLEEPY;
     }
 
     /** Picks up a full box of the given product. */
-    void takeBox(Product product) {
+    public void takeBox(Product product) {
         carrying = product;
         carryCount = Product.BOX_SIZE;
     }
 
     /** Empties the player's hands. */
-    void dropBox() {
+    public void dropBox() {
         carrying = null;
         carryCount = 0;
     }
 
     /** Takes items out of the box; an empty box disappears. */
-    void unpack(int count) {
+    public void unpack(int count) {
         carryCount -= count;
         if (carryCount == 0) carrying = null;
     }

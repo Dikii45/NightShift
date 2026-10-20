@@ -1,4 +1,4 @@
-package com.nightshift.game;
+package com.nightshift.game.res;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.I18NBundle;

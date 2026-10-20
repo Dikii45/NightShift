@@ -1,4 +1,7 @@
-package com.nightshift.game;
+package com.nightshift.game.world;
+
+import com.nightshift.game.Shop;
+import com.nightshift.game.res.Art;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
@@ -158,7 +161,7 @@ public abstract class Room {
      * leading to {@code to}; you come out in the area of the same size whose top-left tile is (toCol, toRow).
      * Where a door is, the map already says with C, P or W, so a door anywhere else is a mistake and fails at once.
      */
-    void addDoor(int col, int row, int w, int h, Room to, int toCol, int toRow) {
+    public void addDoor(int col, int row, int w, int h, Room to, int toCol, int toRow) {
         for (int x = col; x < col + w; x++) {
             for (int r = row; r < row + h; r++) {
                 char tile = tile(x, ty(r));
@@ -183,7 +186,7 @@ public abstract class Room {
     }
 
     /** Turns the closed door ('C') into an open passage ('P'). */
-    void openPassage() {
+    public void openPassage() {
         for (int tx = 0; tx < COLS; tx++) {
             for (int ty = 0; ty < ROWS; ty++) if (tiles[tx][ty] == 'C') tiles[tx][ty] = 'P';
         }
@@ -198,11 +201,11 @@ public abstract class Room {
     // ---------------------------------------------------------------- layout
 
     //ставим героя на поле
-    static float tileX(int tx) {
+    public static float tileX(int tx) {
         return tx * T + T / 2f;
     }
 
-    static float tileY(int ty) {
+    public static float tileY(int ty) {
         return ty * T + 4;
     }
 
@@ -211,14 +214,14 @@ public abstract class Room {
         shelf(product, col, row, 4);        // при создании полки добавляем 4 товара
     }
 
-    void shelf(Product product, int col, int row, int stock) {
+    public void shelf(Product product, int col, int row, int stock) {
         Fixture f = new Fixture(Fixture.Kind.SHELF, col, ty(row), 3, 1, product, art.shelf);
         f.addStock(stock);
         add(f);
     }
 
     //ставим холодильник: для игры это та же полка, только с другой картинкой
-    void fridge(Product product, int col, int row, int stock) {
+    public void fridge(Product product, int col, int row, int stock) {
         Fixture f = new Fixture(Fixture.Kind.SHELF, col, ty(row), 3, 1, product, art.fridge);
         f.addStock(stock);
         add(f);
@@ -253,11 +256,11 @@ public abstract class Room {
 
     public void add(Upgrade u){
         upgrades.add(u);
-        if (u.getTx() < 0 || u.getTy() < 0 || u.getTx() >= COLS || u.getTy() >= ROWS) upgradeAt[u.getTx()][u.getTy()] = u;   // заполняем место на карте
+        if (u.getTx() >= 0 && u.getTy() >= 0 && u.getTx() < COLS && u.getTy() < ROWS) upgradeAt[u.getTx()][u.getTy()] = u;   // заполняем место на карте
     }
 
     /** Finds where customers stand to use each piece of furniture. Call again after furniture is added. */
-    void findAccessTiles() {
+    public void findAccessTiles() {
         for (Fixture f : fixtures) findAccessTile(f);
     }
 
@@ -275,12 +278,12 @@ public abstract class Room {
     }
 
     //Проверка стоит что-то на месте или нет
-    boolean walkable(int tx, int ty) {
+    public boolean walkable(int tx, int ty) {
         char tile = tile(tx, ty);
         return (tile == '.' || tile == 'P' || tile == 'W') && fixtureAt[tx][ty] == null;
     }
 
-    Fixture shelfFor(Product product) {
+    public Fixture shelfFor(Product product) {
         int stock = 0;
         Fixture bestFixture = null;
 
@@ -300,7 +303,7 @@ public abstract class Room {
     }
 
     /** Breadth-first search over floor tiles. Returns the tile centers to walk through, excluding the start. */
-    Array<Vector2> findPath(float fromX, float fromY, int toX, int toY) {
+    public Array<Vector2> findPath(float fromX, float fromY, int toX, int toY) {
         Array<Vector2> path = new Array<>();
         int start = (int) (fromY / T) * COLS + (int) (fromX / T), goal = toY * COLS + toX;
         if (start == goal) {

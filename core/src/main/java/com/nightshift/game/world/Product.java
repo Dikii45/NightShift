@@ -1,4 +1,7 @@
-package com.nightshift.game;
+package com.nightshift.game.world;
+
+import com.nightshift.game.res.Art;
+import com.nightshift.game.res.Lang;
 
 import java.util.Locale;
 

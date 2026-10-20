@@ -1,5 +1,19 @@
 package com.nightshift.game;
 
+import com.nightshift.game.people.Customer;
+import com.nightshift.game.people.Player;
+import com.nightshift.game.people.Stocker;
+import com.nightshift.game.people.Visitor;
+import com.nightshift.game.people.Walker;
+import com.nightshift.game.res.Art;
+import com.nightshift.game.res.Lang;
+import com.nightshift.game.res.Sounds;
+import com.nightshift.game.world.Fixture;
+import com.nightshift.game.world.MainRoom;
+import com.nightshift.game.world.Product;
+import com.nightshift.game.world.Room;
+import com.nightshift.game.world.Upgrade;
+
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -416,7 +430,7 @@ public class NightShiftGame extends ApplicationAdapter {
 
         walkers.clear();
         if (shop != null) walkers.add(world.getPlayer());                                 // в меню героя за фоном не видно
-        if (world.getHelper() != null && room == world.getMainRoom()) walkers.add(world.getHelper());
+        if (world.getStocker() != null && world.getStocker().getRoom() == room) walkers.add(world.getStocker());
         for (Customer c : world.getCustomers()) if (c.getRoom() == room) walkers.add(c);     // только покупатели этой комнаты
         walkers.sort((a, b) -> Float.compare(b.getY(), a.getY()));                                            //сортируем по y
         for (Walker w : walkers) batch.draw(art.shadow, Math.round(w.getX()) - 6, Math.round(w.getY()) - 3);          //рисуем тени
@@ -527,7 +541,10 @@ public class NightShiftGame extends ApplicationAdapter {
         if (w instanceof Player) {
             Player p = (Player) w;
             if (p.getCarrying() != null) drawBox(p.getCarrying(), x - 6, top - 1);
-        } else if (w instanceof Customer) {                  // помощник — просто Walker, над ним ничего не рисуем
+        } else if (w instanceof Stocker) {                   // грузчик несёт коробку над головой, как герой
+            Stocker s = (Stocker) w;
+            if (s.getCarrying() != null) drawBox(s.getCarrying(), x - 6, top - 1);
+        } else if (w instanceof Customer) {
             Customer c = (Customer) w;
             Customer.State state = c.getState();
             if (state == Customer.State.TO_SHELF || state == Customer.State.PICKING) {

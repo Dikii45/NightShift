@@ -1,4 +1,6 @@
-package com.nightshift.game;
+package com.nightshift.game.world;
+
+import com.nightshift.game.res.Art;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
@@ -32,7 +34,7 @@ public class Warehouse extends Room {
     };
 
     //проём в нижней стене: колонки 18-19, ряд 14 (W на карте)
-    static final int DOOR_COL = 18, DOOR_ROW = 14;
+    public static final int DOOR_COL = 18, DOOR_ROW = 14;
     //ворота в правой стене: колонка 20, ряды 6-8. Машина стоит за ними, на улице
     static final int GATE_COL = 20, GATE_ROW = 6, GATE_HEIGHT = 3;
 
@@ -79,7 +81,7 @@ public class Warehouse extends Room {
         add(new Upgrade(Upgrade.Kind.SHELF, Product.PUMPKIN, 5, ty(3)));
         add(new Upgrade(Upgrade.Kind.SHELF, Product.APPLE, 6, ty(3)));
         decal(art.upgradeSign, 4 * T + 8 - 13, ty(2) * T + 6);     // вывеска ровно над серединой ряда квадратиков
-        //нанять помощника: он сам пробивает покупателей на кассе, пока ты на складе
+        //нанять грузчика: он сам носит коробки со стеллажей на пустые полки
         add(new Upgrade(Upgrade.Kind.HELPER, null, 7, ty(3)));
 
         //доставка: табличка с грузовиком, правее неё — квадратики заказа (их ставит Shop, когда товар можно продавать)
@@ -92,7 +94,7 @@ public class Warehouse extends Room {
     static final int ORDER_COL = 2, ORDER_ROW = 12;
 
     /** Puts the delivery square of a product, unless it is already there. */
-    void addOrderSpot(Product product) {
+    public void addOrderSpot(Product product) {
         for (Upgrade u : upgrades) if (u.getKind() == Upgrade.Kind.ORDER && u.getProduct() == product) return;
         add(new Upgrade(Upgrade.Kind.ORDER, product, ORDER_COL + product.ordinal(), ty(ORDER_ROW)));
     }

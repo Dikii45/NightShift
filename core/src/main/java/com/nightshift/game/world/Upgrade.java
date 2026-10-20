@@ -1,4 +1,4 @@
-package com.nightshift.game;
+package com.nightshift.game.world;
 
 
 public class Upgrade {

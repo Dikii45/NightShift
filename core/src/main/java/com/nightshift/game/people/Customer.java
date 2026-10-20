@@ -1,4 +1,8 @@
-package com.nightshift.game;
+package com.nightshift.game.people;
+
+import com.nightshift.game.world.Fixture;
+import com.nightshift.game.world.Product;
+import com.nightshift.game.world.Room;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
@@ -37,35 +41,35 @@ public class Customer extends Walker {
         return room;
     }
 
-    void setRoom(Room room) {
+    public void setRoom(Room room) {
         this.room = room;
     }
 
-    boolean isCrossing() {
+    public boolean isCrossing() {
         return crossing;
     }
 
-    Room getNextRoom() {
+    public Room getNextRoom() {
         return nextRoom;
     }
 
-    int getNextTx() {
+    public int getNextTx() {
         return nextTx;
     }
 
-    int getNextTy() {
+    public int getNextTy() {
         return nextTy;
     }
 
     /** Remembers where to go after walking through the door into another room. */
-    void planCrossing(Room room, int tx, int ty) {
+    public void planCrossing(Room room, int tx, int ty) {
         crossing = true;
         nextRoom = room;
         nextTx = tx;
         nextTy = ty;
     }
 
-    void stopCrossing() {
+    public void stopCrossing() {
         crossing = false;
     }
 
@@ -73,7 +77,7 @@ public class Customer extends Walker {
         return targetShelf;
     }
 
-    void setTargetShelf(Fixture shelf) {
+    public void setTargetShelf(Fixture shelf) {
         targetShelf = shelf;
     }
 
@@ -81,7 +85,7 @@ public class Customer extends Walker {
         return state;
     }
 
-    void setState(State state) {
+    public void setState(State state) {
         this.state = state;
     }
 
@@ -99,7 +103,7 @@ public class Customer extends Walker {
     }
 
     /** Makes this customer a special guest, who waits as long as the guest's temper allows. */
-    void setVisitor(Visitor visitor) {
+    public void setVisitor(Visitor visitor) {
         this.visitor = visitor;
         maxPatience = patience = visitor.getPatience();
     }
@@ -109,11 +113,11 @@ public class Customer extends Walker {
         return done;
     }
 
-    void markDone() {
+    public void markDone() {
         done = true;
     }
 
-    void addWishes(Array<Product> products) {
+    public void addWishes(Array<Product> products) {
         wishes.addAll(products);
     }
 
@@ -122,15 +126,15 @@ public class Customer extends Walker {
         return wishes.get(wishIndex);
     }
 
-    boolean hasWishesLeft() {
+    public boolean hasWishesLeft() {
         return wishIndex < wishes.size;
     }
 
-    void nextWish() {
+    public void nextWish() {
         wishIndex++;
     }
 
-    void addToBasket(Product product) {
+    public void addToBasket(Product product) {
         basket.add(product);
     }
 
@@ -144,33 +148,33 @@ public class Customer extends Walker {
         return sum;
     }
 
-    void startTimer(float seconds) {
+    public void startTimer(float seconds) {
         timer = seconds;
     }
 
     /** Counts the timer down; returns true once it has run out. */
-    boolean tickTimer(float delta) {
+    public boolean tickTimer(float delta) {
         timer -= delta;
         return timer <= 0;
     }
 
-    void resetPatience() {
+    public void resetPatience() {
         patience = maxPatience;
     }
 
     /** Patience drains while waiting; returns true once it has run out. */
-    boolean losePatience(float delta) {
+    public boolean losePatience(float delta) {
         patience -= delta;
         return patience <= 0;
     }
 
-    void setPath(Array<Vector2> newPath) {
+    public void setPath(Array<Vector2> newPath) {
         path.clear();
         path.addAll(newPath);
     }
 
     /** Walks along the current path; returns true once there is nowhere left to go. */
-    boolean followPath(float delta) {
+    public boolean followPath(float delta) {
         if (path.isEmpty()) {
             setMoving(false);
             animate(delta);

@@ -1,4 +1,6 @@
-package com.nightshift.game;
+package com.nightshift.game.world;
+
+import com.nightshift.game.res.Art;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 

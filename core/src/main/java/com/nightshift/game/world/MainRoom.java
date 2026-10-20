@@ -1,4 +1,7 @@
-package com.nightshift.game;
+package com.nightshift.game.world;
+
+import com.nightshift.game.people.Walker;
+import com.nightshift.game.res.Art;
 
 /** The sales floor with the register, plus the back room with the door to the warehouse. Customers come in through its door. */
 public class MainRoom extends Room {
@@ -22,27 +25,25 @@ public class MainRoom extends Room {
     };
 
     public static final int DOOR_COL = 11;
-    static final int DOOR_ROW = 13;
+    public static final int DOOR_ROW = 13;
     //проём на склад в верхней стене подсобки: колонки 18-19, ряд 2 (W на карте)
-    static final int WAREHOUSE_DOOR_COL = 18, WAREHOUSE_DOOR_ROW = 2;
+    public static final int WAREHOUSE_DOOR_COL = 18, WAREHOUSE_DOOR_ROW = 2;
     //дверь в холодильную комнату в правой стене (C на карте), ряды PASSAGE_TOP_ROW..PASSAGE_BOTTOM_ROW
-    static final int COLD_DOOR_COL = 23;
+    public static final int COLD_DOOR_COL = 23;
     //большая кофемашина: в подсобке у правой стены, под растением. COFFEE_ROW — её верхняя клетка, высота 2 клетки
     static final int COFFEE_COL = 22, COFFEE_ROW = 4, COFFEE_HEIGHT = 2;
     //окно в верхней стене (колонки 11-13): за ним небо меняется от ночи к рассвету. Здесь — левый нижний угол рамки в пикселях
-    static final float WINDOW_X = 11 * T, WINDOW_Y = ty(2) * T + 5;
+    public static final float WINDOW_X = 11 * T, WINDOW_Y = ty(2) * T + 5;
     //касса: левый край прилавка и его ряд. Всё остальное ниже считается от них — двигай кассу только здесь
     static final int COUNTER_COL = 14, COUNTER_ROW = 11, COUNTER_WIDTH = 5;
     //середина прилавка: здесь стоит касса, напротив неё — первый в очереди и кассир
     static final int COUNTER_MIDDLE = COUNTER_COL + COUNTER_WIDTH / 2;
     //очередь: над прилавком (ряд COUNTER_ROW - 1), первый — напротив кассы, остальные вдоль прилавка влево
-    static final int[][] QUEUE = queueAlongCounter(5);
+    public static final int[][] QUEUE = queueAlongCounter(5);
     //куда смотрят покупатели в очереди — на прилавок, он ниже них
-    static final int QUEUE_FACING = Walker.DOWN;
+    public static final int QUEUE_FACING = Walker.DOWN;
     //где стоит кассир — под прилавком напротив кассы; пробить товар можно только из-под прилавка, глядя вверх
-    static final int CASHIER_COL = COUNTER_MIDDLE, CASHIER_ROW = COUNTER_ROW + 1;
-    //нанятый помощник стоит за прилавком левее кассира
-    static final int HELPER_COL = CASHIER_COL - 1, HELPER_ROW = CASHIER_ROW;
+    public static final int CASHIER_COL = COUNTER_MIDDLE, CASHIER_ROW = COUNTER_ROW + 1;
 
     /** Queue slots {column, row}: the first one faces the register, the next ones line up to the left above the counter. */
     private static int[][] queueAlongCounter(int length) {
@@ -113,7 +114,7 @@ public class MainRoom extends Room {
      * Where the extra shelves of a product go, in the order they are bought: {column, row}, like in shelf().
      * Each product has its own row and at most 2 extra shelves, which continue the row to the right.
      */
-    int[][] extraShelfSlots(Product product) {
+    public int[][] extraShelfSlots(Product product) {
         switch (product) {
             case CARROT:  return new int[][]{{5, 3}, {8, 3}};
             case TOMATO:  return new int[][]{{5, 5}, {8, 5}};

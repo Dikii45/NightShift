@@ -1,13 +1,29 @@
 package com.nightshift.game;
 
+import com.nightshift.game.people.Customer;
+import com.nightshift.game.people.Player;
+import com.nightshift.game.people.Stocker;
+import com.nightshift.game.people.Visitor;
+import com.nightshift.game.people.Walker;
+import com.nightshift.game.res.Art;
+import com.nightshift.game.res.Lang;
+import com.nightshift.game.res.Sounds;
+import com.nightshift.game.world.ColdRoom;
+import com.nightshift.game.world.Fixture;
+import com.nightshift.game.world.MainRoom;
+import com.nightshift.game.world.Product;
+import com.nightshift.game.world.Room;
+import com.nightshift.game.world.Upgrade;
+import com.nightshift.game.world.Warehouse;
+
 import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
-import static com.nightshift.game.MainRoom.*;
-import static com.nightshift.game.Room.*;
+import static com.nightshift.game.world.MainRoom.*;
+import static com.nightshift.game.world.Room.*;
 
 /** The rules of a night shift: the cashier, the customers, the money and the rooms they move between. */
 public class Shop {
@@ -23,9 +39,10 @@ public class Shop {
     //беспорядок: шанс уронить товар, сколько пятен может быть сразу и насколько быстрее злится очередь из-за каждого
     private static final float SPILL_CHANCE = 0.08f, SPILL_IMPATIENCE = 0.25f;
     private static final int MAX_SPILLS = 4;
-    //помощник: за сколько секунд пробивает покупателя и сколько получает за ночь
-    private static final float HELPER_TIME = 3f;
+    //грузчик: сколько получает за ночь, сколько возится у стеллажа и у полки, где ждёт работу (на складе, у двери)
     public static final int HELPER_WAGE = 15;
+    private static final float STOCKER_TAKE_TIME = 0.6f, STOCKER_UNPACK_TIME = 1.2f;
+    private static final int STOCKER_REST_COL = Warehouse.DOOR_COL - 1, STOCKER_REST_ROW = Warehouse.DOOR_ROW - 1;
 
     // Золотой цвет — для заработанных денег, красный — для плохих новостей, белый — для информации.
     public static final Color GOOD = Color.valueOf("f5d76e"), BAD = Color.valueOf("ff7b6b"), INFO = Color.WHITE;
@@ -144,8 +161,7 @@ public class Shop {
     private final Array<Spill> spills = new Array<>();               //беспорядок на полу
     private final Array<Visitor> metTonight = new Array<>();         //особые гости, которые уже приходили этой ночью
     private Dialogue dialogue;                                       //разговор с гостем; пока он идёт, игра стоит
-    private Walker helper;                                           //нанятый помощник, или null
-    private float helperTimer;                                       //сколько помощник уже пробивает покупателя
+    private Stocker stocker;                                         //нанятый грузчик, или null
 
     //начнем с заставки)
     private Phase phase = Phase.TITLE;
@@ -268,12 +284,12 @@ public class Shop {
         return dialogue;
     }
 
-    /** The hired helper standing behind the counter, or null if there is none. */
-    public Walker getHelper() {
-        return helper;
+    /** The hired stocker carrying boxes to the shelves, or null if there is none. */
+    public Stocker getStocker() {
+        return stocker;
     }
 
-    /** What the helper was paid at the end of the night that just ended (0 without a helper). */
+    /** What the stocker was paid at the end of the night that just ended (0 without a stocker). */
     public int getWagePaid() {
         return wagePaid;
     }
@@ -330,7 +346,7 @@ public class Shop {
         clock += delta / SECONDS_PER_HOUR;
         updateTruck();
         updateEnergy(delta);
-        updateHelper(delta);
+        updateStocker(delta);
         //перемещение героя
         updatePlayer(delta);
 
@@ -350,9 +366,9 @@ public class Shop {
         if (clock >= SHIFT_HOURS && customers.isEmpty()) endNight();
     }
 
-    /** The last customer is gone: the helper gets paid and the night's results are shown. */
+    /** The last customer is gone: the stocker gets paid and the night's results are shown. */
     private void endNight() {
-        wagePaid = helper != null ? HELPER_WAGE : 0;
+        wagePaid = stocker != null ? HELPER_WAGE : 0;
         money -= wagePaid;
         phase = Phase.SUMMARY;
     }
@@ -372,6 +388,7 @@ public class Shop {
         player.restoreEnergy();             // за день герой выспался
         spills.clear();                     // днём прибралась дневная смена
         metTonight.clear();
+        resetStocker();
         enter(mainRoom, CASHIER_COL, ty(CASHIER_ROW));
         phase = Phase.SHIFT;
         saveGame();                         // автосохранение: в начале каждой ночи
@@ -712,29 +729,177 @@ public class Shop {
         leave(c);
     }
 
-    // ---------------------------------------------------------------- the helper
+    // ---------------------------------------------------------------- the stocker
 
-    /** The helper rings up whoever waits first in the queue, a bit slower than the cashier. Special guests want to talk to you. */
-    private void updateHelper(float delta) {
-        Customer first = queue.isEmpty() ? null : queue.first();
-        if (helper == null || first == null || first.getState() != Customer.State.QUEUED || first.getVisitor() != null) {
-            helperTimer = 0;
+    /*
+     * Грузчик работает по кругу: ищет работу → идёт к стеллажу → берёт коробку → несёт к полке → раскладывает → снова ищет.
+     * Работа для него — полка, на которую влезает целая коробка (то есть пустая): тогда ничего не остаётся в руках.
+     * Если герой успел заполнить полку раньше, остаток грузчик несёт на другую такую же полку или возвращает коробку на склад.
+     */
+    private void updateStocker(float delta) {
+        Stocker s = stocker;
+        if (s == null) return;
+        boolean arrived = s.followPath(delta);
+        // дошёл до двери, а цель в другой комнате — проходит в следующую комнату и идёт дальше
+        if (arrived && s.getRoom() != s.getGoalRoom()) {
+            Room.Door door = s.getRoom().doorTo(nextRoomOnWay(s.getRoom(), s.getGoalRoom()));
+            s.setRoom(door.getTo());
+            s.setPosition(tileX(door.getToTx()), tileY(door.getToTy()));
+            walkOn(s);
             return;
         }
-        helperTimer += delta;
-        if (helperTimer >= HELPER_TIME) {
-            helperTimer = 0;
-            checkout(first);
+        switch (s.getState()) {
+            case IDLE:
+            case TO_REST:
+                // пока отдыхает или идёт отдыхать — всё время поглядывает, не появилась ли работа
+                if (findStockerJob(s)) break;
+                if (s.getState() == Stocker.State.TO_REST && arrived) s.setState(Stocker.State.IDLE);
+                else if (s.getState() == Stocker.State.IDLE && !atRest(s)) {
+                    sendStocker(s, warehouse, STOCKER_REST_COL, ty(STOCKER_REST_ROW), Stocker.State.TO_REST);
+                }
+                break;
+            case TO_RACK:
+                if (arrived) startStockerWork(s, STOCKER_TAKE_TIME);
+                break;
+            case TO_SHELF:
+                if (arrived) startStockerWork(s, STOCKER_UNPACK_TIME);
+                break;
+            case WORKING:
+                if (s.tickTimer(delta)) finishStockerWork(s);
+                break;
         }
     }
 
-    private void hireHelper() {
-        helper = new Walker(art.helper, tileX(HELPER_COL), tileY(ty(HELPER_ROW)));
-        helper.setDir(Walker.UP);
+    /** Looks for something to do; returns true and sends the stocker off if there is something. */
+    private boolean findStockerJob(Stocker s) {
+        Product carried = s.getCarrying();
+        if (carried != null) {
+            // в руках остаток — сначала пристроить его
+            Fixture shelf = shelfWithRoom(carried, 1);
+            if (shelf != null) {
+                goToFixture(s, shelf, roomFor(carried), Stocker.State.TO_SHELF);
+                return true;
+            }
+            Fixture rack = rackOf(carried);
+            if (s.getCarryCount() == Product.BOX_SIZE && rack != null && rack.getStock() < Fixture.RACK_CAPACITY) {
+                goToFixture(s, rack, warehouse, Stocker.State.TO_RACK);   // целая коробка — вернём на стеллаж
+                return true;
+            }
+            return false;                                                   // неполная коробка: ждёт, пока на полке освободится место
+        }
+        // руки пустые: самая пустая полка, для которой на складе есть коробка
+        Fixture best = null;
+        for (Product product : Product.values()) {
+            Fixture rack = rackOf(product);
+            if (rack == null || rack.getStock() == 0) continue;
+            Fixture shelf = shelfWithRoom(product, Product.BOX_SIZE);
+            if (shelf != null && (best == null || shelf.getStock() < best.getStock())) best = shelf;
+        }
+        if (best == null) return false;
+        goToFixture(s, rackOf(best.getProduct()), warehouse, Stocker.State.TO_RACK);
+        return true;
+    }
+
+    private void startStockerWork(Stocker s, float time) {
+        Fixture f = s.getTarget();
+        s.face(f.px() + f.getW() * T / 2f - s.getX(), f.py() + T / 2f - s.getY());
+        s.setState(Stocker.State.WORKING);
+        s.startTimer(time);
+    }
+
+    /** The stocker has stood by the rack or shelf long enough: takes or leaves the box, or unpacks it. */
+    private void finishStockerWork(Stocker s) {
+        Fixture f = s.getTarget();
+        Product product = f.getProduct();
+        s.setState(Stocker.State.IDLE);
+        if (f.getKind() == Fixture.Kind.RACK) {
+            if (s.getCarrying() == product) {                                 // принёс целую коробку обратно
+                f.addStock(1);
+                s.dropBox();
+                stockerSound();
+            } else if (s.getCarrying() == null && f.getStock() > 0 && shelfWithRoom(product, 1) != null) {
+                f.takeOne();
+                s.takeBox(product);
+                stockerSound();
+            }
+        } else if (s.getCarrying() == product) {
+            int moved = Math.min(Fixture.SHELF_CAPACITY - f.getStock(), s.getCarryCount());
+            f.addStock(moved);
+            s.unpack(moved);
+            if (moved > 0) stockerSound();
+        }
+        findStockerJob(s);              // сразу следующее дело: отнести взятую коробку, пристроить остаток или новая полка
+    }
+
+    /** The shelf of this product (if it is on sale) with the fewest items and room for at least {@code space} more. */
+    private Fixture shelfWithRoom(Product product, int space) {
+        if (!onSale(product)) return null;
+        Fixture best = null;
+        for (Fixture f : roomFor(product).getFixtures()) {
+            if (f.getKind() != Fixture.Kind.SHELF || f.getProduct() != product) continue;
+            if (Fixture.SHELF_CAPACITY - f.getStock() < space) continue;
+            if (best == null || f.getStock() < best.getStock()) best = f;
+        }
+        return best;
+    }
+
+    private Fixture rackOf(Product product) {
+        for (Fixture f : warehouse.getFixtures()) if (f.getKind() == Fixture.Kind.RACK && f.getProduct() == product) return f;
+        return null;
+    }
+
+    private void goToFixture(Stocker s, Fixture f, Room room, Stocker.State state) {
+        s.setTarget(f);
+        sendStocker(s, room, f.getAccessX(), f.getAccessY(), state);
+    }
+
+    private void sendStocker(Stocker s, Room room, int tx, int ty, Stocker.State state) {
+        s.setGoal(room, tx, ty);
+        s.setState(state);
+        walkOn(s);
+    }
+
+    /** Sets the path: straight to the goal in this room, or to the door that leads towards it. */
+    private void walkOn(Stocker s) {
+        Room here = s.getRoom(), goal = s.getGoalRoom();
+        if (here == goal) {
+            s.setPath(here.findPath(s.getX(), s.getY(), s.getGoalTx(), s.getGoalTy()));
+        } else {
+            Room.Door door = here.doorTo(nextRoomOnWay(here, goal));
+            s.setPath(here.findPath(s.getX(), s.getY(), door.getTx(), door.getTy()));
+        }
+    }
+
+    /** Every room has a door to the sales floor, so the way from the warehouse to the cold room goes through it. */
+    private Room nextRoomOnWay(Room from, Room to) {
+        return from.doorTo(to) != null ? to : mainRoom;
+    }
+
+    private boolean atRest(Stocker s) {
+        return s.getRoom() == warehouse && MathUtils.floor(s.getX() / T) == STOCKER_REST_COL
+            && MathUtils.floor(s.getY() / T) == ty(STOCKER_REST_ROW);
+    }
+
+    /** The box thump is heard only in the room the cashier is in. */
+    private void stockerSound() {
+        if (stocker.getRoom() == current) sounds.play(Sounds.Sfx.BOX);
+    }
+
+    private void hireStocker() {
+        stocker = new Stocker(art.helper, warehouse, tileX(STOCKER_REST_COL), tileY(ty(STOCKER_REST_ROW)));
         for (Upgrade u : warehouse.upgrades) if (u.getKind() == Upgrade.Kind.HELPER) {
             warehouse.upgrades.removeValue(u, true);    // наняли — квадратик пропадает
             break;
         }
+    }
+
+    /** A new night: the stocker starts again at the warehouse; a whole box left in their hands goes back on its rack. */
+    private void resetStocker() {
+        if (stocker == null) return;
+        Product carried = stocker.getCarrying();
+        Fixture rack = carried != null ? rackOf(carried) : null;
+        if (rack != null && stocker.getCarryCount() == Product.BOX_SIZE && rack.getStock() < Fixture.RACK_CAPACITY) rack.addStock(1);
+        stocker = new Stocker(art.helper, warehouse, tileX(STOCKER_REST_COL), tileY(ty(STOCKER_REST_ROW)));
     }
 
     // ---------------------------------------------------------------- mess on the floor
@@ -977,7 +1142,7 @@ public class Shop {
             orderBox(upgrade);
         } else if (upgrade.getKind() == Upgrade.Kind.HELPER) {
             if (pay(upgrade)) {
-                hireHelper();
+                hireStocker();
                 say(player, Lang.t("helper.hired", HELPER_WAGE), GOOD);
             }
         }
@@ -1102,7 +1267,7 @@ public class Shop {
         save.putInteger("night", night);
         save.putInteger("money", money);
         save.putBoolean("coldRoom", coldRoomOpen);
-        save.putBoolean("helper", helper != null);
+        save.putBoolean("helper", stocker != null);
         save.putString("cargo", productNames(cargo));
         save.putString("extraShelves", productNames(extraShelves()));
         save.putString("mainStock", stocks(mainRoom, Fixture.Kind.SHELF));
@@ -1116,7 +1281,7 @@ public class Shop {
         night = save.getInteger("night", 1);
         money = save.getInteger("money", money);
         if (save.getBoolean("coldRoom", false)) unlockColdRoom();
-        if (save.getBoolean("helper", false)) hireHelper();
+        if (save.getBoolean("helper", false)) hireStocker();
         // докупленные полки ставим в том же порядке, в каком их покупали — тогда и запасы ложатся на свои места
         for (Product product : products(save.getString("extraShelves", ""))) placeShelf(product);
         setStocks(mainRoom, Fixture.Kind.SHELF, save.getString("mainStock", ""));

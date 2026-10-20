@@ -1,4 +1,4 @@
-package com.nightshift.game;
+package com.nightshift.game.people;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
@@ -36,25 +36,25 @@ public class Walker {
         return moving;
     }
 
-    void setPosition(float x, float y) {
+    public void setPosition(float x, float y) {
         this.x = x;
         this.y = y;
     }
 
-    void setDir(int dir) {
+    public void setDir(int dir) {
         this.dir = dir;
     }
 
-    void setMoving(boolean moving) {
+    public void setMoving(boolean moving) {
         this.moving = moving;
     }
 
-    void animate(float delta) {
+    public void animate(float delta) {
         animTime = moving ? animTime + delta : 0;
     }
 
     //куда повернуто лицо
-    void face(float dx, float dy) {
+    public void face(float dx, float dy) {
         if (Math.abs(dx) > Math.abs(dy)) dir = dx < 0 ? LEFT : RIGHT;
         else if (dy != 0) dir = dy < 0 ? DOWN : UP;
     }
