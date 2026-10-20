@@ -14,7 +14,9 @@ public class Customer extends Walker {
     private final Array<Product> basket = new Array<>();
     private int wishIndex;
     private State state = State.TO_SHELF;
-    private float timer, patience = PATIENCE;
+    private float timer, patience = PATIENCE, maxPatience = PATIENCE;
+    /** Who this is if it is a special guest with a dialogue, or null for an ordinary shopper. */
+    private Visitor visitor;
     private boolean done;
     private final Array<Vector2> path = new Array<>();
     /** The shelf the customer chose for the current wish; picked once so it doesn't change on the way. */
@@ -87,6 +89,21 @@ public class Customer extends Walker {
         return patience;
     }
 
+    /** How long this customer is willing to wait in the queue; special guests have their own temper. */
+    public float getMaxPatience() {
+        return maxPatience;
+    }
+
+    public Visitor getVisitor() {
+        return visitor;
+    }
+
+    /** Makes this customer a special guest, who waits as long as the guest's temper allows. */
+    void setVisitor(Visitor visitor) {
+        this.visitor = visitor;
+        maxPatience = patience = visitor.getPatience();
+    }
+
     /** True once the customer has walked out of the door. */
     public boolean isDone() {
         return done;
@@ -138,7 +155,7 @@ public class Customer extends Walker {
     }
 
     void resetPatience() {
-        patience = PATIENCE;
+        patience = maxPatience;
     }
 
     /** Patience drains while waiting; returns true once it has run out. */

@@ -29,6 +29,8 @@ public class MainRoom extends Room {
     static final int COLD_DOOR_COL = 23;
     //большая кофемашина: в подсобке у правой стены, под растением. COFFEE_ROW — её верхняя клетка, высота 2 клетки
     static final int COFFEE_COL = 22, COFFEE_ROW = 4, COFFEE_HEIGHT = 2;
+    //окно в верхней стене (колонки 11-13): за ним небо меняется от ночи к рассвету. Здесь — левый нижний угол рамки в пикселях
+    static final float WINDOW_X = 11 * T, WINDOW_Y = ty(2) * T + 5;
     //касса: левый край прилавка и его ряд. Всё остальное ниже считается от них — двигай кассу только здесь
     static final int COUNTER_COL = 14, COUNTER_ROW = 11, COUNTER_WIDTH = 5;
     //середина прилавка: здесь стоит касса, напротив неё — первый в очереди и кассир
@@ -39,6 +41,8 @@ public class MainRoom extends Room {
     static final int QUEUE_FACING = Walker.DOWN;
     //где стоит кассир — под прилавком напротив кассы; пробить товар можно только из-под прилавка, глядя вверх
     static final int CASHIER_COL = COUNTER_MIDDLE, CASHIER_ROW = COUNTER_ROW + 1;
+    //нанятый помощник стоит за прилавком левее кассира
+    static final int HELPER_COL = CASHIER_COL - 1, HELPER_ROW = CASHIER_ROW;
 
     /** Queue slots {column, row}: the first one faces the register, the next ones line up to the left above the counter. */
     private static int[][] queueAlongCounter(int length) {

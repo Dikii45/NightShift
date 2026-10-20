@@ -50,3 +50,6 @@
 # These two lines are used with mapping files; see https://developer.android.com/build/shrink-code#retracing
 -keepattributes LineNumberTable,SourceFile
 -renamesourcefileattribute SourceFile
+
+# FreeType (шрифты с кириллицей и иероглифами): не трогать при оптимизации релиза
+-keep class com.badlogic.gdx.graphics.g2d.freetype.** { *; }

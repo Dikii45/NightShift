@@ -66,6 +66,11 @@ public class Fixture {
         stock += amount;
     }
 
+    /** Used when a saved game is loaded. */
+    void setStock(int stock) {
+        this.stock = stock;
+    }
+
     /** Takes one item off the shelf; returns false if the shelf was empty. */
     boolean takeOne() {
         if (stock == 0) return false;

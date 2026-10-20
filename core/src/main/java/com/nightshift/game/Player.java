@@ -46,6 +46,11 @@ public class Player extends Walker {
         energy = MAX_ENERGY;
     }
 
+    /** A small pick-me-up, like a kind word or a purring cat. */
+    void addEnergy(float amount) {
+        energy = Math.min(MAX_ENERGY, energy + amount);
+    }
+
     public boolean isSleepy() {
         return energyShare() < SLEEPY;
     }

@@ -1,8 +1,8 @@
 package com.nightshift.game;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
@@ -19,6 +19,13 @@ public class Shop {
     public static final int TRUCK_CAPACITY = 6;        // сколько коробок помещается в машину
     private static final int COFFEE_PRICE = 3;         // чашка кофе
     private static final float YAWN_EVERY = 4f;        // как часто сонный герой зевает (секунды)
+    private static final float VISITOR_CHANCE = 0.15f; // шанс, что вместо обычного покупателя придёт особый гость
+    //беспорядок: шанс уронить товар, сколько пятен может быть сразу и насколько быстрее злится очередь из-за каждого
+    private static final float SPILL_CHANCE = 0.08f, SPILL_IMPATIENCE = 0.25f;
+    private static final int MAX_SPILLS = 4;
+    //помощник: за сколько секунд пробивает покупателя и сколько получает за ночь
+    private static final float HELPER_TIME = 3f;
+    public static final int HELPER_WAGE = 15;
 
     // Золотой цвет — для заработанных денег, красный — для плохих новостей, белый — для информации.
     public static final Color GOOD = Color.valueOf("f5d76e"), BAD = Color.valueOf("ff7b6b"), INFO = Color.WHITE;
@@ -71,7 +78,57 @@ public class Shop {
         }
     }
 
+    /** Something a customer dropped: lies on a tile until the cashier cleans it up. */
+    public static final class Spill {
+        private final Room room;
+        private final int tx, ty;
+
+        Spill(Room room, int tx, int ty) {
+            this.room = room;
+            this.tx = tx;
+            this.ty = ty;
+        }
+
+        public Room getRoom() {
+            return room;
+        }
+
+        public float px() {
+            return tx * T;
+        }
+
+        public float py() {
+            return ty * T;
+        }
+    }
+
+    /** A talk with a special guest at the register: first the guest speaks, then the cashier answers, then the guest replies. */
+    public static final class Dialogue {
+        private final Customer guest;
+        private Visitor.Choice chosen;         // null, пока игрок не выбрал ответ
+
+        Dialogue(Customer guest) {
+            this.guest = guest;
+        }
+
+        public Customer getGuest() {
+            return guest;
+        }
+
+        public Visitor getVisitor() {
+            return guest.getVisitor();
+        }
+
+        /** The cashier's answer, or null while they are still choosing. */
+        public Visitor.Choice getChosen() {
+            return chosen;
+        }
+    }
+
     private final Art art;                                          //картинка
+    private final Sounds sounds;                                    //звуки
+    private final Controls controls;                                //клавиатура и сенсорный экран
+    private final Preferences save;                                 //сохранение игры
     private final MainRoom mainRoom;                                 //торговый зал (покупатели ходят только тут)
     private final ColdRoom coldRoom;                                 //холодильный отдел
     private final Warehouse warehouse;                               //склад (сюда ходит только герой)
@@ -84,19 +141,27 @@ public class Shop {
     private final Array<Customer> customers = new Array<>();         //покупатели
     private final Array<Customer> queue = new Array<>();            //очередь
     private final Array<Floater> floaters = new Array<>();           //надписи
+    private final Array<Spill> spills = new Array<>();               //беспорядок на полу
+    private final Array<Visitor> metTonight = new Array<>();         //особые гости, которые уже приходили этой ночью
+    private Dialogue dialogue;                                       //разговор с гостем; пока он идёт, игра стоит
+    private Walker helper;                                           //нанятый помощник, или null
+    private float helperTimer;                                       //сколько помощник уже пробивает покупателя
 
     //начнем с заставки)
     private Phase phase = Phase.TITLE;
     private float clock;
-    private int night = 1, money = 30, served, lost, earned;
+    private int night = 1, money = 30, served, lost, earned, wagePaid;
 
     //промт внизу
     private String prompt = "";
     private float spawnTimer = 2f;      //каждые 2 секунды покупатель
     private float yawnTimer;            //до следующего зевка сонного героя
 
-    public Shop(Art art) {
+    public Shop(Art art, Sounds sounds, Controls controls, Preferences save) {
         this.art = art;
+        this.sounds = sounds;
+        this.controls = controls;
+        this.save = save;
         mainRoom = new MainRoom(art);
         coldRoom = new ColdRoom(art);
         warehouse = new Warehouse(art);
@@ -194,6 +259,30 @@ public class Shop {
         return prompt;
     }
 
+    public Array<Spill> getSpills() {
+        return spills;
+    }
+
+    /** The talk going on at the register, or null. */
+    public Dialogue getDialogue() {
+        return dialogue;
+    }
+
+    /** The hired helper standing behind the counter, or null if there is none. */
+    public Walker getHelper() {
+        return helper;
+    }
+
+    /** What the helper was paid at the end of the night that just ended (0 without a helper). */
+    public int getWagePaid() {
+        return wagePaid;
+    }
+
+    /** Hours since the shift started at 22:00: 0 at 22:00, 8 at 06:00. */
+    public float getClock() {
+        return clock;
+    }
+
     /** Moves the cashier into another room, standing on the given tile. */
     void enter(Room room, int tx, int ty) {
         current = room;
@@ -227,19 +316,21 @@ public class Shop {
         }
 
         //что делаем во время паузы
-        boolean confirm = Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.isKeyJustPressed(Input.Keys.SPACE);
         if (phase == Phase.TITLE) {
-            if (confirm) phase = Phase.SHIFT;
+            if (controls.confirm()) phase = Phase.SHIFT;
             return;
         }
         if (phase == Phase.SUMMARY) {
-            if (confirm) startNextNight();
+            if (controls.confirm()) startNextNight();
             return;
         }
+        // идёт разговор с гостем — весь мир ждёт, пока игрок ответит (ответы обрабатывает экран диалога)
+        if (dialogue != null) return;
 
         clock += delta / SECONDS_PER_HOUR;
         updateTruck();
         updateEnergy(delta);
+        updateHelper(delta);
         //перемещение героя
         updatePlayer(delta);
 
@@ -256,7 +347,14 @@ public class Shop {
             updateCustomer(c, delta);
             if (c.isDone()) customers.removeIndex(i);
         }
-        if (clock >= SHIFT_HOURS && customers.isEmpty()) phase = Phase.SUMMARY;
+        if (clock >= SHIFT_HOURS && customers.isEmpty()) endNight();
+    }
+
+    /** The last customer is gone: the helper gets paid and the night's results are shown. */
+    private void endNight() {
+        wagePaid = helper != null ? HELPER_WAGE : 0;
+        money -= wagePaid;
+        phase = Phase.SUMMARY;
     }
 
     private void startNextNight() {
@@ -272,7 +370,11 @@ public class Shop {
         order.clear();
         truckHere = false;
         player.restoreEnergy();             // за день герой выспался
+        spills.clear();                     // днём прибралась дневная смена
+        metTonight.clear();
+        enter(mainRoom, CASHIER_COL, ty(CASHIER_ROW));
         phase = Phase.SHIFT;
+        saveGame();                         // автосохранение: в начале каждой ночи
     }
 
     // ---------------------------------------------------------------- energy and coffee
@@ -286,7 +388,7 @@ public class Shop {
         }
         yawnTimer -= delta;
         if (yawnTimer <= 0) {
-            say(player, player.getEnergy() == 0 ? "Zzz... need coffee" : "*yawn*", BAD);
+            say(player, Lang.t(player.getEnergy() == 0 ? "energy.zzz" : "energy.yawn"), BAD);
             yawnTimer = YAWN_EVERY;
         }
     }
@@ -295,18 +397,19 @@ public class Shop {
     private void useCoffee(boolean use) {
         int energy = Math.round(player.energyShare() * 100);
         if (player.getEnergy() >= Player.MAX_ENERGY) {
-            prompt = "Coffee machine - you are wide awake";
+            prompt = Lang.t("coffee.awake");
             return;
         }
-        prompt = "[E] Coffee - $" + COFFEE_PRICE + " (energy " + energy + "%)";
+        prompt = Lang.t("coffee.prompt", COFFEE_PRICE, energy);
         if (!use) return;
         if (money < COFFEE_PRICE) {
-            say(player, "Not enough money", BAD);
+            say(player, Lang.t("money.short"), BAD);
             return;
         }
         money -= COFFEE_PRICE;
         player.restoreEnergy();
-        say(player, "-$" + COFFEE_PRICE + " Ahh, coffee!", GOOD);
+        sounds.play(Sounds.Sfx.COFFEE);
+        say(player, Lang.t("coffee.drink", COFFEE_PRICE), GOOD);
     }
 
     // ---------------------------------------------------------------- the night truck
@@ -315,11 +418,12 @@ public class Shop {
     private void updateTruck() {
         if (!truckHere && !cargo.isEmpty() && clock >= TRUCK_ARRIVES && clock < TRUCK_ARRIVES + TRUCK_WAIT) {
             truckHere = true;
-            say(player, "The truck is here!", GOOD);
+            say(player, Lang.t("truck.here"), GOOD);
+            sounds.play(Sounds.Sfx.TRUCK);
         }
         if (truckHere && clock >= TRUCK_ARRIVES + TRUCK_WAIT) {
             // не успели — машина уезжает вместе с оставшимися коробками, деньги за них пропали
-            say(player, "The truck left with " + cargo.size + (cargo.size == 1 ? " box" : " boxes"), BAD);
+            say(player, Lang.t("truck.left", cargo.size), BAD);
             cargo.clear();
             truckHere = false;
         }
@@ -328,20 +432,21 @@ public class Shop {
     /** Facing the gate: takes the next box out of the truck. */
     private void useDock(boolean use) {
         if (!truckHere) {
-            if (!cargo.isEmpty() && clock < TRUCK_ARRIVES) prompt = "A truck with " + cargo.size + " boxes comes at 02:00";
-            else prompt = "No truck tonight - order a delivery on the truck squares";
+            if (!cargo.isEmpty() && clock < TRUCK_ARRIVES) prompt = Lang.t("truck.coming", cargo.size);
+            else prompt = Lang.t("truck.none");
             return;
         }
         if (player.getCarrying() != null) {
-            prompt = "Your hands are full - put the box on its rack";
+            prompt = Lang.t("truck.handsFull");
             return;
         }
-        prompt = "[E] Unload a box of " + cargo.first().getTitle() + " (" + cargo.size + " left)";
+        prompt = Lang.t("truck.unload", cargo.first().getTitle(), cargo.size);
         if (!use) return;
         player.takeBox(cargo.removeIndex(0));
+        sounds.play(Sounds.Sfx.BOX);
         if (cargo.isEmpty()) {
             truckHere = false;              // всё разгрузили — машина уезжает довольная
-            say(player, "Truck unloaded!", GOOD);
+            say(player, Lang.t("truck.done"), GOOD);
         }
     }
 
@@ -357,12 +462,12 @@ public class Shop {
     /** A box ordered tonight comes with tomorrow's truck. It is paid now. */
     private void orderBox(Upgrade upgrade) {
         if (order.size >= TRUCK_CAPACITY) {
-            say(player, "The truck is full", BAD);
+            say(player, Lang.t("order.full"), BAD);
             return;
         }
         if (!pay(upgrade)) return;
         order.add(upgrade.getProduct());
-        say(player, "Ordered (" + order.size + "/" + TRUCK_CAPACITY + ")", GOOD);
+        say(player, Lang.t("order.done", order.size, TRUCK_CAPACITY), GOOD);
     }
 
     public int hour() {
@@ -393,17 +498,8 @@ public class Shop {
 
     private void updatePlayer(float delta) {
 
-        float vx = 0, vy = 0;
-        if (pressed(Input.Keys.A, Input.Keys.LEFT)) vx -= 1;
-        if (pressed(Input.Keys.D, Input.Keys.RIGHT)) vx += 1;
-        if (pressed(Input.Keys.W, Input.Keys.UP)) vy += 1;
-        if (pressed(Input.Keys.S, Input.Keys.DOWN)) vy -= 1;
-
-        //поправка на диагональ
-        if (vx != 0 && vy != 0) {
-            vx *= 0.7071f;
-            vy *= 0.7071f;
-        }
+        // куда идти — с клавиатуры или с экранного джойстика, Controls уже поправил диагональ
+        float vx = controls.moveX(), vy = controls.moveY();
 
         player.setMoving(vx != 0 || vy != 0);
         if (player.isMoving()) {
@@ -424,20 +520,16 @@ public class Shop {
             enter(door.getTo(), door.getToTx() + feetX - door.getTx(), door.getToTy() + feetY - door.getTy());
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.Q) && player.getCarrying() != null) {
-            say(player, "Box dropped", BAD);
+        if (controls.drop() && player.getCarrying() != null) {
+            say(player, Lang.t("box.dropped"), BAD);
             player.dropBox();
         }
 
-        //взаимодействие: сначала улучшалка под ногами, если её нет — мебель перед героем
-        boolean use = Gdx.input.isKeyJustPressed(Input.Keys.E) || Gdx.input.isKeyJustPressed(Input.Keys.SPACE);
-        if (!interactUpgrade(use)) interact(use);
+        //взаимодействие: сначала улучшалка под ногами, потом беспорядок, потом мебель перед героем
+        boolean use = controls.use();
+        if (!interactUpgrade(use) && !cleanSpill(use)) interact(use);
 
 
-    }
-
-    private static boolean pressed(int key, int alternative) {
-        return Gdx.input.isKeyPressed(key) || Gdx.input.isKeyPressed(alternative);
     }
 
     //проверка блокирует ли что-то для передвижения
@@ -495,43 +587,46 @@ public class Shop {
     /** A warehouse rack: take a box with empty hands, or put a full box of the same product back. */
     private void useRack(Fixture rack, boolean use) {
         Product product = rack.getProduct();
-        String label = product.getTitle() + " boxes " + rack.getStock() + "/" + Fixture.RACK_CAPACITY;
+        String label = Lang.t("rack.label", product.getTitle(), rack.getStock(), Fixture.RACK_CAPACITY);
         if (player.getCarrying() == null) {
             if (rack.getStock() == 0) {
-                prompt = label + " - empty, order more";
+                prompt = Lang.t("rack.empty", label);
                 return;
             }
-            prompt = "[E] Take a box - " + label;
+            prompt = Lang.t("rack.take", label);
             if (!use) return;
             rack.takeOne();
             player.takeBox(product);
+            sounds.play(Sounds.Sfx.BOX);
         } else if (player.getCarrying() != product) {
-            prompt = label + " - wrong box";
+            prompt = Lang.t("rack.wrong", label);
         } else if (rack.getStock() >= Fixture.RACK_CAPACITY) {
-            prompt = label + " - the rack is full";
+            prompt = Lang.t("rack.full", label);
         } else if (player.getCarryCount() < Product.BOX_SIZE) {
-            prompt = label + " - only full boxes go on the rack";
+            prompt = Lang.t("rack.partial", label);
         } else {
-            prompt = "[E] Put the box away - " + label;
+            prompt = Lang.t("rack.put", label);
             if (!use) return;
             rack.addStock(1);
             player.dropBox();
+            sounds.play(Sounds.Sfx.BOX);
         }
     }
 
     private void useShelf(Fixture shelf, boolean use) {
         Product product = shelf.getProduct();
-        String label = product.getTitle() + " " + shelf.getStock() + "/" + Fixture.SHELF_CAPACITY;
+        String label = Lang.t("shelf.label", product.getTitle(), shelf.getStock(), Fixture.SHELF_CAPACITY);
         if (player.getCarrying() == product && shelf.getStock() < Fixture.SHELF_CAPACITY) {
-            prompt = "[E] Restock " + label;
+            prompt = Lang.t("shelf.restock", label);
             if (!use) return;
             int moved = Math.min(Fixture.SHELF_CAPACITY - shelf.getStock(), player.getCarryCount());
             shelf.addStock(moved);
             player.unpack(moved);
+            sounds.play(Sounds.Sfx.BOX);
         } else if (player.getCarrying() != null && player.getCarrying() != product) {
-            prompt = label + " - wrong box";
+            prompt = Lang.t("shelf.wrong", label);
         } else if (shelf.getStock() == 0) {
-            prompt = label + " - empty! Bring a box from the warehouse";
+            prompt = Lang.t("shelf.empty", label);
         } else {
             prompt = label;
         }
@@ -540,16 +635,52 @@ public class Shop {
     private void useCounter(Fixture counter, boolean use) {
         // пробивать можно только из-за прилавка: герой стоит под кассой и смотрит вверх на неё
         if (!isBehindCounter(counter)) {
-            prompt = "Go behind the counter to ring up";
+            prompt = Lang.t("counter.behind");
             return;
         }
         Customer c = queue.isEmpty() ? null : queue.first();
         if (c == null || c.getState() != Customer.State.QUEUED) {
-            prompt = "Nobody at the register";
+            prompt = Lang.t("counter.nobody");
             return;
         }
-        prompt = "[E] Ring up " + c.basketSize() + (c.basketSize() == 1 ? " item" : " items") + " - $" + c.total();
+        // особый гость не просто платит — с ним надо поговорить
+        if (c.getVisitor() != null) {
+            prompt = Lang.t("counter.talk", c.getVisitor().getName());
+            if (use) startDialogue(c);
+            return;
+        }
+        prompt = Lang.t("counter.ring", c.basketSize(), c.total());
         if (use) checkout(c);
+    }
+
+    // ---------------------------------------------------------------- talking to special guests
+
+    private void startDialogue(Customer guest) {
+        dialogue = new Dialogue(guest);
+        player.setDir(Walker.UP);
+        player.setMoving(false);
+        guest.setDir(Walker.DOWN);
+        prompt = "";
+        sounds.play(Sounds.Sfx.TALK);
+    }
+
+    /** The cashier picks an answer: the guest replies, and what the answer brings happens. */
+    public void choose(int index) {
+        if (dialogue == null || dialogue.chosen != null) return;
+        Visitor.Choice[] choices = dialogue.getVisitor().getChoices();
+        if (index < 0 || index >= choices.length) return;
+        dialogue.chosen = choices[index];
+        if (dialogue.chosen.getEnergy() > 0) player.addEnergy(dialogue.chosen.getEnergy());
+        sounds.play(Sounds.Sfx.TALK);
+    }
+
+    /** After the reply has been read: the guest pays (plus whatever the answer brought) and leaves. */
+    public void closeDialogue() {
+        if (dialogue == null || dialogue.chosen == null) return;
+        Customer guest = dialogue.guest;
+        int tip = dialogue.chosen.getTip();
+        dialogue = null;
+        ringUp(guest, tip);
     }
 
     /** The cashier is in the row right below the counter, within its width, and faces up at it. */
@@ -560,21 +691,97 @@ public class Shop {
         return below && underIt && player.getDir() == Walker.UP;
     }
 
+    /** An ordinary customer pays: a tip if they didn't have to wait long. */
     private void checkout(Customer c) {
-        int total = c.total();
-        int tip = c.getPatience() > Customer.PATIENCE * 0.6f ? 1 + total / 5 : 0;
-        money += total + tip;
-        earned += total + tip;
-        served++;
-        say(c, tip > 0 ? "+$" + total + " (tip $" + tip + ")" : "+$" + total, GOOD);
+        int tip = c.getPatience() > c.getMaxPatience() * 0.6f ? 1 + c.total() / 5 : 0;
+        ringUp(c, tip);
+    }
+
+    /** Takes the money for the basket plus the tip (a negative tip is money the cashier spent), and lets the customer go. */
+    private void ringUp(Customer c, int tip) {
+        int total = c.total(), sum = total + tip;
+        money += sum;
+        earned += sum;
+        if (c.basketSize() > 0) served++;                 // кот ничего не покупает — он не покупатель
+        if (tip > 0 && total > 0) say(c, Lang.t("money.tip", total, tip), GOOD);
+        else if (sum > 0) say(c, Lang.t("money.plus", sum), GOOD);
+        else if (sum < 0) say(c, Lang.t("money.minus", -sum), INFO);
+        if (sum > 0) sounds.play(Sounds.Sfx.REGISTER);
         queue.removeValue(c, true);
         refreshQueue();
         leave(c);
     }
 
+    // ---------------------------------------------------------------- the helper
+
+    /** The helper rings up whoever waits first in the queue, a bit slower than the cashier. Special guests want to talk to you. */
+    private void updateHelper(float delta) {
+        Customer first = queue.isEmpty() ? null : queue.first();
+        if (helper == null || first == null || first.getState() != Customer.State.QUEUED || first.getVisitor() != null) {
+            helperTimer = 0;
+            return;
+        }
+        helperTimer += delta;
+        if (helperTimer >= HELPER_TIME) {
+            helperTimer = 0;
+            checkout(first);
+        }
+    }
+
+    private void hireHelper() {
+        helper = new Walker(art.helper, tileX(HELPER_COL), tileY(ty(HELPER_ROW)));
+        helper.setDir(Walker.UP);
+        for (Upgrade u : warehouse.upgrades) if (u.getKind() == Upgrade.Kind.HELPER) {
+            warehouse.upgrades.removeValue(u, true);    // наняли — квадратик пропадает
+            break;
+        }
+    }
+
+    // ---------------------------------------------------------------- mess on the floor
+
+    /** A customer drops what they picked: it breaks and leaves a mess on their tile. */
+    private void spill(Customer c) {
+        int tx = MathUtils.floor(c.getX() / T), ty = MathUtils.floor((c.getY() + 3) / T);
+        for (Spill s : spills) if (s.room == c.getRoom() && s.tx == tx && s.ty == ty) return;
+        spills.add(new Spill(c.getRoom(), tx, ty));
+        say(c, Lang.t("spill.oops"), BAD);
+        sounds.play(Sounds.Sfx.SPLASH);
+    }
+
+    /** The mess under the cashier's feet or right in front of them can be cleaned up; returns false if there is none. */
+    private boolean cleanSpill(boolean use) {
+        int feetX = MathUtils.floor(player.getX() / T), feetY = MathUtils.floor((player.getY() + 3) / T);
+        int frontX = feetX, frontY = feetY;
+        switch (player.getDir()) {
+            case Walker.DOWN: frontY--; break;
+            case Walker.UP: frontY++; break;
+            case Walker.LEFT: frontX--; break;
+            default: frontX++; break;
+        }
+        for (int i = 0; i < spills.size; i++) {
+            Spill s = spills.get(i);
+            if (s.room != current) continue;
+            if ((s.tx == feetX && s.ty == feetY) || (s.tx == frontX && s.ty == frontY)) {
+                prompt = Lang.t("spill.prompt");
+                if (use) {
+                    spills.removeIndex(i);
+                    say(player, Lang.t("spill.clean"), GOOD);
+                    sounds.play(Sounds.Sfx.CLEAN);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
     // ---------------------------------------------------------------- customers
 
     private void spawnCustomer() {
+        Visitor visitor = MathUtils.randomBoolean(VISITOR_CHANCE) ? pickVisitor() : null;
+        if (visitor != null) {
+            spawnVisitor(visitor);
+            return;
+        }
         Customer c = new Customer(art.customers.random(), mainRoom, tileX(DOOR_COL), tileY(ty(DOOR_ROW)));
         Array<Product> shoppingList = new Array<>();
         for (Product product : Product.values()) if (onSale(product)) shoppingList.add(product);
@@ -582,7 +789,47 @@ public class Shop {
         shoppingList.truncate(MathUtils.random(1, 3));
         c.addWishes(shoppingList);
         customers.add(c);
+        sounds.play(Sounds.Sfx.BELL);
         nextStep(c);
+    }
+
+    /** A special guest who hasn't been here tonight and whose product is on sale, or null if nobody fits. */
+    private Visitor pickVisitor() {
+        Array<Visitor> candidates = new Array<>();
+        for (Visitor v : Visitor.values()) {
+            if (metTonight.contains(v, true)) continue;
+            if (v.getWants() != null && !onSale(v.getWants())) continue;
+            candidates.add(v);
+        }
+        return candidates.isEmpty() ? null : candidates.random();
+    }
+
+    private void spawnVisitor(Visitor visitor) {
+        Customer c = new Customer(framesFor(visitor), mainRoom, tileX(DOOR_COL), tileY(ty(DOOR_ROW)));
+        c.setVisitor(visitor);
+        Array<Product> shoppingList = new Array<>();
+        if (visitor.getWants() != null) {
+            shoppingList.add(visitor.getWants());
+        } else if (visitor.buysSomething()) {
+            // берёт одну любую вещь из того, что есть в продаже
+            for (Product product : Product.values()) if (onSale(product)) shoppingList.add(product);
+            shoppingList.shuffle();
+            shoppingList.truncate(1);
+        }
+        c.addWishes(shoppingList);
+        customers.add(c);
+        metTonight.add(visitor);
+        sounds.play(Sounds.Sfx.BELL);
+        nextStep(c);
+    }
+
+    private TextureRegion[][] framesFor(Visitor visitor) {
+        switch (visitor) {
+            case GRANDPA: return art.grandpa;
+            case TAXI_DRIVER: return art.taxiDriver;
+            case NURSE: return art.nurse;
+            default: return art.cat;
+        }
     }
 
     private void updateCustomer(Customer c, float delta) {
@@ -610,9 +857,10 @@ public class Shop {
                     c.setState(Customer.State.QUEUED);
                     c.setDir(QUEUE_FACING);
                 }
-                if (c.losePatience(delta)) {
+                // беспорядок раздражает: каждое пятно на полу — очередь злится на четверть быстрее
+                if (c.losePatience(delta * (1 + SPILL_IMPATIENCE * spills.size))) {
                     lost++;
-                    say(c, "Too slow!", BAD);
+                    say(c, Lang.t("customer.tooSlow"), BAD);
                     queue.removeValue(c, true);
                     refreshQueue();
                     leave(c);
@@ -628,9 +876,11 @@ public class Shop {
         Product product = c.wish();
         Fixture shelf = c.getTargetShelf();
         if (shelf.takeOne()) {
-            c.addToBasket(product);
+            // иногда покупатель роняет товар: он разбивается, на полу остаётся пятно
+            if (spills.size < MAX_SPILLS && MathUtils.randomBoolean(SPILL_CHANCE)) spill(c);
+            else c.addToBasket(product);
         } else {
-            say(c, "No " + product.getTitle().toLowerCase() + "?", BAD);
+            say(c, Lang.t("customer.soldOut", product.getTitle()), BAD);
         }
         c.nextWish();
         nextStep(c);
@@ -644,9 +894,9 @@ public class Shop {
             c.setTargetShelf(shelf);
             route(c, room, shelf.getAccessX(), shelf.getAccessY());
             c.setState(Customer.State.TO_SHELF);
-        } else if (c.basketSize() == 0) {
+        } else if (c.basketSize() == 0 && c.getVisitor() == null) {
             lost++;
-            say(c, ":(", BAD);
+            say(c, Lang.t("customer.sad"), BAD);
             leave(c);
         } else {
             queue.add(c);
@@ -725,6 +975,11 @@ public class Shop {
             addFridge(upgrade);
         } else if (upgrade.getKind() == Upgrade.Kind.ORDER) {
             orderBox(upgrade);
+        } else if (upgrade.getKind() == Upgrade.Kind.HELPER) {
+            if (pay(upgrade)) {
+                hireHelper();
+                say(player, Lang.t("helper.hired", HELPER_WAGE), GOOD);
+            }
         }
 
         mainRoom.findAccessTiles();
@@ -734,14 +989,13 @@ public class Shop {
     /** The text at the bottom of the screen while the cashier stands on an upgrade. */
     private String upgradePrompt(Upgrade upgrade) {
         switch (upgrade.getKind()) {
-            case SHELF: return "[E] Extra shelf for " + upgrade.getProduct().getTitle()
-                + " (" + (shelfCount(upgrade.getProduct()) - 1) + "/" + mainRoom.extraShelfSlots(upgrade.getProduct()).length
-                + ") - $" + upgrade.getPrice();
-            case COLD_ROOM: return "[E] Open the cold room - $" + upgrade.getPrice();
-            case FRIDGE: return "[E] New fridge for " + upgrade.getProduct().getTitle() + " - $" + upgrade.getPrice();
-            case ORDER: return "[E] Delivery: order a box of " + upgrade.getProduct().getTitle() + " for tomorrow - $" + upgrade.getPrice()
-                + " (truck " + order.size + "/" + TRUCK_CAPACITY + ")";
-            default: return "[E] Upgrade";
+            case SHELF: return Lang.t("upgrade.shelf", upgrade.getProduct().getTitle(), shelfCount(upgrade.getProduct()) - 1,
+                mainRoom.extraShelfSlots(upgrade.getProduct()).length, upgrade.getPrice());
+            case COLD_ROOM: return Lang.t("upgrade.coldRoom", upgrade.getPrice());
+            case HELPER: return Lang.t("upgrade.helper", upgrade.getPrice(), HELPER_WAGE);
+            case FRIDGE: return Lang.t("upgrade.fridge", upgrade.getProduct().getTitle(), upgrade.getPrice());
+            case ORDER: return Lang.t("upgrade.order", upgrade.getProduct().getTitle(), upgrade.getPrice(), order.size, TRUCK_CAPACITY);
+            default: return Lang.t("upgrade.other");
         }
     }
 
@@ -749,21 +1003,30 @@ public class Shop {
     private boolean pay(Upgrade upgrade) {
         int price = upgrade.getPrice();
         if (money < price) {
-            say(player, "Not enough money", BAD);
+            say(player, Lang.t("money.short"), BAD);
             return false;
         }
         money -= price;
-        say(player, "-$" + price, INFO);
+        say(player, Lang.t("money.minus", price), INFO);
+        sounds.play(Sounds.Sfx.BUY);
         return true;
     }
 
     private void openColdRoom(Upgrade upgrade) {
         if (!pay(upgrade)) return;
-        mainRoom.upgrades.removeValue(upgrade, true);   // купили — квадратик пропадает
+        unlockColdRoom();
+        say(player, Lang.t("coldRoom.open"), GOOD);
+    }
+
+    /** Opens the cold room for good: when bought, and when a saved game where it was bought is loaded. */
+    private void unlockColdRoom() {
+        for (Upgrade u : mainRoom.upgrades) if (u.getKind() == Upgrade.Kind.COLD_ROOM) {
+            mainRoom.upgrades.removeValue(u, true);     // купили — квадратик пропадает
+            break;
+        }
         mainRoom.openPassage();                         // C -> P: дверь открылась, через неё можно ходить
         coldRoomOpen = true;
         refreshOrderSpots();                            // молоко и сыр теперь можно заказывать
-        say(player, "Cold room is open!", GOOD);
     }
 
     private void addFridge(Upgrade upgrade) {
@@ -774,7 +1037,7 @@ public class Shop {
         coldRoom.fridge(upgrade.getProduct(), upgrade.getTx() - 1, spotRow - 1, 0);
         coldRoom.findAccessTiles();
         refreshOrderSpots();                            // новый товар (мороженое) — появляется и его доставка
-        say(player, "New fridge!", GOOD);
+        say(player, Lang.t("fridge.new"), GOOD);
     }
 
     // ---------------------------------------------------------------- extra shelves in the sales floor
@@ -800,17 +1063,121 @@ public class Shop {
         // проверяем место до оплаты: вдруг там уже что-то стоит
         for (int tx = col; tx < col + 3; tx++) {
             if (!mainRoom.walkable(tx, ty(row))) {
-                say(player, "No room for another shelf", BAD);
+                say(player, Lang.t("shelf.noRoom"), BAD);
                 return;
             }
         }
         if (!pay(upgrade)) return;
 
-        mainRoom.shelf(product, col, row, 0);           // новая полка пустая — её нужно заполнить
+        placeShelf(product);
+        say(player, Lang.t("shelf.new", bought + 1, slots.length), GOOD);
+    }
+
+    /** Puts the next (empty) extra shelf of a product in its row; after the last one its upgrade square disappears. */
+    private void placeShelf(Product product) {
+        int[][] slots = mainRoom.extraShelfSlots(product);
+        int bought = shelfCount(product) - 1;
+        if (bought >= slots.length) return;
+        mainRoom.shelf(product, slots[bought][0], slots[bought][1], 0);   // новая полка пустая — её нужно заполнить
         mainRoom.findAccessTiles();
-        say(player, "New shelf! (" + (bought + 1) + "/" + slots.length + ")", GOOD);
         // купили последнюю — квадратик пропадает (он стоит на складе, а полка — в зале)
-        if (bought + 1 == slots.length) warehouse.upgrades.removeValue(upgrade, true);
+        if (bought + 1 == slots.length) {
+            for (Upgrade u : warehouse.upgrades) if (u.getKind() == Upgrade.Kind.SHELF && u.getProduct() == product) {
+                warehouse.upgrades.removeValue(u, true);
+                break;
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- saving and loading
+
+    /*
+     * Игра сохраняется в начале каждой ночи: деньги, номер ночи, что куплено, сколько товара на полках и стеллажах,
+     * и что везёт сегодняшняя машина. Preferences — это маленький файл «ключ = значение»: на компьютере он лежит
+     * в домашней папке, на телефоне — в памяти приложения. Покупателей посреди ночи не сохраняем: ночь начнётся заново.
+     */
+
+    /** Writes the state of the shop at the start of the night. */
+    public void saveGame() {
+        save.putInteger("night", night);
+        save.putInteger("money", money);
+        save.putBoolean("coldRoom", coldRoomOpen);
+        save.putBoolean("helper", helper != null);
+        save.putString("cargo", productNames(cargo));
+        save.putString("extraShelves", productNames(extraShelves()));
+        save.putString("mainStock", stocks(mainRoom, Fixture.Kind.SHELF));
+        save.putString("coldStock", stocks(coldRoom, Fixture.Kind.SHELF));
+        save.putString("racks", stocks(warehouse, Fixture.Kind.RACK));
+        save.flush();
+    }
+
+    /** Puts everything back as it was saved, ready to start that night. */
+    public void loadGame() {
+        night = save.getInteger("night", 1);
+        money = save.getInteger("money", money);
+        if (save.getBoolean("coldRoom", false)) unlockColdRoom();
+        if (save.getBoolean("helper", false)) hireHelper();
+        // докупленные полки ставим в том же порядке, в каком их покупали — тогда и запасы ложатся на свои места
+        for (Product product : products(save.getString("extraShelves", ""))) placeShelf(product);
+        setStocks(mainRoom, Fixture.Kind.SHELF, save.getString("mainStock", ""));
+        setStocks(coldRoom, Fixture.Kind.SHELF, save.getString("coldStock", ""));
+        setStocks(warehouse, Fixture.Kind.RACK, save.getString("racks", ""));
+        cargo.clear();
+        cargo.addAll(products(save.getString("cargo", "")));
+    }
+
+    /** Whether there is a saved game to continue. */
+    public static boolean hasSave(Preferences save) {
+        return save.contains("night");
+    }
+
+    /** The extra shelves of the sales floor, in the order they were bought (the first shelf of each product is not one). */
+    private Array<Product> extraShelves() {
+        Array<Product> seen = new Array<>(), extras = new Array<>();
+        for (Fixture f : mainRoom.getFixtures()) {
+            if (f.getKind() != Fixture.Kind.SHELF) continue;
+            if (seen.contains(f.getProduct(), true)) extras.add(f.getProduct());
+            else seen.add(f.getProduct());
+        }
+        return extras;
+    }
+
+    /** "4,0,6" — how much each fixture of that kind holds, in the order they stand in the room. */
+    private static String stocks(Room room, Fixture.Kind kind) {
+        StringBuilder text = new StringBuilder();
+        for (Fixture f : room.getFixtures()) {
+            if (f.getKind() != kind) continue;
+            if (text.length() > 0) text.append(',');
+            text.append(f.getStock());
+        }
+        return text.toString();
+    }
+
+    private static void setStocks(Room room, Fixture.Kind kind, String text) {
+        if (text.isEmpty()) return;
+        String[] values = text.split(",");
+        int i = 0;
+        for (Fixture f : room.getFixtures()) {
+            if (f.getKind() != kind || i >= values.length) continue;
+            f.setStock(Integer.parseInt(values[i++]));
+        }
+    }
+
+    /** "CARROT,MILK" — products by their enum names. */
+    private static String productNames(Array<Product> products) {
+        StringBuilder text = new StringBuilder();
+        for (Product product : products) {
+            if (text.length() > 0) text.append(',');
+            text.append(product.name());
+        }
+        return text.toString();
+    }
+
+    private static Array<Product> products(String text) {
+        Array<Product> products = new Array<>();
+        if (text.isEmpty()) return products;
+        for (String name : text.split(",")) products.add(Product.valueOf(name));
+        return products;
     }
 
 }

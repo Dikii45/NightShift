@@ -38,6 +38,10 @@ public final class Art implements Disposable {
     private static final Look CASHIER = new Look("f1c9a5", "6b3e26", "e8e2d0", "3b4a6b", null, true, true);
     /** The hired second cashier: same uniform, different person. */
     private static final Look HELPER = new Look("c68642", "2b1d16", "e8e2d0", "3b4a6b", null, false, true);
+    /** Special guests: a grandpa in a cardigan and hat, a taxi driver in a yellow jacket and cap, a nurse in scrubs. */
+    private static final Look GRANDPA = new Look("f1c9a5", "e8e8e8", "8b5a3c", "5a4632", "6b4a2a", false, false);
+    private static final Look TAXI_DRIVER = new Look("e0ac69", "2b1d16", "f2c94c", "2f2f3a", "2f2f3a", true, false);
+    private static final Look NURSE = new Look("8d5524", "1f2a44", "5fb3a8", "5fb3a8", null, true, false);
     private static final String[] SKINS = {"f1c9a5", "e0ac69", "c68642", "8d5524", "ffdbac"};
     private static final String[] HAIRS = {"2b1d16", "6b3e26", "d9a441", "a33b2a", "9e9e9e", "1f2a44"};
     private static final String[] SHIRTS = {"4a7fc1", "7bb661", "e3a33b", "8e5aa8", "d06a8f", "3f9c97", "c0504d"};
@@ -61,6 +65,10 @@ public final class Art implements Disposable {
     public final TextureRegion truckBadge, deliverySign;
     /** The coffee machine in the back room that keeps the cashier awake. */
     public final TextureRegion coffeeMachine;
+    /** A mess on the floor, the icon on the helper's upgrade square, the shop window frame, a round button. */
+    public final TextureRegion puddle, helperIcon, windowFrame, disc;
+    /** Special guests, each a sheet like the customers (4 directions by 3 frames). */
+    public final TextureRegion[][] grandpa, taxiDriver, nurse, cat;
     public final TextureRegion[] icons = new TextureRegion[Product.values().length];
     public final TextureRegion[][] cashier, helper;
     public final Array<TextureRegion[][]> customers = new Array<>();
@@ -341,8 +349,51 @@ public final class Art implements Disposable {
             float glow = 0.35f + 0.65f * i / (hireSpot.length - 1);
             hireSpot[i] = region(16, 16, p -> paintHireSpot(p, glow));
         }
+        puddle = region(16, 16, p -> {
+            // a flat puddle of spilled juice: a wide ellipse, a few drops around it, a bit of broken packaging
+            p.setColor(c("c0453a"));
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    float dx = (x - 7.5f) / 7f, dy = (y - 9f) / 4f;
+                    if (dx * dx + dy * dy <= 1) p.drawPixel(x, y);
+                }
+            }
+            rect(p, "d9604f", 3, 8, 8, 2);                        // lighter middle
+            rect(p, "f4b0a0", 4, 8, 3, 1);                        // shine
+            rect(p, "c0453a", 1, 4, 2, 2);                        // drops
+            rect(p, "c0453a", 13, 3, 1, 1);
+            rect(p, "c0453a", 14, 14, 2, 1);
+            rect(p, "f4f0e8", 10, 10, 3, 2);                      // a torn bit of the package
+            rect(p, "c9b48f", 10, 11, 3, 1);
+        });
+        helperIcon = region(9, 9, p -> {
+            rect(p, "c68642", 2, 1, 5, 5);                        // the helper's face
+            rect(p, "2b1d16", 2, 0, 5, 2);                        // hair
+            rect(p, "2b1d16", 3, 3, 1, 1);
+            rect(p, "2b1d16", 5, 3, 1, 1);
+            rect(p, "3f8f6b", 1, 6, 7, 3);                        // green shop apron
+            outline(p, c("3a2a20"));
+        });
+        windowFrame = region(40, 26, p -> {
+            // a wooden window frame with a cross; the glass is left transparent, the sky is drawn behind it
+            rect(p, "7a4c2e", 0, 0, 40, 26);
+            p.setColor(0, 0, 0, 0);
+            p.fillRectangle(2, 2, 17, 21);
+            p.fillRectangle(21, 2, 17, 21);
+            rect(p, "9c6a42", 0, 0, 40, 2);
+            rect(p, "5c3820", 0, 23, 40, 3);                      // window sill
+            rect(p, "b07a48", 0, 23, 40, 1);
+        });
+        disc = region(64, 64, p -> {
+            p.setColor(Color.WHITE);
+            p.fillCircle(32, 32, 31);
+        });
         cashier = character(CASHIER);
         helper = character(HELPER);
+        grandpa = character(GRANDPA);
+        taxiDriver = character(TAXI_DRIVER);
+        nurse = character(NURSE);
+        cat = catSheet();
         for (int i = 0; i < 10; i++) customers.add(character(randomLook()));
     }
 
@@ -566,6 +617,49 @@ public final class Art implements Disposable {
             part(p, ox, oy, mirror, 1, 3, 10, 1, look.hat.cpy().mul(0.75f, 0.75f, 0.75f, 1f));
             part(p, ox, oy, mirror, 2, 0, 8, 3, look.hat);
         }
+    }
+
+    /**
+     * A ginger cat in the same sheet layout as the people (rows: down, up, left, right; 3 frames each),
+     * so it walks and queues like any customer. It is small and sits at the bottom of the 12x20 frame.
+     */
+    private TextureRegion[][] catSheet() {
+        Texture texture = texture(CHAR_W * 3, CHAR_H * 4, p -> {
+            for (int dir = 0; dir < 4; dir++) {
+                for (int frame = 0; frame < 3; frame++) {
+                    int ox = frame * CHAR_W, oy = dir * CHAR_H;
+                    boolean side = dir == Walker.LEFT || dir == Walker.RIGHT, mirror = dir == Walker.RIGHT;
+                    int step = frame == 0 ? 0 : 1;
+                    if (side) {
+                        part(p, ox, oy, mirror, 3, 13, 7, 3, c("e8892b"));             // body
+                        part(p, ox, oy, mirror, 1, 10, 4, 4, c("e8892b"));             // head
+                        part(p, ox, oy, mirror, 1, 9, 1, 1, c("e8892b"));              // ears
+                        part(p, ox, oy, mirror, 4, 9, 1, 1, c("e8892b"));
+                        part(p, ox, oy, mirror, 2, 11, 1, 1, c(OUTLINE));              // eye
+                        part(p, ox, oy, mirror, 10, 10 + step, 1, 4 - step, c("c66a1a"));   // tail up
+                        part(p, ox, oy, mirror, 4, 16, 1, 2 - step, c("c66a1a"));      // legs
+                        part(p, ox, oy, mirror, 8, 16, 1, 1 + step, c("c66a1a"));
+                    } else {
+                        part(p, ox, oy, false, 3, 12, 6, 5, c("e8892b"));              // body
+                        part(p, ox, oy, false, 3, 8, 6, 5, c("e8892b"));               // head
+                        part(p, ox, oy, false, 3, 7, 1, 1, c("e8892b"));               // ears
+                        part(p, ox, oy, false, 8, 7, 1, 1, c("e8892b"));
+                        part(p, ox, oy, false, 4, 13, 4, 1, c("c66a1a"));              // stripe
+                        if (dir == Walker.DOWN) {
+                            part(p, ox, oy, false, 4, 10, 1, 1, c(OUTLINE));           // eyes
+                            part(p, ox, oy, false, 7, 10, 1, 1, c(OUTLINE));
+                            part(p, ox, oy, false, 5, 11, 2, 1, c("f08080"));          // nose
+                        } else {
+                            part(p, ox, oy, false, 9, 10 + step, 1, 4, c("c66a1a"));   // tail seen from behind
+                        }
+                        part(p, ox, oy, false, 4, 17, 1, 1 - step + 1, c("c66a1a"));   // paws
+                        part(p, ox, oy, false, 7, 17, 1, 1 + step, c("c66a1a"));
+                    }
+                }
+            }
+            outline(p, c(OUTLINE));
+        });
+        return TextureRegion.split(texture, CHAR_W, CHAR_H);
     }
 
     private static void part(Pixmap p, int ox, int oy, boolean mirror, int x, int y, int w, int h, Color color) {
