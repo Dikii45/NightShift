@@ -1,0 +1,49 @@
+# Автопроверка: при каждом пуше и пулл-реквесте GitHub сам собирает игру и гоняет тесты.
+# Результат — зелёная галочка или красный крестик у коммита на GitHub (вкладка Actions).
+# Архив для Яндекс Игр можно скачать там же: Actions → нужная сборка → Artifacts → NightShift-yandex.
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # кэш Gradle: зависимости не качаются заново при каждой сборке
+      - uses: gradle/actions/setup-gradle@v4
+
+      # в Git файл gradlew записан без права «запускать» — даём его здесь
+      - run: chmod +x gradlew
+
+      - name: Tests (story, endings, saves)
+        run: ./gradlew :core:test
+
+      - name: Desktop build
+        run: ./gradlew :lwjgl3:jar
+
+      - name: Web build for Yandex Games
+        run: ./gradlew :web:yandexZip
+
+      - name: Upload the Yandex Games archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: NightShift-yandex
+          path: web/build/yandex/NightShift-yandex.zip
+
+      # если тесты упали — отчёт с подробностями тоже можно скачать
+      - name: Upload the test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: core/build/reports/tests/test

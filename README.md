@@ -17,6 +17,14 @@
 - `./gradlew :web:gdx_teavm_web_js_run` — собрать веб-версию и открыть её на http://localhost:8080.
 - `./gradlew :web:yandexZip` — архив для загрузки в Яндекс Игры: `web/build/yandex/NightShift-yandex.zip`.
 - `./gradlew :lwjgl3:bakeSounds` — заново сделать звуки из `Sounds.synth` в `assets/sfx` (после правки звуков).
+- `./gradlew :core:test` — тесты: концовки, сохранения и 40 случайных прохождений сюжета от начала до конца.
+  Отчёт: `core/build/reports/tests/test/index.html`.
+- `run-web.bat` — двойной щелчок: собрать веб-версию и открыть её в браузере.
+
+## Автопроверка
+
+При каждом пуше GitHub (`.github/workflows/build.yml`) сам гоняет тесты, собирает версию для Windows и веб-версию.
+Архив для Яндекс Игр после каждой сборки лежит на GitHub: Actions → сборка → Artifacts → `NightShift-yandex`.
 
 ## Документы
 

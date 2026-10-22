@@ -14,3 +14,24 @@ dependencies {
 jar {
   duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
+
+// ---------------------------------------------------------------- тесты: ./gradlew :core:test
+// Тесты гоняют сюжет без окна и без видеокарты: headless-версия libGDX плюс «пустая» видеокарта (см. Headless в тестах).
+// Отчёт с результатами: core/build/reports/tests/test/index.html
+dependencies {
+  testImplementation platform("org.junit:junit-bom:5.13.4")
+  testImplementation "org.junit.jupiter:junit-jupiter"
+  testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+  testImplementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
+  testImplementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+test {
+  useJUnitPlatform()
+  // игра читает файлы из assets (тексты, звуки), как будто запущена из этой папки
+  workingDir = rootProject.file('assets')
+  testLogging {
+    events "failed"
+    exceptionFormat "full"
+  }
+}

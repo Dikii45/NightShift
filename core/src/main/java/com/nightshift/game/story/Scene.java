@@ -155,6 +155,18 @@ public final class Scene {
         return first;
     }
 
+    /** All the nodes, for the tests that check every "go to" leads somewhere. */
+    Array<Node> nodes() {
+        Array<Node> all = new Array<>();
+        for (Node node : nodes.values()) all.add(node);
+        return all;
+    }
+
+    /** Whether the scene has a node with this name. */
+    boolean has(String nodeId) {
+        return nodes.containsKey(nodeId);
+    }
+
     Node get(String nodeId) {
         Node node = nodes.get(nodeId);
         if (node == null) throw new IllegalStateException("Scene " + id + " has no node " + nodeId);
