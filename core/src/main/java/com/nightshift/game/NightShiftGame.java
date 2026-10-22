@@ -480,6 +480,11 @@ public class NightShiftGame extends ApplicationAdapter {
             batch.setColor(0.03f, 0.025f, 0.03f, 0.94f);
             batch.draw(art.pixel, 0, 0, w, h);
             batch.setColor(Color.WHITE);
+            // письмо Михаила — не строчками на тёмном экране, а белым листом с чернилами
+            if (Story.LETTER_FROM.equals(speaker) && choices.size == 0) {
+                drawLetter(text, hint);
+                return;
+            }
             float colW = Math.min(w - 40 * ui, 640 * ui), x = w / 2 - colW / 2;
             float total = (speaker != null ? 24 * ui : 0) + (echo != null ? measure(echo, colW) + 12 * ui : 0)
                 + measure(text, colW) + 18 * ui + (choices.size > 0 ? choicesHeight(choices, colW) : 20 * ui);
@@ -810,8 +815,10 @@ public class NightShiftGame extends ApplicationAdapter {
         text("$" + shop.getMoney(), w - pad, h - pad, Shop.GOOD, Align.right);
         drawEnergy(w - pad, h - 26 * ui - pad);
 
-        if (shop.getPhase() == Shop.Phase.SHIFT && talk == null && !scene) {
-            if (shop.closing()) text(Lang.t("hud.closing"), w / 2, h - pad, Shop.BAD, Align.center);
+        boolean closed = shop.isClosed();
+        if ((shop.getPhase() == Shop.Phase.SHIFT || closed) && talk == null && !scene) {
+            if (closed) drawClosed(w, h, pad);
+            else if (shop.closing()) text(Lang.t("hud.closing"), w / 2, h - pad, Shop.BAD, Align.center);
             if (shop.truckAtFront()) {
                 // сюжет, ночи 1-7: служебная дверь заперта, машина стоит у входа (сюжет пока только на русском)
                 text("Машина у входа: коробок — " + shop.getCargo().size + ", уедет через " + shop.truckMinutesLeft() + " мин",
@@ -887,6 +894,23 @@ public class NightShiftGame extends ApplicationAdapter {
 
         if (scene) drawStory(story);
         if (paused) drawMenu(Lang.t("menu.paused"), Lang.t("menu.saved"));
+    }
+
+    /** The shop is closed after the shift: what can be done now, and the button that ends the night. */
+    private void drawClosed(float w, float h, float pad) {
+        text("Смена окончена. Магазин закрыт", w / 2, h - pad, Shop.GOOD, Align.center);
+        text("Можно вытереть лужи, разложить товар и заказать на завтра", w / 2, h - 92 * ui, Color.LIGHT_GRAY, Align.center);
+        Rectangle b = controls.getFinishButton();
+        batch.setColor(0.1f, 0.07f, 0.06f, 0.9f);
+        batch.draw(art.pixel, b.x, b.y, b.width, b.height);
+        batch.setColor(Shop.GOOD);
+        batch.draw(art.pixel, b.x, b.y, b.width, ui);
+        batch.draw(art.pixel, b.x, b.y + b.height - ui, b.width, ui);
+        batch.draw(art.pixel, b.x, b.y, ui, b.height);
+        batch.draw(art.pixel, b.x + b.width - ui, b.y, ui, b.height);
+        batch.setColor(Color.WHITE);
+        String label = controls.touchScreen ? "Закончить смену" : "[Enter] Закончить смену";
+        text(label, b.x + b.width / 2, middle(b.y, b.height), Color.WHITE, Align.center);
     }
 
     private void drawMainMenu() {
@@ -1092,6 +1116,53 @@ public class NightShiftGame extends ApplicationAdapter {
         batch.setColor(Color.WHITE);
 
         text(Lang.t(controls.touchScreen ? "start.tap" : "start.key"), w / 2, py - 16 * ui, Color.LIGHT_GRAY, Align.center);
+    }
+
+    // письмо Михаила: белый лист, сложенный втрое, тёмно-синие чернила и круглое пятно от стаканчика кофе
+    private static final Color LETTER_PAPER = Color.valueOf("fbfaf5"), LETTER_EDGE = Color.valueOf("d8d4c8"),
+        LETTER_FOLD = new Color(0.55f, 0.52f, 0.45f, 0.18f), LETTER_INK = Color.valueOf("1f2d5c"),
+        COFFEE_RING = new Color(0.55f, 0.35f, 0.18f, 0.22f);
+
+    /** Mikhail's letter as a sheet of paper. A long text makes the letters smaller so that the sheet fits the screen. */
+    private void drawLetter(String text, String hint) {
+        float w = hudView.getWorldWidth(), h = hudView.getWorldHeight();
+        float pw = Math.min(w - 30 * ui, 540 * ui), margin = 24 * ui, textW = pw - 2 * margin;
+
+        // если текст не влезает по высоте — временно уменьшаем шрифт, после листа вернём как было
+        float scaleX = font.getScaleX(), scaleY = font.getScaleY();
+        float room = h - 2 * margin - 70 * ui;
+        layout.setText(font, text, LETTER_INK, textW, Align.left, true);
+        if (layout.height > room) {
+            float k = Math.max(0.6f, room / layout.height);
+            font.getData().setScale(scaleX * k, scaleY * k);
+            layout.setText(font, text, LETTER_INK, textW, Align.left, true);
+        }
+
+        float ph = layout.height + 2 * margin;
+        float px = w / 2 - pw / 2, py = Math.max(36 * ui, h / 2 - ph / 2 + 12 * ui), top = py + ph;
+
+        batch.setColor(0, 0, 0, 0.45f);                                     // тень под листом
+        batch.draw(art.pixel, px + 6 * ui, py - 6 * ui, pw, ph);
+        batch.setColor(LETTER_EDGE);                                        // тонкий край бумаги
+        batch.draw(art.pixel, px - ui, py - ui, pw + 2 * ui, ph + 2 * ui);
+        batch.setColor(LETTER_PAPER);
+        batch.draw(art.pixel, px, py, pw, ph);
+        batch.setColor(LETTER_FOLD);                                        // письмо было сложено втрое: два сгиба
+        batch.draw(art.pixel, px, py + ph / 3, pw, ui);
+        batch.draw(art.pixel, px, py + ph * 2 / 3, pw, ui);
+        // пятно от стаканчика: кольцо из маленьких квадратиков в правом верхнем углу
+        batch.setColor(COFFEE_RING);
+        float cx = px + pw - 34 * ui, cy = top - 30 * ui, r = 17 * ui;
+        for (int i = 0; i < 48; i++) {
+            float a = i * MathUtils.PI2 / 48, thick = (i % 7 == 0 ? 3.5f : 2.5f) * ui;  // кольцо неровное, как настоящее
+            batch.draw(art.pixel, cx + MathUtils.cos(a) * r - thick / 2, cy + MathUtils.sin(a) * r - thick / 2, thick, thick);
+        }
+        batch.setColor(Color.WHITE);
+
+        font.draw(batch, layout, px + margin, top - margin);
+        font.getData().setScale(scaleX, scaleY);
+
+        text(hint, w / 2, py - 14 * ui, Color.GRAY, Align.center);
     }
 
     /** Where to put the top of one line of text so that it sits in the middle of a box from y to y + height. */

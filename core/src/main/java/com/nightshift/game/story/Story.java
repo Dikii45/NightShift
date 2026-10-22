@@ -20,6 +20,8 @@ public class Story {
     public static final int LAST_NIGHT = 13;
     /** In the story mode an hour is longer than in the free game, so there is time to work between the scenes (≈27 s). */
     public static final float SECONDS_PER_HOUR = 40f / 1.5f;
+    /** Who "says" the lines of Mikhail's letter. The screen draws these lines on a sheet of white paper. */
+    public static final String LETTER_FROM = "Письмо Михаила";
 
     /** Something that happens at a set time of the night. */
     private static final class Event {

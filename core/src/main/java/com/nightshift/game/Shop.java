@@ -34,7 +34,7 @@ public class Shop {
     private static final int MAX_CUSTOMERS = 6;        // более 6 покупателей одновременно
     //машина с товаром: приезжает в 02:00 и ждёт 2 часа, до 04:00. clock считает часы от начала смены (22:00), поэтому 02:00 — это 4
     private static final float TRUCK_ARRIVES = (24 + 2 - SHIFT_START_HOUR) % 24, TRUCK_WAIT = 2f;
-    public static final int TRUCK_CAPACITY = 6;        // сколько коробок помещается в машину
+    public static final int TRUCK_CAPACITY = 12;       // сколько коробок помещается в машину (было 6)
     private static final int COFFEE_PRICE = 3;         // чашка кофе
     private static final float YAWN_EVERY = 4f;        // как часто сонный герой зевает (секунды)
     private static final float VISITOR_CHANCE = 0.15f; // шанс, что вместо обычного покупателя придёт особый гость
@@ -53,7 +53,8 @@ public class Shop {
 
     //фазы игры: заставка, идет смена, итоги ночи; FINISHED — сюжет закончился, пора в главное меню;
     //NOTE — после заставки записка от владельца: он привёз заказанные по телефону полки
-    public enum Phase { TITLE, NOTE, SHIFT, SUMMARY, FINISHED }
+    // CLOSED — смена кончилась, покупатели ушли: можно ходить, прибраться и разложить товар, пока не нажмут Enter
+    public enum Phase { TITLE, NOTE, SHIFT, CLOSED, SUMMARY, FINISHED }
 
 
     //всплывающие надписи
@@ -454,6 +455,13 @@ public class Shop {
             updateTour(delta);
             return;
         }
+        // магазин закрыт: часы стоят на 06:00, покупателей нет, бодрость не тратится. Герой и помощник наводят порядок
+        if (phase == Phase.CLOSED) {
+            updateStocker(delta);
+            updatePlayer(delta);
+            if (controls.finish()) endNight();
+            return;
+        }
 
         clock += delta / secondsPerHour();
         if (story != null) story.update(clock);
@@ -476,7 +484,18 @@ public class Shop {
             updateCustomer(c, delta);
             if (c.isDone()) customers.removeIndex(i);
         }
-        if (clock >= SHIFT_HOURS && customers.isEmpty()) endNight();
+        if (clock >= SHIFT_HOURS && customers.isEmpty()) closeShop();
+    }
+
+    /** 06:00 and the last customer is gone: the door is locked, and there is time to tidy up before going home. */
+    private void closeShop() {
+        clock = SHIFT_HOURS;
+        phase = Phase.CLOSED;
+        say(player, "Смена окончена. Можно прибраться", GOOD);
+    }
+
+    public boolean isClosed() {
+        return phase == Phase.CLOSED;
     }
 
     /** The last customer is gone: the stocker gets paid and the night's results are shown. */
@@ -514,7 +533,9 @@ public class Shop {
         orderedShelves.clear();
         player.setMop(false);               // швабра снова стоит в ведре
         player.restoreEnergy();             // за день герой выспался
-        spills.clear();                     // днём прибралась дневная смена
+        // лужи, которые не вытерли после смены, ждут до следующей ночи. Только сюжетная лужа (ночь 6) пропадает:
+        // за ней спрятан регистратор, и находить его можно только в ту ночь
+        for (int i = spills.size - 1; i >= 0; i--) if (spills.get(i).story) spills.removeIndex(i);
         metTonight.clear();
         resetStocker();
         enter(mainRoom, CASHIER_COL, ty(CASHIER_ROW));
@@ -1132,6 +1153,13 @@ public class Shop {
             case TO_SHELF:
                 if (arrived) startStockerWork(s, STOCKER_UNPACK_TIME);
                 break;
+            case TO_FRONT:
+                if (arrived) {
+                    s.face(0, -1);                                  // лицом к входной двери, она внизу
+                    s.setState(Stocker.State.WORKING);
+                    s.startTimer(STOCKER_TAKE_TIME);
+                }
+                break;
             case WORKING:
                 if (s.tickTimer(delta)) finishStockerWork(s);
                 break;
@@ -1155,7 +1183,13 @@ public class Shop {
             }
             return false;                                                   // неполная коробка: ждёт, пока на полке освободится место
         }
-        // руки пустые: самая пустая полка, для которой на складе есть коробка
+        // руки пустые. Машина у входа ждёт только два часа — сначала разгрузить её, полки подождут
+        if (truckAtFront() && !cargo.isEmpty()) {
+            s.setTarget(null);                                              // без цели-полки: значит, работа у входа
+            sendStocker(s, mainRoom, MainRoom.DOOR_COL + 1, ty(MainRoom.DOOR_ROW), Stocker.State.TO_FRONT);
+            return true;
+        }
+        // самая пустая полка, для которой на складе есть коробка
         Fixture best = null;
         for (Product product : Product.values()) {
             Fixture rack = rackOf(product);
@@ -1178,8 +1212,21 @@ public class Shop {
     /** The stocker has stood by the rack or shelf long enough: takes or leaves the box, or unpacks it. */
     private void finishStockerWork(Stocker s) {
         Fixture f = s.getTarget();
-        Product product = f.getProduct();
         s.setState(Stocker.State.IDLE);
+        if (f == null) {
+            // стоял у входа: берёт из машины коробку (если машина ещё не уехала) и сразу несёт её на полку или стеллаж
+            if (truckAtFront() && !cargo.isEmpty() && s.getCarrying() == null) {
+                s.takeBox(cargo.removeIndex(0));
+                stockerSound();
+                if (cargo.isEmpty()) {
+                    truckHere = false;                                      // всё вынесли — машина уезжает
+                    say(s, Lang.t("truck.done"), GOOD);
+                }
+            }
+            findStockerJob(s);
+            return;
+        }
+        Product product = f.getProduct();
         if (f.getKind() == Fixture.Kind.RACK) {
             if (s.getCarrying() == product) {                                 // принёс целую коробку обратно
                 f.addStock(1);

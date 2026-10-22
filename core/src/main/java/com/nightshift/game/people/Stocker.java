@@ -13,7 +13,8 @@ import com.badlogic.gdx.utils.Array;
  * Here is only how they walk and what they hold; what to fetch and where to take it is decided by {@link Shop}.
  */
 public class Stocker extends Walker {
-    public enum State { IDLE, TO_RACK, TO_SHELF, TO_REST, WORKING }
+    // TO_FRONT — идёт к входной двери за коробкой из машины (в первые ночи сюжета машина стоит у входа)
+    public enum State { IDLE, TO_RACK, TO_SHELF, TO_REST, TO_FRONT, WORKING }
 
     public static final float SPEED = 34f;          // чуть медленнее героя: коробка тяжёлая
 

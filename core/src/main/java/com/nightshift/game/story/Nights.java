@@ -749,7 +749,7 @@ class Nights {
                 .choice("[Не читать]", "later")
             .node("later").text("Вы убираете конверт в карман. Не сегодня.")
             .node("read").does(readLetter())
-                .say("Письмо Михаила", LETTER_TEXT)
+                .say(Story.LETTER_FROM, LETTER_TEXT)
                 .text("Вы складываете лист. В углу — круглое пятно от стаканчика. Кофе. Он писал это здесь, у вашей кассы.");
     }
 
@@ -758,7 +758,7 @@ class Nights {
         return Scene.screen("letter_page")
             .text("Вы достаёте конверт. Бумага помялась на сгибах, уголок размок и высох.")
                 .does(readLetter())
-            .say("Письмо Михаила", LETTER_TEXT)
+            .say(Story.LETTER_FROM, LETTER_TEXT)
             .text("Круглое пятно от стаканчика в углу листа. Кофе без сахара.");
     }
 

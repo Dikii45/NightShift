@@ -3,6 +3,7 @@ package com.nightshift.game;
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -20,6 +21,9 @@ public class Controls {
     private float moveX, moveY;
     private boolean use, drop, pause, confirm, menuUp, menuDown;
     private Vector2 tap;                              // где коснулись экрана в этом кадре (или кликнули мышью), иначе null
+    // «закончить смену» после закрытия магазина: Enter или кнопка вверху справа (на телефоне Enter нет)
+    private boolean finish;
+    private final Rectangle finishButton = new Rectangle();
     private final Vector2 tapPos = new Vector2(), finger = new Vector2();
 
     // экранное управление: где стоят джойстик и кнопки (пересчитывается под размер экрана)
@@ -63,6 +67,8 @@ public class Controls {
         dropButton.set(useButton.x - useRadius - 24 * ui - dropRadius, 24 * ui + dropRadius);
         pauseRadius = 16 * ui;
         pauseButton.set(8 * ui + pauseRadius, h - 34 * ui - pauseRadius);
+        finishButton.set(w - 8 * ui - 150 * ui, h - 54 * ui - 28 * ui, 150 * ui, 28 * ui);   // под полоской бодрости
+        finish = justPressed(Input.Keys.ENTER) || (tap != null && finishButton.contains(tap));
         if (touchScreen) readTouch(hud, w);
 
         // по диагонали не быстрее, чем прямо: длину вектора движения ограничиваем единицей
@@ -110,7 +116,7 @@ public class Controls {
 
     /** Forgets this frame's presses, so one tap or key press is not used twice (e.g. closing a menu and then using). */
     void consume() {
-        use = drop = pause = confirm = menuUp = menuDown = false;
+        use = drop = pause = confirm = menuUp = menuDown = finish = false;
         tap = null;
     }
 
@@ -159,6 +165,16 @@ public class Controls {
 
     public boolean menuDown() {
         return menuDown;
+    }
+
+    /** Enter, or a tap on the "finish the shift" button: the shop is tidied up, the night can end. */
+    public boolean finish() {
+        return finish;
+    }
+
+    /** Where the "finish the shift" button is drawn (HUD pixels). */
+    public Rectangle getFinishButton() {
+        return finishButton;
     }
 
     /** Where the screen was tapped (or clicked) this frame in HUD pixels, or null. */
