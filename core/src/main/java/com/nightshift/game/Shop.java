@@ -30,7 +30,8 @@ import static com.nightshift.game.world.Room.*;
 /** The rules of a night shift: the cashier, the customers, the money and the rooms they move between. */
 public class Shop {
     public static final int SHIFT_START_HOUR = 22, SHIFT_HOURS = 8;   //смена
-    private static final float SECONDS_PER_HOUR = 25f / 1.5f; // 1-час ≈ 17 секунд (было 25, ночь стала короче в 1.5 раза)
+    // 1 час ≈ 14 секунд: было 25, потом ночь стала короче в 1.5 раза, потом игра ещё в 1.2 раза быстрее
+    private static final float SECONDS_PER_HOUR = 25f / 1.5f / 1.2f;
     private static final int MAX_CUSTOMERS = 6;        // более 6 покупателей одновременно
     //машина с товаром: приезжает в 02:00, выгружает коробки и уезжает. clock считает часы от начала смены (22:00),
     //поэтому 02:00 — это 4. TRUCK_STAY — сколько игровых часов машину видно, пока Гена выгружает (15 минут)
@@ -43,8 +44,9 @@ public class Shop {
     private static final float SPILL_CHANCE = 0.08f, SPILL_IMPATIENCE = 0.25f;
     private static final int MAX_SPILLS = 4;
     //грузчик: сколько получает за ночь, сколько возится у стеллажа и у полки, где ждёт работу (на складе, у двери)
-    public static final int HELPER_WAGE = 15;
-    private static final float STOCKER_TAKE_TIME = 0.6f, STOCKER_UNPACK_TIME = 1.2f;
+    public static final int HELPER_WAGE = 10;           // было 15: при $15 помощник съедал половину выручки первых ночей
+    // возится на 30% быстрее, чем раньше (было 0.6 и 1.2 секунды)
+    private static final float STOCKER_TAKE_TIME = 0.6f / 1.3f, STOCKER_UNPACK_TIME = 1.2f / 1.3f;
     private static final int STOCKER_REST_COL = Warehouse.DOOR_COL - 1, STOCKER_REST_ROW = Warehouse.DOOR_ROW - 1;
 
     // Золотой цвет — для заработанных денег, красный — для плохих новостей, белый — для информации.
@@ -195,7 +197,7 @@ public class Shop {
     //начнем с заставки)
     private Phase phase = Phase.TITLE;
     private float clock;
-    private int night = 1, money = 30, served, lost, earned, wagePaid;
+    private int night = 1, money = 40, served, lost, earned, wagePaid;   // старт $40 (было 30): первая ночь приносит всего ~$15
 
     //промт внизу
     private String prompt = "";
@@ -398,6 +400,17 @@ public class Shop {
      * and racks by their order in the room, so they all have to stay in place.
      */
     private void applyAssortment() {
+        // в сюжете холодильную комнату открывает владелец (ночь 5), покупать её не нужно: квадратика нет вовсе.
+        // Раньше он прятался только до ночи 5, а после загрузки сохранения с ночи 5+ оставался на месте
+        if (story != null) {
+            for (int i = mainRoom.upgrades.size - 1; i >= 0; i--) {
+                if (mainRoom.upgrades.get(i).getKind() == Upgrade.Kind.COLD_ROOM) mainRoom.upgrades.removeIndex(i);
+            }
+            for (int i = lockedUpgrades.size - 1; i >= 0; i--) {
+                if (lockedUpgrades.get(i).getKind() == Upgrade.Kind.COLD_ROOM) lockedUpgrades.removeIndex(i);
+            }
+            if (!coldRoomOpen && stocked(Product.MILK)) unlockColdRoom();
+        }
         for (Room room : new Room[]{mainRoom, coldRoom, warehouse}) {
             for (Fixture f : room.getFixtures()) {
                 if (f.getProduct() != null && (f.getKind() == Fixture.Kind.SHELF || f.getKind() == Fixture.Kind.RACK)) {
@@ -418,12 +431,7 @@ public class Shop {
             if (!stocked(u.getProduct())) continue;
             lockedUpgrades.removeIndex(i);
             if (u.getKind() == Upgrade.Kind.COLD_ROOM) {
-                // в сюжете холодильную комнату открывает владелец сам (ночь 5) — покупать её не надо
-                if (story != null) {
-                    if (!coldRoomOpen) unlockColdRoom();
-                } else if (!coldRoomOpen) {
-                    mainRoom.add(u);
-                }
+                if (!coldRoomOpen) mainRoom.add(u);         // сюда доходит только обычная игра: в сюжете квадратика нет
             } else if (u.getKind() == Upgrade.Kind.FRIDGE) {
                 coldRoom.add(u);
             } else {

@@ -12,6 +12,24 @@ public class Upgrade {
     private int coldRoomPrice = 2;
     private int fridgePrice = 2;
 
+    /*
+     * ВРЕМЕННО: true — тестовые цены выше (всё почти даром, удобно проверять).
+     * Перед выпуском поставить false — тогда работают цены из расчёта баланса (симуляция 13 ночей сюжета):
+     * полка $20 — примерно одна за ночь с 2-й по 8-ю; помощник $50 (+$10 за ночь) — по карману к ночам 4–7,
+     * как раз когда народу становится много; холодильная комната $40 и холодильник $30 — только в обычной игре.
+     */
+    private static final boolean TEST_PRICES = true;
+    private static final int RELEASE_SHELF = 20, RELEASE_HELPER = 50, RELEASE_COLD_ROOM = 40, RELEASE_FRIDGE = 30;
+
+    {
+        if (!TEST_PRICES) {
+            shelfPrice = RELEASE_SHELF;
+            helperPrice = RELEASE_HELPER;
+            coldRoomPrice = RELEASE_COLD_ROOM;
+            fridgePrice = RELEASE_FRIDGE;
+        }
+    }
+
 
 
     private Product product = null;

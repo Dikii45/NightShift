@@ -16,7 +16,7 @@ public class Stocker extends Walker {
     // TO_FRONT — идёт к входной двери за коробкой из машины (в первые ночи сюжета машина стоит у входа)
     public enum State { IDLE, TO_RACK, TO_SHELF, TO_REST, TO_FRONT, WORKING }
 
-    public static final float SPEED = 34f;          // чуть медленнее героя: коробка тяжёлая
+    public static final float SPEED = 34f * 1.3f;   // ≈ 44: на 30% быстрее, чем было, но медленнее героя (72) — коробка тяжёлая
 
     private State state = State.IDLE;
     private Room room;
