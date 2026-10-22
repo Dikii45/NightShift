@@ -714,6 +714,33 @@ class Nights {
             .node("candy").say(SAM, "— Вы ангел. Сдачи не надо.");
     }
 
+    /*
+     * Письмо Михаила брату. Он написал его в сентябре и отдал Алисе: «если что — передай Артёму».
+     * В нём то, что игрок узнает только потом: Артём в ту ночь не взял трубку (он сам скажет об этом в ночь 6), Алиса винит себя.
+     * Кто тот «человек, который слышал», письмо не говорит: по нему Артём ищет сотрудника «Севера», а не кассира.
+     */
+    private static final String LETTER_TEXT = "«Артём.\n"
+        + "Если ты это читаешь — значит, Алиса всё-таки отдала. Значит, я не вернулся.\n"
+        + "Я нашёл оригинальные записи. Паша Рябов погиб не из-за меня и не из-за датчиков. Сигнализацию выключили по приказу. "
+        + "В журнале записано, чьему.\n"
+        + "Но эти записи могут разрушить жизнь ещё одного человека. Он ничего не сделал — он просто слышал. "
+        + "А потом испугался и взял их деньги. Я тоже испугался.\n"
+        + "Я хочу встретиться с ним и попросить пойти со мной в полицию. Вдвоём нам поверят.\n"
+        + "В ту ночь, когда пойду к нему, я тебе позвоню. Возьми трубку, ладно? Хоть раз.\n"
+        + "Если я не вернусь — не делай из него чудовище, пока не узнаешь, что произошло.\n"
+        + "Михаил.\n"
+        + "P.S. Алиса ни в чём не виновата. Это я её уговорил. Скажи ей, она не поверит, если скажу я.\n"
+        + "P.P.S. Покорми кота за магазином на Заводской. Он рыжий, наглый, его зовут Пломбир».";
+
+    /** Reading the letter for the first time: the cat gets his name, and the conscience wakes a little. Re-reading changes nothing. */
+    private static Scene.Effect readLetter() {
+        return st -> {
+            if (st.has("READ_LETTER")) return;
+            st.set("READ_LETTER");
+            st.add(CONSCIENCE, 1);
+        };
+    }
+
     /** The envelope from Alice: read it, or not tonight. */
     private Scene letter() {
         return Scene.screen("letter")
@@ -721,15 +748,18 @@ class Nights {
                 .choice("[Прочитать]", "read")
                 .choice("[Не читать]", "later")
             .node("later").text("Вы убираете конверт в карман. Не сегодня.")
-            .node("read").does(all(flag("READ_LETTER"), add(CONSCIENCE, 1)))
-                .say("Письмо Михаила", "«Артём.\n"
-                    + "Я нашёл оригинальные записи. Они доказывают, что случилось на «Севере» на самом деле.\n"
-                    + "Но эти записи могут разрушить жизнь ещё одного человека. Он ничего не сделал — он просто слышал. "
-                    + "А потом испугался и взял их деньги. Я тоже испугался.\n"
-                    + "Я хочу встретиться с ним и попросить пойти со мной в полицию. Вдвоём нам поверят.\n"
-                    + "Если я не вернусь — не делай из него чудовище, пока не узнаешь, что произошло.\n"
-                    + "И покорми кота за магазином на Заводской. Он рыжий, наглый, его зовут Пломбир.\n"
-                    + "Михаил».");
+            .node("read").does(readLetter())
+                .say("Письмо Михаила", LETTER_TEXT)
+                .text("Вы складываете лист. В углу — круглое пятно от стаканчика. Кофе. Он писал это здесь, у вашей кассы.");
+    }
+
+    /** The letter taken out of the pocket or the locker and read right away (again, if it was read before). */
+    private Scene letterPage() {
+        return Scene.screen("letter_page")
+            .text("Вы достаёте конверт. Бумага помялась на сгибах, уголок размок и высох.")
+                .does(readLetter())
+            .say("Письмо Михаила", LETTER_TEXT)
+            .text("Круглое пятно от стаканчика в углу листа. Кофе без сахара.");
     }
 
     // ---------------------------------------------------------------- night 6: Hobbs and the back room
@@ -1326,9 +1356,10 @@ class Nights {
         return Scene.screen("hub")
             .text("Под прилавком: телефон, визитки, шкафчик с вашими вещами.")
                 .choiceIf(st -> st.where(LETTER) == Where.POCKET && !st.has("READ_LETTER"), "[Прочитать письмо]", "read", null)
+                .choiceIf(st -> st.where(LETTER) == Where.POCKET && st.has("READ_LETTER"), "[Перечитать письмо]", "read", null)
                 .choiceIf(st -> st.where(LETTER) == Where.POCKET, "[Спрятать письмо в шкафчик]", "hideLetter",
                     all(add(CONSCIENCE, -1), st -> st.put(LETTER, Where.HIDDEN)))
-                .choiceIf(st -> st.where(LETTER) == Where.HIDDEN, "[Достать письмо из шкафчика]", "back", st -> st.put(LETTER, Where.POCKET))
+                .choiceIf(st -> st.where(LETTER) == Where.HIDDEN, "[Достать письмо из шкафчика и прочитать]", "read", st -> st.put(LETTER, Where.POCKET))
                 .choiceIf(st -> st.where(LETTER) == Where.POCKET || st.where(LETTER) == Where.HIDDEN, "[Уничтожить письмо]", "burnLetter",
                     all(add(CONSCIENCE, -2), st -> st.put(LETTER, Where.DESTROYED)))
                 // флешка лежит на складе в коробке из-под тыкв, среди сотни таких же коробок; отдельного предмета для неё нет
@@ -1342,9 +1373,8 @@ class Nights {
                 .choiceIf(gavrilovOpen(), "[Позвонить Гаврилову]", "gav", null)
                 .choiceIf(orlovOpen(), "[Позвонить Орлову]", "orlov", null)
                 .choice("[Закрыть]", Scene.END)
-            .node("read").does(st -> story.play(letter()))
+            .node("read").does(st -> story.play(letterPage()))     // письмо в руках — сразу читаем
             .node("hideLetter").text("Письмо лежит в шкафчике, под сменной футболкой.")
-            .node("back").text("Письмо снова в кармане.")
             .node("takeDrive").text("Коробка из-под тыкв. На дне, под картонной прокладкой, — флешка.\nОна лёгкая. Почти ничего не весит.")
             .node("returnDrive").text("Флешка снова на дне коробки, среди сотни таких же коробок.")
             .node("burnLetter").text("Бумага рвётся легко. Обрывки — в мусорный контейнер. Обратно уже не собрать.")

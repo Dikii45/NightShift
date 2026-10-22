@@ -86,13 +86,19 @@ public class Warehouse extends Room {
         findAccessTiles();
     }
 
-    //ряд квадратиков заказа: у каждого товара своё место (колонка ORDER_COL + номер товара), так ряд не перескакивает
+    //ряд квадратиков заказа. Новый товар встаёт сразу за последним квадратиком, без пропусков:
+    //раньше место было «ORDER_COL + номер товара», и пока капусты не было, между помидорами и тыквой зияла дыра
     static final int ORDER_COL = 2, ORDER_ROW = 12;
 
-    /** Puts the delivery square of a product, unless it is already there. */
+    /** Puts the delivery square of a product right after the last one, unless it is already there. */
     public void addOrderSpot(Product product) {
-        for (Upgrade u : upgrades) if (u.getKind() == Upgrade.Kind.ORDER && u.getProduct() == product) return;
-        add(new Upgrade(Upgrade.Kind.ORDER, product, ORDER_COL + product.ordinal(), ty(ORDER_ROW)));
+        int count = 0;
+        for (Upgrade u : upgrades) {
+            if (u.getKind() != Upgrade.Kind.ORDER) continue;
+            if (u.getProduct() == product) return;
+            count++;
+        }
+        add(new Upgrade(Upgrade.Kind.ORDER, product, ORDER_COL + count, ty(ORDER_ROW)));
     }
 
     /** The gate the truck backs up to. */

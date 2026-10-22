@@ -645,7 +645,11 @@ public class Shop {
      * Call again whenever something new goes on sale.
      */
     private void refreshOrderSpots() {
-        for (Product product : Product.values()) if (onSale(product)) warehouse.addOrderSpot(product);
+        // в том порядке, в каком товары приходят по сюжету: так ряд квадратиков одинаковый и по ходу игры, и после загрузки
+        Array<Product> products = new Array<>(Product.values());
+        products.sort((a, b) -> Story.nightOf(a) != Story.nightOf(b)
+            ? Integer.compare(Story.nightOf(a), Story.nightOf(b)) : a.compareTo(b));
+        for (Product product : products) if (onSale(product)) warehouse.addOrderSpot(product);
     }
 
     /** A box ordered tonight comes with tomorrow's truck. It is paid now. */

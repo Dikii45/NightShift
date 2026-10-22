@@ -346,7 +346,7 @@ public class Story {
     }
 
     /** The night a product first comes to the shop. */
-    static int nightOf(Product product) {
+    public static int nightOf(Product product) {
         switch (product) {
             case CARROT:
             case TOMATO: return 1;
