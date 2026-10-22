@@ -167,6 +167,14 @@ public class NightShiftGame extends ApplicationAdapter {
             updateDialogue();
         }
         if (shop != null && !paused) shop.update(delta);
+        // ВРЕМЕННО, для проверки: F переключает скорость смены x1 → x2 → x4 → x8 → x1.
+        // Не умножаем delta (с большим шагом герой проскочит сквозь стену), а прокручиваем смену ещё несколько раз.
+        // Нажатия этого кадра стираем, чтобы одно [E] не сработало восемь раз. Перед выпуском удалить
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F)) speedIndex = (speedIndex + 1) % SPEEDS.length;
+        if (shop != null && !paused && speed() > 1) {
+            controls.consume();
+            for (int i = 1; i < speed(); i++) shop.update(delta);
+        }
         // сюжет дошёл до конца: сохранение сюжета больше не нужно, возвращаемся в главное меню
         if (shop != null && shop.getPhase() == Shop.Phase.FINISHED) {
             storyPrefs.clear();
@@ -374,7 +382,18 @@ public class NightShiftGame extends ApplicationAdapter {
     private final Array<Rectangle> storyButtons = new Array<>();
     private static final Color NARRATION = Color.valueOf("d8cfc0");
 
+    /** ВРЕМЕННО: скорости, между которыми переключает F. */
+    private static final int[] SPEEDS = {1, 2, 4, 8};
+    /** ВРЕМЕННО: какая скорость из SPEEDS включена сейчас (0 — обычная). */
+    private int speedIndex;
+
+    /** ВРЕМЕННО: во сколько раз быстрее идёт смена сейчас. Ускоряется только сама смена, не меню и не итоги. */
+    private int speed() {
+        return shop != null && shop.getPhase() == Shop.Phase.SHIFT ? SPEEDS[speedIndex] : 1;
+    }
+
     /** A line of the story: "go on" with E or a tap; or pick an answer (number keys, arrows + E, or a tap). */
+
     private void updateStory(float delta) {
         Story story = shop.getStory();
         story.tick(delta);                                  // выбор с таймером (звонок 112) делается сам
@@ -810,6 +829,7 @@ public class NightShiftGame extends ApplicationAdapter {
             } else if (player.hasMop()) {
                 text("В руках: швабра", w / 2, y + 22 * ui, Color.LIGHT_GRAY, Align.center);
             }
+            if (speed() > 1) text(">> x" + speed() + " (F)", w / 2, y + 36 * ui, Color.YELLOW, Align.center);   // ВРЕМЕННО
             String prompt = shop.getPrompt();
             if (!prompt.isEmpty()) {
                 // длинная подсказка (в некоторых языках) переносится на вторую строку, а не уходит за край экрана
