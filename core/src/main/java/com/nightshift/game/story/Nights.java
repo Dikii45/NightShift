@@ -121,7 +121,7 @@ class Nights {
     // ---------------------------------------------------------------- the owner at the start of the shift
 
     /*
-     * Виктор Палыч приходит в начале смены в ночи 1-5 и 8. Первая ночь — обучение и разговор о ключах от задней двери.
+     * Виктор Палыч приходит в начале смены в ночи 1-6 и 8. Первая ночь — обучение и разговор о ключах от задней двери.
      * Дальше каждый раз он привозит новый товар (см. Story.nightOf) и рассказывает что-нибудь о нём.
      * После октября ночных покупателей стало меньше, и он вернул поставщику почти весь товар — поэтому всё начинается
      * с моркови и помидоров.
@@ -148,9 +148,14 @@ class Nights {
                 .node("nothing").say(VIKTOR, "— Вот так и отвечай.")
                 .node("silent").text("Виктор Палыч смотрит на вас дольше обычного. Потом застёгивает куртку.");
             case 5: return Scene.talk("owner5")
-                .say(VIKTOR, "— Холодильную комнату можно открывать. Молоко, сыр. Квадратик у двери справа от кассы.")
-                .say(VIKTOR, "— Деньги из кассы — откроешь, когда решишь, что потянем. Хозяйство твоё.")
+                .say(VIKTOR, "— Холодильную комнату открыл. Дверь справа, за кассой. Компрессор гудит — значит, живой.")
+                .say(VIKTOR, "— Пока только молоко. Холодильник с сыром завтра включу, посмотрим сначала, как пойдёт.")
+                .say(VIKTOR, "— Коробки с молоком — на складе, на своём стеллаже. Заказывать — там же, квадратик с грузовиком.")
                 .say(VIKTOR, "— Молоко ночью, кстати, берут чаще, чем днём. Таксисты, медсёстры. И те, у кого дома младенец не спит.");
+            case 6: return Scene.talk("owner6")
+                .say(VIKTOR, "— Сыр. Холодильник в холодной комнате включил, второй слева.")
+                .say(VIKTOR, "— Российский, обычный. Ночью его берут на бутерброды: сторожа, пожарные, водители.")
+                .say(VIKTOR, "— Всё, я поехал. Не мёрзни там.");
             case 8: return ownerKeys();
             default: return null;
         }
@@ -165,6 +170,7 @@ class Nights {
         return Scene.talk("owner1")
             .say(VIKTOR, "— Пришёл? Хорошо. Первая смена — покажу, что тут где.")
             .say(VIKTOR, "— Это касса. Встал покупатель в очередь — стоишь здесь, снизу, и пробиваешь: [E]. Долго ждать не будут, развернутся и уйдут.")
+            .say(VIKTOR, "— Справа от кассы — твой шкафчик. Свои вещи держи там, а не под прилавком. Будет там что-то — подойдёшь, [E].")
             .say(VIKTOR, "— Пошли, покажу товар. Иди за мной.")
                 .does(st -> walkTo(shop().getMainRoom(), 6, 4, this::tourGoods));     // проход между морковью и помидорами
     }
@@ -197,7 +203,8 @@ class Nights {
         return Scene.talk("owner1_order")
             .say(VIKTOR, "— Склад. На стеллажах коробки. Подходишь, [E] — берёшь, несёшь в зал.")
             .say(VIKTOR, "— Внизу квадратики с грузовиком — это заказ. Встал на квадратик, [E] — коробка на завтра. Деньги сразу из кассы.")
-            .say(VIKTOR, "— Машина приходит к двум ночи и ждёт два часа. Что не закажешь — того завтра не будет.")
+            .say(VIKTOR, "— Машина приходит в два ночи. Гена выгрузит коробки и уедет, дальше таскаешь сам. Что не закажешь — того завтра не будет.")
+            .say(VIKTOR, "— Что уже заказал — написано на бумажке над табличкой с грузовиком.")
             .say(VIKTOR, "— Теперь задняя дверь.")
                 .does(st -> walkTo(shop().getWarehouse(), 18, 7, this::tourDoor));    // у ворот
     }
@@ -283,12 +290,14 @@ class Nights {
     private Scene ownerKeys() {
         return Scene.talk("owner8")
             .go(st -> st.has("KEYS_KEPT") ? "kept" : "lost")
-            .node("lost").say(VIKTOR, "— Держи. Сделал дубликат от задней двери.")
-                .text("Он кладёт на прилавок связку. Новые ключи блестят.")
+            // ключ владелец отдаёт не герою, а водителю: Гена сам откроет заднюю дверь, когда приедет
+            .node("lost").say(VIKTOR, "— Сделал ключ от задней двери. Новый.")
+                .say(VIKTOR, "— Тебе не дам. Отдал Гене — у водителя целее будет. А то ты и этот потеряешь.")
                 .then("gena")
-            .node("kept").say(VIKTOR, "— Ключи от задней у тебя, сам говорил. Табличку я снял.")
+            .node("kept").say(VIKTOR, "— Сделал ещё один ключ от задней. Отдал Гене — пусть у водителя будет, раз у тебя свой «теряется».")
+                .text("Он смотрит на вас. Табличку «НЕ ОТКРЫВАТЬ» он уже снял.")
                 .then("gena")
-            .node("gena").say(VIKTOR, "— Гена сегодня с переднего разгружаться не будет: машины у входа, ему не развернуться. Откроешь заднюю.")
+            .node("gena").say(VIKTOR, "— Гена сегодня с переднего разгружаться не будет: машины у входа, ему не развернуться. Сам откроет заднюю и выгрузит.")
                 .choice("«Хорошо»", "bye")
                 .choice("[Молча кивнуть]", "bye")
             .node("bye").say(VIKTOR, "— Ну и всё. Не кисни.");
@@ -305,13 +314,14 @@ class Nights {
         }
         switch (night) {
             case 1:
-                // первая ночь — обучение: тыкв и яблок ещё нет, поэтому Хоббс и Сэм не приходят
-                story.at("23:40", () -> regular(Visitor.TAXI_DRIVER));
+                // первая ночь — обучение. Каждую ночь заходит один новый человек, и больше он не приходит:
+                // так лица не повторяются. Первым — мистер Хоббс, и тыкв для него ещё нет
+                story.at("23:40", () -> passerby(art().grandpa, HOBBS, n1Hobbs(), 0, Product.CARROT));
                 // грузовик уехал — водитель Гена заходит за кофе. Первый намёк на то, что случилось у пандуса
                 story.at("04:15", () -> guest(art().customers.get(0), "Водитель в жилетке", n1Gena(), COFFEE));
                 break;
             case 2:
-                story.at("23:10", () -> regular(Visitor.GRANDPA));
+                story.at("23:10", () -> passerby(art().doctor, "Врач со скорой", doctor(), COFFEE, null));
                 story.at("02:17", this::bellNobody);
                 story.at("02:40", () -> guest(art().taxiDriver, RITA, n2Rita(), COFFEE));
                 break;
@@ -320,19 +330,21 @@ class Nights {
                 story.at("02:10", () -> guest(art().artem, "Небритый мужчина", n3Artem(), 6));
                 break;
             case 4:
-                story.at("22:30", () -> regular(Visitor.GRANDPA));
+                story.at("22:30", () -> passerby(art().cabbie, "Таксист Валера", cabbie(), COFFEE, null));
                 story.at("23:25", () -> guest(art().orlov, "Мужчина в гражданском", n4Orlov(), 1));
                 artemVisit("02:10");
                 if (s.has("RITA_SMOKE")) story.at("03:30", () -> guest(art().taxiDriver, RITA, ritaSmoke(), COFFEE));
                 break;
             case 5:
                 story.at("22:35", () -> guest(art().alice, "Женщина с папкой", n5Alice(), 4));
+                story.at("23:40", () -> passerby(art().student, "Студентка", student(), 0, Product.TOMATO));
                 artemVisit("02:10");
                 story.at("04:05", () -> guest(art().nurse, SAM, n5Sam(), 4));
                 break;
             case 6:
                 shop().addStorySpill();                                    // лужа на складе: за ней найдётся регистратор
                 story.at("22:25", () -> shopHobbs(n6Hobbs()));
+                story.at("00:30", () -> passerby(art().courier, "Курьер", courier(), 0, Product.CARROT));
                 story.at("02:10", () -> {
                     if (artemComes()) guest(art().artem, artem(), n6Artem(), COFFEE);
                 });
@@ -342,6 +354,7 @@ class Nights {
                 story.at("22:50", () -> shopHobbs(hobbsSausage()));
                 story.at("00:25", this::n7Police);
                 artemVisit("02:10");
+                story.at("03:30", () -> passerby(art().fisherman, "Рыбак", fisherman(), 0, Product.APPLE));
                 break;
             case 8:
                 shop().ensureCargo(5);                                     // в эту ночь машина приходит всегда
@@ -349,10 +362,12 @@ class Nights {
                 if (s.get(SUSPICION) >= 3) story.at("23:30", () -> guest(art().orlov, ORLOV, orlovShort(), 3));
                 story.at("02:00", () -> story.play(n8Gena()));
                 artemVisit("02:10");
+                story.at("04:30", () -> passerby(art().firefighter, "Пожарный", firefighter(), 0, Product.CHEESE));
                 break;
             case 9:
                 if (s.has("ALICE_KEPT_LETTER")) s.set("LETTER_READ_BY_ARTEM");   // письмо дошло до Артёма без вас
                 if (s.has("DVR_WIPED")) story.at("22:05", () -> story.play(n9BelovaCall()));
+                story.at("23:20", () -> passerby(art().granny, "Бабушка из соседнего дома", granny(), 0, Product.MILK));
                 story.at("01:10", () -> guest(art().gavrilov, "Мужчина в дорогом пальто", n9Gavrilov(), 0));
                 story.at("02:10", () -> {
                     if (artemComes()) guest(art().artem, artem(), n9Artem(), COFFEE);
@@ -360,6 +375,7 @@ class Nights {
                 break;
             case 10:
                 story.at("22:05", () -> guest(art().alice, ALICE, n10Alice(), 2));
+                story.at("00:40", () -> passerby(art().musician, "Музыкант с гитарой", musician(), 0, Product.APPLE));
                 story.at("02:10", () -> {
                     if (artemComes()) guest(art().artem, artem(), n10Artem(), COFFEE);
                 });
@@ -370,8 +386,10 @@ class Nights {
                 story.at("01:20", () -> guest(art().taxiDriver, RITA, n11Rita(), COFFEE));
                 artemVisit("02:10");
                 if (s.get(CAT_FED) >= 5) story.at("03:00", () -> guest(art().cat, "Кот", n11Cat(), 0));
+                story.at("04:30", () -> passerby(art().dad, "Молодой папа", dad(), 0, Product.MILK));
                 break;
             case 12:
+                story.at("23:00", () -> passerby(art().sweeper, "Дворник", sweeper(), 0, Product.CABBAGE));
                 if (s.where(StoryState.Clue.RITA) == Where.GIVEN) {
                     story.at("01:20", () -> guest(art().taxiDriver, RITA, ritaTold(), COFFEE));
                 }
@@ -394,7 +412,7 @@ class Nights {
         Array<Scene> scenes = new Array<>();
         switch (night) {
             case 1:
-                scenes.add(monologue("m1", "«Нормальная смена. Морковка, помидоры, Рита со своим счётчиком.\n"
+                scenes.add(monologue("m1", "«Нормальная смена. Морковка, помидоры, мистер Хоббс без своей тыквы.\n"
                     + "Виктор Палыч спрашивал про ключи.\n"
                     + "Гена спрашивал, слышал ли я что-нибудь.\n"
                     + "Я ничего не слышал. Дождь. Музыка.\n"
@@ -560,7 +578,7 @@ class Nights {
     private Scene n3Artem() {
         String man = "Мужчина";
         return Scene.talk("n3_artem")
-            .text("02:17. Небритый мужчина берёт кофе без сахара и бутерброд. На кассе он смотрит не на вас, а на камеру над прилавком.")
+            .text("Небритый мужчина берёт кофе без сахара и бутерброд. На кассе он смотрит не на вас, а на камеру над прилавком.")
             .say(man, "— Камеры у вас работают?")
                 .choice("«Работают. А что?»", "works", flag("N3_WORKS"))
                 .choice("«Давно не работают».", "broken", all(flag("LIE_CAMERA"), flag("N3_LIED")))
@@ -619,7 +637,7 @@ class Nights {
             .node("card").text("Орлов кладёт на прилавок визитку.")
                 .does(flag("CARD"))
                 .say(ORLOV, "— Если что-то вспомните. В любое время.")
-                .text("Визитка теперь лежит под прилавком. Когда у кассы никого нет — [E].");
+                .text("Визитка теперь лежит в вашем шкафчике справа от кассы. Подойдите к нему — [E].");
     }
 
     // ---------------------------------------------------------------- Artyom at 02:17, ordinary nights
@@ -656,7 +674,7 @@ class Nights {
                     break;
                 }
             }
-            scene.text("02:17. " + artem() + " берёт кофе без сахара.");
+            scene.text(artem() + " берёт кофе без сахара.");
             if (line != null) scene.say(artem(), line);
             else scene.text("Сегодня он молчит.");
         }
@@ -769,6 +787,188 @@ class Nights {
         shop().spawnStoryGuest(art().grandpa, HOBBS, scene, 0, Product.PUMPKIN);
     }
 
+    // ---------------------------------------------------------------- passers-by: a new face every night, each only once
+
+    /*
+     * Раньше одни и те же гости (дедушка, таксистка, медсестра) заходили почти каждую ночь со своим обычным разговором.
+     * Теперь каждую ночь заходит один новый человек из района — и больше не возвращается. Он берёт {@code wish}
+     * (если этот товар сейчас продаётся), у кассы немного говорит, платит за покупку и {@code pay} сверху.
+     * Сюжет они не двигают: это просто люди, ради которых магазин открыт ночью.
+     */
+    private void passerby(TextureRegion[][] look, String name, Scene scene, int pay, Product wish) {
+        shop().spawnStoryGuest(look, name, scene, pay, wish);
+    }
+
+    /** Leaves a little more money on the counter (or less, when negative: the cashier treats them). */
+    private Scene.Effect tip(int amount) {
+        return st -> story.addPay(amount);
+    }
+
+    /** The cashier cheers up a bit. */
+    private Scene.Effect cheer(float energy) {
+        return st -> shop().getPlayer().addEnergy(energy);
+    }
+
+    /** Night 1: Hobbs wants his pumpkin, but the owner gave all the pumpkins back to the supplier. */
+    private Scene n1Hobbs() {
+        return Scene.talk("n1_hobbs")
+            .say(HOBBS, "— Добрый вечер, дорогуша! Одну тыкву, как всегда.")
+            .text("Вы смотрите на полки. Тыкв нет. Морковь, помидоры — и всё.")
+            .say(HOBBS, "— Как это нет? Моя Марта без тыквы пирог не испечёт. А без пирога она меня домой не пустит.")
+                .choice("«Хозяин обещал завезти. Может, завтра»", "soon", tip(1))
+                .choice("«Возьмите морковку. Морковный пирог — тоже пирог»", "carrot", tip(2))
+                .choice("«Нет — значит нет»", "no")
+            .node("soon").say(HOBBS, "— Завтра так завтра. Передам Марте, пусть пока тесто не ставит.")
+            .node("carrot").say(HOBBS, "— Хо-хо! Морковный… Марта скажет, что я старый дурак. И будет права. Давай морковку.")
+            .node("no").say(HOBBS, "— Хм. Вечно молодёжь торопится.");
+    }
+
+    /** Night 2. */
+    private Scene doctor() {
+        String who = "Врач";
+        return Scene.talk("pass_doctor")
+            .say(who, "— Кофе. Самый крепкий, какой есть. Третий вызов за ночь, и все — бабушки с давлением.")
+            .say(who, "— Вы тоже по ночам не спите, да? Совет от врача: днём — плотные шторы, а телефон — в другую комнату.")
+                .choice("«Спасибо, доктор. Попробую»", "advice", cheer(25))
+                .choice("«А вы сами так делаете?»", "self", tip(1))
+                .choice("[Просто пробить кофе]", "quiet")
+            .node("advice").say(who, "— Никто не пробует. Но сказать я обязан.")
+            .node("self").text("Врач смеётся — устало, в кулак.")
+                .say(who, "— Я? Я сплю в машине между вызовами. Не повторяйте за мной.")
+            .node("quiet").say(who, "— Спасибо. Тихой вам смены.");
+    }
+
+    /** Night 4: a cab driver, Rita's colleague. */
+    private Scene cabbie() {
+        String who = "Валера";
+        return Scene.talk("pass_cabbie")
+            .say(who, "— Здорово! Ритка говорит, у вас тут кофе нормальный и кассир не спит. Проверим.")
+            .say(who, "— Я днём таксую, а ночью… ночью тоже таксую. Ипотека, брат.")
+                .choice("«Держитесь. Кофе за мой счёт»", "free", tip(-COFFEE))
+                .choice("«Рита сюда всех возит?»", "rita")
+                .choice("«Ваш кофе. Следующий!»", "next")
+            .node("free").say(who, "— Вот это сервис! Я тебе клиентов привезу, честное таксистское.")
+            .node("rita").say(who, "— Рита-то? Она тут каждую ночь. Говорит, после октября здесь тихо стало. Как в библиотеке.")
+            .node("next").say(who, "— Понял, не дурак. Работаем.");
+    }
+
+    /** Night 5. */
+    private Scene student() {
+        String who = "Студентка";
+        return Scene.talk("pass_student")
+            .say(who, "— Здравствуйте… У вас есть что-нибудь, от чего не уснуть? Экзамен в девять, а я на сорок седьмом билете из восьмидесяти.")
+                .choice("«Помидор. Витамины, говорят, помогают»", "tomato", tip(1))
+                .choice("«Задайте мне вопрос из билета»", "ticket", tip(2))
+                .choice("«Идите спать. Утро вечера мудренее»", "sleep")
+            .node("tomato").say(who, "— Помидор от сна… Ладно. Хуже уже не будет.")
+            .node("ticket").say(who, "— Э-э… «Причины упадка Римской империи»?")
+                .text("Вы честно пытаетесь вспомнить. Получается что-то про варваров и налоги.")
+                .say(who, "— Ого. Это лучше, чем у меня в конспекте!")
+            .node("sleep").say(who, "— Не могу. Если усну — проснусь к обеду. Но спасибо.");
+    }
+
+    /** Night 6. */
+    private Scene courier() {
+        String who = "Курьер";
+        return Scene.talk("pass_courier")
+            .say(who, "— Здрасьте! Я на минутку, у меня заказ остывает. Морковку возьму — буду грызть по дороге, как заяц.")
+            .say(who, "— Сорок второй заказ за смену. Ноги уже не мои.")
+                .choice("«Сорок второй? Да вы герой»", "hero", tip(1))
+                .choice("«Аккуратнее, там дождь»", "rain", tip(1))
+                .choice("[Молча пробить]", "go")
+            .node("hero").say(who, "— Скажите это моей коленке.")
+            .node("rain").say(who, "— Знаю. Вчера на светофоре чуть не улетел. Спасибо!")
+            .node("go").say(who, "— Всё, полетел!");
+    }
+
+    /** Night 7. */
+    private Scene fisherman() {
+        String who = "Рыбак";
+        return Scene.talk("pass_fisherman")
+            .say(who, "— Доброй ночи. На рыбалку еду — к пяти утра надо быть на озере. Возьму яблок в дорогу.")
+            .say(who, "— Жена говорит: ненормальный. А я говорю: рыба ночью тоже не спит, значит, и мне можно.")
+                .choice("«Ни хвоста ни чешуи!»", "luck", tip(2))
+                .choice("«Возьмите меня с собой»", "take", cheer(20))
+                .choice("«Холодно же сейчас»", "cold")
+            .node("luck").say(who, "— К чёрту! Спасибо, сынок.")
+            .node("take").text("Рыбак смеётся.")
+                .say(who, "— В шесть сменишься — приезжай. Озеро за мостом. Тишина такая, что слышно, как туман ложится.")
+            .node("cold").say(who, "— Холодно. Зато думать ни о чём не надо. Только поплавок и ты.");
+    }
+
+    /** Night 8: the words about calling too late land hard on the cashier. */
+    private Scene firefighter() {
+        String who = "Пожарный";
+        return Scene.talk("pass_firefighter")
+            .say(who, "— Вечер добрый. Я из части, что за углом. Ребятам на бутерброды — сыра возьму.")
+            .say(who, "— Ночь сегодня тихая. Тьфу-тьфу. Тихая ночь у нас — самая лучшая.")
+                .choice("«Пусть так и будет»", "quiet", tip(2))
+                .choice("«А что у вас было самое страшное?»", "worst")
+                .choice("[Пробить сыр]", "plain")
+            .node("quiet").say(who, "— Вот и я говорю.")
+            .node("worst").say(who, "— Самое страшное — не огонь. Самое страшное — когда звонят поздно. Пять минут бы раньше — и всё было бы по-другому.")
+                .text("Он берёт сыр и уходит. Вы ещё долго смотрите на дверь.")
+            .node("plain").say(who, "— Спасибо. Не скучай тут.");
+    }
+
+    /** Night 9. */
+    private Scene granny() {
+        String who = "Бабушка";
+        return Scene.talk("pass_granny")
+            .say(who, "— Ой, сынок, не спится мне. Старость. Дай-ка молочка — внуку утром кашу сварю.")
+            .say(who, "— Ты тут каждую ночь сидишь? Бледный какой. Ешь хоть что-нибудь?")
+                .choice("«Ем, бабушка. Иногда»", "eat", cheer(40))
+                .choice("«Не до еды сейчас»", "busy")
+                .choice("«Спокойной ночи, бабушка»", "bye", tip(1))
+            .node("eat").text("Бабушка достаёт из сумки пирожок в салфетке и кладёт на прилавок.")
+                .say(who, "— С капустой. Сама пекла. И не спорь.")
+            .node("busy").say(who, "— Всем не до еды. А потом — в больницу. Ты смотри мне.")
+            .node("bye").say(who, "— И тебе, сынок. Хотя какая у тебя ночь…");
+    }
+
+    /** Night 10. */
+    private Scene musician() {
+        String who = "Музыкант";
+        return Scene.talk("pass_musician")
+            .say(who, "— Привет. Только с концерта. Играли в баре на Заводской: пришло семь человек, трое из них — бармены.")
+            .say(who, "— Хочешь, сыграю? Бесплатно. Ну, почти: за яблоко.")
+                .choice("«Сыграйте»", "play", all(cheer(30), tip(-Product.APPLE.getPrice())))
+                .choice("«Семь человек — это уже публика»", "fans", tip(2))
+                .choice("«Здесь нельзя играть»", "no")
+            .node("play").text("Он садится на ящик у двери и тихо играет что-то медленное. Холодильники гудят в такт.")
+                .say(who, "— Это про ночь. Названия пока нет. Может, «Касса номер один»?")
+            .node("fans").say(who, "— Вот! Вот так и надо думать. Запишу в песню.")
+            .node("no").say(who, "— Понял. Тишина — тоже музыка. Только скучная.");
+    }
+
+    /** Night 11. */
+    private Scene dad() {
+        String who = "Папа";
+        return Scene.talk("pass_dad")
+            .say(who, "— Тсс… Простите. Он только уснул в машине, я на минуту. Молоко — и что-нибудь, чтобы самому не уснуть за рулём.")
+            .say(who, "— Третью ночь катаю его по району. Только в машине и спит.")
+                .choice("«Скоро пройдёт. Говорят, к году легче»", "soon")
+                .choice("[Пробить молоко беззвучно, двумя пальцами]", "quiet", tip(1))
+                .choice("«Подождите. Вот, возьмите кофе. За мой счёт»", "coffee", st -> shop().spend(COFFEE))
+            .node("soon").say(who, "— Говорят. Я уже никому не верю. Но спасибо.")
+            .node("quiet").text("Он благодарно кивает и уходит на цыпочках, хотя ребёнок спит в машине.")
+            .node("coffee").say(who, "— Спасибо. Серьёзно, спасибо. Вы не представляете.");
+    }
+
+    /** Night 12. */
+    private Scene sweeper() {
+        String who = "Дворник";
+        return Scene.talk("pass_sweeper")
+            .say(who, "— Доброй ночи. Я с улицы, двор мету. Листья, будь они неладны: метёшь, а они опять.")
+            .say(who, "— Кот ваш рыжий у задней двери — я его не гоняю. Пусть сидит. Каждому нужно место, где ждать.")
+                .choice("«Он ждёт хозяина»", "owner")
+                .choice("«Спасибо, что не гоняете»", "thanks", tip(1))
+                .choice("[Пробить и промолчать]", "quiet")
+            .node("owner").say(who, "— Знаю. Все знают. Только никто не говорит.")
+            .node("thanks").say(who, "— Да я и сам, бывает, жду. Весну.")
+            .node("quiet").say(who, "— Ну, бывай.");
+    }
+
     private Scene n6Hobbs() {
         return Scene.talk("n6_hobbs")
             .text("Мистер Хоббс берёт тыкву. Сегодня он не торопится.")
@@ -816,7 +1016,7 @@ class Nights {
             .text("Его забыли отключить, когда ставили новые камеры. Всё это время он писал.")
                 .choice("[Взять]", "take", all(flag("TOOK_DVR"), st -> st.put(DVR, Where.POCKET)))
                 .choice("[Оставить]", "leave", st -> st.put(DVR, Where.FOUND))
-            .node("take").text("Регистратор тяжёлый и тёплый. Вы прячете его в шкафчик под прилавком.")
+            .node("take").text("Регистратор тяжёлый и тёплый. Вы прячете его в свой шкафчик у кассы.")
             .node("leave").text("Вы задвигаете коробки обратно."));
     }
 
@@ -903,9 +1103,10 @@ class Nights {
     private Scene n8Gena() {
         return Scene.screen("n8_gena")
             .text("Сигналит грузовик. Но не у входа — у служебной двери.")
-            .say(GENA, "— Там машины, мне не развернуться. Открывай заднюю, как все нормальные люди.")
-            .text("Служебная дверь открывается впервые за три недели. Идёт дождь. Кот сидит на пандусе — на одном и том же месте.")
-            .text("Коробки ждут у ворот склада.");
+            .text("Скрежет ключа в замке. Гена открывает служебную дверь сам — новым ключом Виктора Палыча.")
+            .say(GENA, "— Там машины, мне не развернуться. Хорошо хоть Палыч ключ дал, а то бы ты опять «потерял».")
+            .text("Служебная дверь открыта впервые за три недели. Идёт дождь. Кот сидит на пандусе — на одном и том же месте.")
+            .text("Гена ставит коробки у ворот склада, хлопает дверью кабины и уезжает.");
     }
 
     /** The fifth box out of the truck on night 8 brings back the night of 14 October. */
@@ -951,8 +1152,8 @@ class Nights {
                 .text("В памяти ты всегда нажимаешь. И всегда сбрасываешь.")
                 .text("Вы поднимаете флешку. Уходите внутрь. Закрываете дверь. В 02:50 пробиваете кофе Рите.")
                 .go(st -> onRamp ? "back" : Scene.END)
-            .node("back").text("Пандус. Сейчас. Вы стоите с коробкой в руках.")
-                .say(GENA, "— Ты чего встал?")
+            .node("back").text("Пандус. Сейчас. Вы стоите с коробкой в руках. Машина Гены давно уехала.")
+                .text("Кот сидит у двери и смотрит на вас.")
                 .say(YOU, "(тихо) — Я мог позвонить. Я просто мог позвонить.");
     }
 
@@ -970,7 +1171,7 @@ class Nights {
                     if (st.where(DRIVE) == Where.UNKNOWN) st.put(DRIVE, Where.FOUND);
                 })
                 .text("На складе, среди коробок из-под тыкв, стоит одна. Вы знаете, что в ней.\n"
-                    + "(Решить, что с ней делать, можно под прилавком: [E] у пустой кассы.)");
+                    + "(Решить, что с ней делать, можно у шкафчика справа от кассы: [E].)");
     }
 
     // ---------------------------------------------------------------- night 9: the man from Sever-12
@@ -1003,7 +1204,7 @@ class Nights {
                 .text("Он оставляет на прилавке карточку с номером.")
                 .say(GAVRILOV, "— Предложение в силе. До конца недели.")
             .node("price").say(GAVRILOV, "— Пятьсот. Наличными. Сегодня, завтра — когда скажете.")
-                .text("Номер он оставляет на прилавке. Звонить можно из-под прилавка.")
+                .text("Номер он оставляет на прилавке. Вы кладёте её в шкафчик у кассы — оттуда и позвонить можно.")
             .node("refuse").say(GAVRILOV, "— Вы не понимаете, во что лезете.")
                 .text("Он уходит. Машина на Заводской стоит ещё долго.")
             .node("hobbs").text("Гаврилов впервые теряет самообладание.")
@@ -1157,7 +1358,7 @@ class Nights {
         int known = 0;
         Scene scene = Scene.talk("final")
             .does(all(flag("FINAL_DONE"), flag("ARTEM_NAMED")))
-            .text("02:17. Артём заходит. Кофе он не берёт. Кладёт на прилавок то, что у него есть.")
+            .text("Артём заходит. Кофе он не берёт. Кладёт на прилавок то, что у него есть.")
             .text("Чек. Мятый, промокший и высохший.");
         if (s.has("LETTER_READ_BY_ARTEM")) {
             scene.text("Письмо Михаила.");
@@ -1260,7 +1461,7 @@ class Nights {
 
     private Scene n13Search() {
         return Scene.screen("n13_search")
-            .text("01:00. Белова с ордером. С ней двое в форме.")
+            .text("Белова с ордером. С ней двое в форме.")
             .say(BELOVA, "— Обыск склада. Отойдите от кассы, пожалуйста.")
             .does(st -> {
                 // флешку в коробке из-под тыкв среди сотни таких же коробок не находят — ищут то, что спрятано в шкафчике
@@ -1290,11 +1491,11 @@ class Nights {
     private void n13Door() {
         if (s.evidence() >= 6) {
             story.play(Scene.screen("n13_orlov")
-                .text("02:17. Колокольчик. Это Орлов. За ним — Белова.")
+                .text("Колокольчик. Это Орлов. За ним — Белова.")
                 .does(st -> story.endNow(Endings.Ending.F)));
         } else {
             shop().ringBell();
-            story.play(Scene.screen("n13_nobody").text("02:17. Колокольчик. Никого. Ветер.\nАртём больше не придёт."));
+            story.play(Scene.screen("n13_nobody").text("Колокольчик. Никого. Ветер.\nАртём больше не придёт."));
         }
     }
 
@@ -1354,7 +1555,7 @@ class Nights {
     /** Under the counter: what the cashier keeps there, and the phone. */
     Scene hub() {
         return Scene.screen("hub")
-            .text("Под прилавком: телефон, визитки, шкафчик с вашими вещами.")
+            .text("Ваш шкафчик у кассы: сменная футболка, визитки, мобильный телефон.")
                 .choiceIf(st -> st.where(LETTER) == Where.POCKET && !st.has("READ_LETTER"), "[Прочитать письмо]", "read", null)
                 .choiceIf(st -> st.where(LETTER) == Where.POCKET && st.has("READ_LETTER"), "[Перечитать письмо]", "read", null)
                 .choiceIf(st -> st.where(LETTER) == Where.POCKET, "[Спрятать письмо в шкафчик]", "hideLetter",

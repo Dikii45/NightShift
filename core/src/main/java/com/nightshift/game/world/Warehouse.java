@@ -88,7 +88,7 @@ public class Warehouse extends Room {
 
     //ряд квадратиков заказа. Новый товар встаёт сразу за последним квадратиком, без пропусков:
     //раньше место было «ORDER_COL + номер товара», и пока капусты не было, между помидорами и тыквой зияла дыра
-    static final int ORDER_COL = 2, ORDER_ROW = 12;
+    public static final int ORDER_COL = 2, ORDER_ROW = 12;
 
     /** Puts the delivery square of a product right after the last one, unless it is already there. */
     public void addOrderSpot(Product product) {

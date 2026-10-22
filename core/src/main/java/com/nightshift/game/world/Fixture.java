@@ -6,7 +6,8 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 public class Fixture {
     // RACK — стеллаж на складе (хранит коробки), DOCK — ворота склада, куда подъезжает машина, COFFEE — кофемашина,
     // MOP — швабра в ведре (без неё лужу не вытереть), PHONE — телефон на складе: звонить владельцу
-    public enum Kind { SHELF, RACK, DOCK, COUNTER, COFFEE, DECOR, MOP, PHONE }
+    // LOCKER — шкафчик кассира у кассы (сюжет: письмо, флешка, визитки, телефон)
+    public enum Kind { SHELF, RACK, DOCK, COUNTER, COFFEE, DECOR, MOP, PHONE, LOCKER }
 
     public static final int SHELF_CAPACITY = 6;
     /** How many boxes fit on a warehouse rack. */

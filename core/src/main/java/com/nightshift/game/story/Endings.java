@@ -316,6 +316,6 @@ class Endings {
         Scene scene = Scene.screen("epilogue_now");
         for (String line : lines) scene.text(line);
         String title = e == Ending.E && s.has("E_TOLD") ? Ending.B.title + " (поздно)" : e.title;
-        return scene.say("Конец", "Концовка «" + title + "».\n\nСпасибо, что прошли «Последнего покупателя».");
+        return scene.say("Конец", "Концовка «" + title + "».\n\nСмена окончена. Спасибо, что отработали «Ночную смену» до конца.");
     }
 }

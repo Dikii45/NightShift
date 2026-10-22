@@ -355,13 +355,15 @@ public class Story {
             case PUMPKIN: return 2;
             case APPLE: return 3;
             case CABBAGE: return 4;
-            default: return 5;              // холодильная комната: молоко, сыр, мороженое
+            case MILK: return 5;            // холодильную комнату открывает владелец: сначала молоко,
+            case CHEESE: return 6;          // на следующую ночь — сыр
+            default: return 7;              // мороженое (его холодильника пока нет)
         }
     }
 
     /** Under the counter: the detective's card, the phone and the locker. Null when there is nothing to do there. */
     public String hubPrompt() {
-        return nights.hubHasSomething() ? "[E] Под прилавком: телефон, визитка, шкафчик" : null;
+        return nights.hubHasSomething() ? "[E] Открыть шкафчик: письмо, визитки, телефон" : null;
     }
 
     public void openHub() {

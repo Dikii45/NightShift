@@ -46,6 +46,21 @@ public final class Art implements Disposable {
     private static final Look TAXI_DRIVER = new Look("e0ac69", "2b1d16", "f2c94c", "2f2f3a", "2f2f3a", true, false);
     private static final Look NURSE = new Look("8d5524", "1f2a44", "5fb3a8", "5fb3a8", null, true, false);
     /*
+     * Passers-by of the story: each comes in only once, on their own night. A doctor in a white coat, a cab driver
+     * in a checkered cap, a student, a courier in green, a fisherman in olive, a firefighter with a red helmet,
+     * a granny in a headscarf, a musician in black, a young dad, a street sweeper in an orange vest.
+     */
+    private static final Look DOCTOR = new Look("ffdbac", "8a8a8a", "f2f2ee", "3b4a6b", null, false, false);
+    private static final Look CABBIE = new Look("e0ac69", "2b1d16", "6b6b7a", "2f2f3a", "e0c060", false, false);
+    private static final Look STUDENT = new Look("f1c9a5", "a33b2a", "8e5aa8", "3b4a6b", null, true, false);
+    private static final Look COURIER = new Look("c68642", "1f2a44", "3fae5a", "2f2f3a", "3fae5a", false, false);
+    private static final Look FISHERMAN = new Look("e0ac69", "9e9e9e", "6b7a3a", "5a4632", "4a5a3a", false, false);
+    private static final Look FIREFIGHTER = new Look("ffdbac", "6b3e26", "2a3a6a", "2a3a6a", "c0392b", false, false);
+    private static final Look GRANNY = new Look("f1c9a5", "e8e8e8", "c06a8f", "5a4632", "8e5aa8", true, false);
+    private static final Look MUSICIAN = new Look("8d5524", "1e1e24", "26262c", "3b4a6b", null, true, false);
+    private static final Look DAD = new Look("ffdbac", "d9a441", "4a7fc1", "6b6b7a", null, false, false);
+    private static final Look SWEEPER = new Look("e0ac69", "5a4632", "f08a24", "3b4a6b", "3a6ea5", false, false);
+    /*
      * Story characters. Artyom: a work jacket, unshaven, dark hair. Orlov: a grey coat. Belova: a dark-blue jacket.
      * Alice: a green parka, light hair. Gavrilov: an expensive black coat, grey hair.
      */
@@ -84,11 +99,13 @@ public final class Art implements Disposable {
     /** The mop in its bucket, the empty bucket (the mop is in the cashier's hands), the mop being carried. */
     public final TextureRegion mopStand, bucket, mopHeld;
     /** The phone on a little table in the warehouse: the cashier calls the owner from it. */
-    public final TextureRegion phone;
+    public final TextureRegion phone, locker;
     /** A mess on the floor, the icon on the helper's upgrade square, the shop window frame, a round button. */
     public final TextureRegion puddle, helperIcon, windowFrame, disc;
     /** Special guests, each a sheet like the customers (4 directions by 3 frames). */
     public final TextureRegion[][] grandpa, taxiDriver, nurse, cat;
+    /** Passers-by of the story, one per night. */
+    public final TextureRegion[][] doctor, cabbie, student, courier, fisherman, firefighter, granny, musician, dad, sweeper;
     /** The people of the story mode. */
     public final TextureRegion[][] artem, orlov, belova, alice, gavrilov, owner;
     public final TextureRegion[] icons = new TextureRegion[Product.values().length];
@@ -382,6 +399,16 @@ public final class Art implements Disposable {
             rect(p, "1e2124", 7, 5, 2, 1);
         });
         truckBadge = region(9, 7, p -> paintTruckIcon(p, 0, 0));
+        locker = region(16, 16, p -> {
+            // шкафчик кассира у кассы: серо-синий металл, щели вентиляции, ручка и бумажка с именем
+            rect(p, "2e3540", 2, 0, 12, 16);
+            rect(p, "6c7a8c", 3, 1, 10, 14);
+            rect(p, "8592a3", 3, 1, 10, 1);                       // блик по верхнему краю
+            for (int y = 3; y <= 7; y += 2) rect(p, "3e4652", 5, y, 6, 1);   // вентиляция
+            rect(p, "f4f0e8", 5, 9, 4, 2);                        // бумажка с именем
+            rect(p, "d9b44a", 11, 9, 1, 3);                       // ручка
+            rect(p, "2e3540", 2, 15, 12, 1);
+        });
         deliverySign = region(16, 16, p -> {
             rect(p, "6b4a2a", 7, 10, 2, 6);                       // post
             rect(p, "4a2c1a", 0, 0, 16, 11);                      // board
@@ -447,6 +474,16 @@ public final class Art implements Disposable {
         grandpa = character(GRANDPA);
         taxiDriver = character(TAXI_DRIVER);
         nurse = character(NURSE);
+        doctor = character(DOCTOR);
+        cabbie = character(CABBIE);
+        student = character(STUDENT);
+        courier = character(COURIER);
+        fisherman = character(FISHERMAN);
+        firefighter = character(FIREFIGHTER);
+        granny = character(GRANNY);
+        musician = character(MUSICIAN);
+        dad = character(DAD);
+        sweeper = character(SWEEPER);
         cat = catSheet();
         artem = character(ARTEM);
         orlov = character(ORLOV);
@@ -554,10 +591,14 @@ public final class Art implements Disposable {
                 rect(p, "6b4a2a", 4, 1, 1, 2);
                 break;
             case APPLE:
-                circle(p, "d93a3a", 4, 4, 3);
-                rect(p, "f08080", 3, 3, 1, 1);
-                rect(p, "6b4a2a", 4, 1, 1, 1);
-                rect(p, "4caf50", 5, 1, 1, 1);
+                // зелёная антоновка: красное яблоко было не отличить от помидора.
+                // Ямка сверху, коричневый хвостик и большой лист вбок — у помидора такого нет
+                circle(p, "9ccc3a", 4, 4, 3);
+                rect(p, "c8e86a", 2, 3, 1, 2);       // блик слева
+                rect(p, "6f9a24", 5, 6, 2, 1);       // тень справа внизу
+                rect(p, "6b4a2a", 4, 0, 1, 2);       // хвостик
+                rect(p, "3e9b45", 5, 0, 2, 1);       // лист
+                rect(p, "3e9b45", 6, 1, 1, 1);
                 break;
             case MILK:
                 rect(p, "f7f7f2", 2, 3, 5, 5);   // carton

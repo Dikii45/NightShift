@@ -15,6 +15,7 @@ import com.nightshift.game.world.MainRoom;
 import com.nightshift.game.world.Product;
 import com.nightshift.game.world.Room;
 import com.nightshift.game.world.Upgrade;
+import com.nightshift.game.world.Warehouse;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
@@ -647,6 +648,19 @@ public class NightShiftGame extends ApplicationAdapter {
 
         }
 
+        // в шкафчике у кассы что-то есть (письмо, флешка, визитка) — над ним покачивается жёлтый «!»
+        if (room == world.getMainRoom() && world.lockerHasSomething()) {
+            Fixture locker = world.getMainRoom().getLocker();
+            float bob = MathUtils.sin(glowTime * 4) * 1.5f, x = locker.px() + 7, y = locker.py() + 19 + bob;
+            batch.setColor(0.1f, 0.07f, 0.06f, 1f);                 // тёмная обводка, чтобы «!» был виден на любом полу
+            batch.draw(art.pixel, x - 1, y + 2, 4, 8);
+            batch.draw(art.pixel, x - 1, y - 1, 4, 4);
+            batch.setColor(YELLOW);
+            batch.draw(art.pixel, x, y + 3, 2, 6);
+            batch.draw(art.pixel, x, y, 2, 2);
+            batch.setColor(Color.WHITE);
+        }
+
         // сюжет: ночи 1-7 машина стоит у входа — её коробки видны в дверях
         if (room == world.getMainRoom() && world.truckAtFront()) {
             Array<Product> cargo = world.getCargo();
@@ -754,7 +768,8 @@ public class NightShiftGame extends ApplicationAdapter {
             return;
         }
         batch.draw(art.gateOpen, gate.px(), gate.py());
-        batch.draw(art.truck, gate.px() + T, gate.py());         // машина стоит на улице, сразу за воротами
+        // машина стоит за воротами, только пока выгружает; потом уезжает, а коробки остаются в проёме
+        if (world.truckVisible()) batch.draw(art.truck, gate.px() + T, gate.py());
         Array<Product> cargo = world.getCargo();
         for (int i = 0; i < Math.min(cargo.size, gate.getH()); i++) drawBox(cargo.get(i), gate.px() + 2, gate.py() + 2 + i * T);
     }
@@ -819,13 +834,12 @@ public class NightShiftGame extends ApplicationAdapter {
         if ((shop.getPhase() == Shop.Phase.SHIFT || closed) && talk == null && !scene) {
             if (closed) drawClosed(w, h, pad);
             else if (shop.closing()) text(Lang.t("hud.closing"), w / 2, h - pad, Shop.BAD, Align.center);
+            // машина уже уехала, коробки лежат и ждут: сколько их осталось. Времени больше нет — никто не торопит
             if (shop.truckAtFront()) {
-                // сюжет, ночи 1-7: служебная дверь заперта, машина стоит у входа (сюжет пока только на русском)
-                text("Машина у входа: коробок — " + shop.getCargo().size + ", уедет через " + shop.truckMinutesLeft() + " мин",
-                    w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
+                // сюжет, ночи 1-7: служебная дверь заперта, коробки стоят у входа (сюжет пока только на русском)
+                text("Коробки у входа: " + shop.getCargo().size, w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
             } else if (shop.isTruckHere()) {
-                text(Lang.t("hud.truck", shop.getCargo().size, shop.truckMinutesLeft()), w / 2, h - 26 * ui - pad,
-                    Shop.GOOD, Align.center);
+                text(Lang.t("hud.truck", shop.getCargo().size), w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
             }
             // на телефоне подсказка выше: внизу экрана джойстик и кнопки
             float y = controls.touchScreen ? 150 * ui : 14 * ui;
@@ -846,6 +860,11 @@ public class NightShiftGame extends ApplicationAdapter {
                 centeredBlock(prompt, w / 2, y, maxWidth, Color.WHITE);
             }
             if (controls.touchScreen && !paused) drawTouchControls();
+        }
+
+        if ((shop.getPhase() == Shop.Phase.SHIFT || closed) && talk == null && !scene) {
+            drawNames();
+            drawOrderNote();
         }
 
         for (Shop.Floater f : shop.getFloaters()) {
@@ -1049,6 +1068,101 @@ public class NightShiftGame extends ApplicationAdapter {
             }
             y -= centeredBlock(line, w / 2, y, maxWidth, Color.WHITE) + gap;
         }
+    }
+
+    private static final Color NAME_COLOR = Color.valueOf("f3ead2");
+
+    /** A small name over every shopper's head: people of the story, guests and ordinary shoppers alike. */
+    private void drawNames() {
+        float scale = font.getScaleX();
+        font.getData().setScale(Math.max(0.6f, scale * 0.7f));
+        for (Customer c : shop.getCustomers()) {
+            if (c.getRoom() != shop.getCurrentRoom()) continue;
+            String name = c.getDisplayName();
+            if (name == null) continue;
+            // над головой бывает пузырь с товаром (13 пикселей) или полоска терпения (5) — имя ставим над ними
+            Customer.State state = c.getState();
+            float above = state == Customer.State.TO_SHELF || state == Customer.State.PICKING ? 14 : 7;
+            worldView.project(tmp.set(c.getX(), c.getY() + 19 + above));
+            text(name, tmp.x, tmp.y + font.getCapHeight() + 2 * ui, NAME_COLOR, Align.center);
+        }
+        font.getData().setScale(scale);
+    }
+
+    /**
+     * A paper note pinned above the delivery sign in the warehouse: what the truck brings tonight
+     * and what is already ordered for tomorrow, product by product.
+     */
+    private void drawOrderNote() {
+        if (shop.getCurrentRoom() != shop.getWarehouse()) return;
+        float scale = font.getScaleX();
+        font.getData().setScale(Math.max(0.6f, scale * 0.75f));
+
+        // строки записки: заголовок (без значка) или «значок товара + название × сколько»
+        noteLines.clear();
+        noteIcons.clear();
+        Array<Product> incoming = shop.getIncoming();
+        if (incoming.size > 0) {
+            noteLine(Lang.t("note.incoming"), null);
+            for (Product p : Product.values()) {
+                int n = 0;
+                for (Product q : incoming) if (q == p) n++;
+                if (n > 0) noteLine(p.getTitle() + " × " + n, p);
+            }
+        }
+        noteLine(Lang.t("note.order", shop.getOrderSize(), Shop.TRUCK_CAPACITY), null);
+        boolean any = false;
+        for (Product p : Product.values()) {
+            int n = shop.orderedCount(p);
+            if (n == 0) continue;
+            noteLine(p.getTitle() + " × " + n, p);
+            any = true;
+        }
+        if (!any) noteLine(Lang.t("note.empty"), null);
+
+        float lh = font.getLineHeight() * 1.1f, capH = font.getCapHeight(), iconSize = capH + 4 * ui, pad = 8 * ui;
+        float textW = 0;
+        for (int i = 0; i < noteLines.size; i++) {
+            layout.setText(font, noteLines.get(i));
+            textW = Math.max(textW, layout.width + (noteIcons.get(i) != null ? iconSize + 4 * ui : 0));
+        }
+        float pw = textW + 2 * pad, ph = noteLines.size * lh + 2 * pad;
+        // низ записки — над табличкой с грузовиком (она стоит левее первого квадратика заказа)
+        worldView.project(tmp.set((Warehouse.ORDER_COL - 1) * Room.T, (Room.ty(Warehouse.ORDER_ROW) + 1) * Room.T + 3));
+        float w = hudView.getWorldWidth(), h = hudView.getWorldHeight();
+        float px = MathUtils.clamp(tmp.x, 4 * ui, w - pw - 4 * ui), py = MathUtils.clamp(tmp.y, 4 * ui, h - 40 * ui - ph);
+
+        batch.setColor(0, 0, 0, 0.35f);                                     // тень под бумажкой
+        batch.draw(art.pixel, px + 3 * ui, py - 3 * ui, pw, ph);
+        batch.setColor(PAPER_EDGE);
+        batch.draw(art.pixel, px - ui, py - ui, pw + 2 * ui, ph + 2 * ui);
+        batch.setColor(PAPER);
+        batch.draw(art.pixel, px, py, pw, ph);
+        batch.setColor(RED);                                                // красная кнопка-гвоздик сверху
+        batch.draw(art.pixel, px + pw / 2 - 2 * ui, py + ph - 4 * ui, 4 * ui, 4 * ui);
+        batch.setColor(Color.WHITE);
+
+        float y = py + ph - pad;
+        for (int i = 0; i < noteLines.size; i++) {
+            Product p = noteIcons.get(i);
+            float x = px + pad;
+            if (p != null) {
+                batch.draw(icon(p), x, y - capH - 2 * ui, iconSize, iconSize);
+                x += iconSize + 4 * ui;
+            }
+            font.setColor(INK);
+            font.draw(batch, noteLines.get(i), x, y);
+            y -= lh;
+        }
+        font.getData().setScale(scale);
+    }
+
+    private final Array<String> noteLines = new Array<>();
+    private final Array<Product> noteIcons = new Array<>();
+
+    private void noteLine(String text, Product icon) {
+        noteLines.add(text);
+        noteIcons.add(icon);
     }
 
     // записка владельца: бумага в линейку, красное поле слева, полоска скотча сверху, синие «чернила»

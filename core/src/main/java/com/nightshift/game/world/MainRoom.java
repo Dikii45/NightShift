@@ -46,6 +46,10 @@ public class MainRoom extends Room {
     public static final int QUEUE_FACING = Walker.DOWN;
     //где стоит кассир — под прилавком напротив кассы; пробить товар можно только из-под прилавка, глядя вверх
     public static final int CASHIER_COL = COUNTER_MIDDLE, CASHIER_ROW = COUNTER_ROW + 1;
+    //шкафчик кассира: справа от прилавка, через одну клетку. Подходишь снизу, из-за кассы, и смотришь вверх
+    static final int LOCKER_COL = COUNTER_COL + COUNTER_WIDTH + 1, LOCKER_ROW = COUNTER_ROW;
+
+    private final Fixture locker;
 
     /** Queue slots {column, row}: the first one faces the register, the next ones line up to the left above the counter. */
     private static int[][] queueAlongCounter(int length) {
@@ -92,6 +96,9 @@ public class MainRoom extends Room {
 
         //ставим кассу: покупатели подходят сверху, кассир стоит снизу
         add(new Fixture(Fixture.Kind.COUNTER, COUNTER_COL, ty(COUNTER_ROW), COUNTER_WIDTH, 1, null, art.counter));
+        //шкафчик с вещами кассира (нужен только в сюжете: в обычной игре Shop его прячет)
+        locker = new Fixture(Fixture.Kind.LOCKER, LOCKER_COL, ty(LOCKER_ROW), 1, 1, null, art.locker);
+        add(locker);
 
         //украшения: растения по краям верхнего ряда, цветы по обе стороны от входа
         // в колонке 1 слева от полок стоят таблички с товаром, поэтому растения в левом углу нет
@@ -112,6 +119,11 @@ public class MainRoom extends Room {
         decal(art.clock, 9 * T + 2, ty(2) * T + 10);
         //
         findAccessTiles();
+    }
+
+    /** The cashier's locker next to the register. */
+    public Fixture getLocker() {
+        return locker;
     }
 
     /**

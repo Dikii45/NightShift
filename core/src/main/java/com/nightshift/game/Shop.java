@@ -32,8 +32,9 @@ public class Shop {
     public static final int SHIFT_START_HOUR = 22, SHIFT_HOURS = 8;   //смена
     private static final float SECONDS_PER_HOUR = 25f / 1.5f; // 1-час ≈ 17 секунд (было 25, ночь стала короче в 1.5 раза)
     private static final int MAX_CUSTOMERS = 6;        // более 6 покупателей одновременно
-    //машина с товаром: приезжает в 02:00 и ждёт 2 часа, до 04:00. clock считает часы от начала смены (22:00), поэтому 02:00 — это 4
-    private static final float TRUCK_ARRIVES = (24 + 2 - SHIFT_START_HOUR) % 24, TRUCK_WAIT = 2f;
+    //машина с товаром: приезжает в 02:00, выгружает коробки и уезжает. clock считает часы от начала смены (22:00),
+    //поэтому 02:00 — это 4. TRUCK_STAY — сколько игровых часов машину видно, пока Гена выгружает (15 минут)
+    private static final float TRUCK_ARRIVES = (24 + 2 - SHIFT_START_HOUR) % 24, TRUCK_STAY = 0.25f;
     public static final int TRUCK_CAPACITY = 12;       // сколько коробок помещается в машину (было 6)
     private static final int COFFEE_PRICE = 3;         // чашка кофе
     private static final float YAWN_EVERY = 4f;        // как часто сонный герой зевает (секунды)
@@ -161,9 +162,11 @@ public class Shop {
     private final Warehouse warehouse;                               //склад (сюда ходит только герой)
     private Room current;                                            //комната, где сейчас герой
     private boolean coldRoomOpen;                                    //куплена ли холодильная комната
-    private final Array<Product> cargo = new Array<>();              //коробки в машине этой ночи
+    private final Array<Product> cargo = new Array<>();              //коробки, которые машина уже выгрузила: лежат и ждут героя
+    private final Array<Product> incoming = new Array<>();           //коробки, которые машина везёт сегодня (приедут в 02:00)
     private final Array<Product> order = new Array<>();              //заказ: эти коробки привезут следующей ночью
-    private boolean truckHere;                                       //машина стоит у ворот склада
+    private boolean truckHere;                                       //выгруженные коробки лежат у ворот (или у входа) — их можно брать
+    private float truckGone = -1;                                    //до какого часа смены видно саму машину (пока выгружает)
     private final Player player;                                     //главный герой
     private final Array<Customer> customers = new Array<>();         //покупатели
     private final Array<Customer> queue = new Array<>();            //очередь
@@ -228,6 +231,7 @@ public class Shop {
         player = new Player(art.cashier, tileX(CASHIER_COL), tileY(ty(CASHIER_ROW)));
 
         story = storyMode ? new Story(this) : null;
+        mainRoom.getLocker().setHidden(story == null);      // шкафчик с вещами героя есть только в сюжете
     }
 
     // ---------------------------------------------------------------- read-only access for drawing
@@ -282,9 +286,21 @@ public class Shop {
         return order.size;
     }
 
-    /** Game minutes until the truck drives away. */
-    public int truckMinutesLeft() {
-        return (int) Math.ceil((TRUCK_ARRIVES + TRUCK_WAIT - clock) * 60);
+    /** The truck itself is still standing there, unloading (a short while after 02:00). Then only its boxes are left. */
+    public boolean truckVisible() {
+        return clock < truckGone;
+    }
+
+    /** How many boxes of this product are ordered for the next night. */
+    public int orderedCount(Product product) {
+        int count = 0;
+        for (Product p : order) if (p == product) count++;
+        return count;
+    }
+
+    /** The boxes the truck brings tonight (empty once it has come). */
+    public Array<Product> getIncoming() {
+        return incoming;
     }
 
     public Player getPlayer() {
@@ -402,7 +418,12 @@ public class Shop {
             if (!stocked(u.getProduct())) continue;
             lockedUpgrades.removeIndex(i);
             if (u.getKind() == Upgrade.Kind.COLD_ROOM) {
-                if (!coldRoomOpen) mainRoom.add(u);
+                // в сюжете холодильную комнату открывает владелец сам (ночь 5) — покупать её не надо
+                if (story != null) {
+                    if (!coldRoomOpen) unlockColdRoom();
+                } else if (!coldRoomOpen) {
+                    mainRoom.add(u);
+                }
             } else if (u.getKind() == Upgrade.Kind.FRIDGE) {
                 coldRoom.add(u);
             } else {
@@ -519,11 +540,13 @@ public class Shop {
         spawnTimer = 2f;
         floaters.clear();
         prompt = "";
-        //вчерашний заказ грузят в машину, новый заказ начинается с нуля
-        cargo.clear();
-        cargo.addAll(order);
+        //вчерашний заказ грузят в машину, новый заказ начинается с нуля.
+        //Коробки, которые вчера не успели унести, так и лежат на своём месте (cargo не очищаем)
+        incoming.clear();
+        incoming.addAll(order);
         order.clear();
-        truckHere = false;
+        truckHere = !cargo.isEmpty();
+        truckGone = -1;
         //полки, заказанные по телефону, владелец поставил днём; перед сменой герой найдёт записку
         deliveredShelves.clear();
         for (Product product : orderedShelves) {
@@ -591,26 +614,30 @@ public class Shop {
 
     // ---------------------------------------------------------------- the night truck
 
-    /** The truck comes at 02:00 if something was ordered, and drives away two hours later, unloaded or not. */
+    /**
+     * The truck comes at 02:00 if something was ordered: the driver puts the boxes down and drives away at once.
+     * The boxes wait there as long as needed — nobody hurries the cashier any more.
+     */
     private void updateTruck() {
-        if (!truckHere && !cargo.isEmpty() && clock >= TRUCK_ARRIVES && clock < TRUCK_ARRIVES + TRUCK_WAIT) {
-            truckHere = true;
-            // в сюжете ночи 1–7 служебная дверь заперта: герой сам объясняет, почему машина у входа
-            if (truckAtFront()) say(player, "Машина у входа. Сзади не открываю.", GOOD);
-            else say(player, Lang.t("truck.here"), GOOD);
-            sounds.play(Sounds.Sfx.TRUCK);
-        }
-        if (truckHere && clock >= TRUCK_ARRIVES + TRUCK_WAIT) {
-            // не успели — машина уезжает вместе с оставшимися коробками, деньги за них пропали
-            say(player, Lang.t("truck.left", cargo.size), BAD);
-            cargo.clear();
-            truckHere = false;
-        }
+        if (incoming.isEmpty() || clock < TRUCK_ARRIVES) return;
+        cargo.addAll(incoming);
+        incoming.clear();
+        truckHere = true;
+        truckGone = clock + TRUCK_STAY;
+        // в сюжете ночи 1–7 служебная дверь заперта: Гена оставляет коробки у входа
+        if (truckAtFront()) say(player, "Гена выгрузил коробки у входа и уехал", GOOD);
+        else say(player, Lang.t("truck.here"), GOOD);
+        sounds.play(Sounds.Sfx.TRUCK);
     }
 
     /** Facing the gate: takes the next box out of the truck. In the story, without a truck there, it is the back door. */
     private void useDock(boolean use) {
         if (story != null && !truckAtGate()) {
+            // с коробкой или шваброй в руках дверь не трогаем: иначе [E] «за коробкой» вдруг открывал разговор у двери с котом
+            if (player.getCarrying() != null || player.hasMop()) {
+                prompt = "Служебная дверь. Руки заняты";
+                return;
+            }
             prompt = story.gatePrompt();
             if (use) story.openGate();
             return;
@@ -621,7 +648,7 @@ public class Shop {
     /** Takes the next box out of the truck, wherever it stands (at the gate, or at the front door in the story). */
     private void unload(boolean use) {
         if (!truckHere) {
-            if (!cargo.isEmpty() && clock < TRUCK_ARRIVES) prompt = Lang.t("truck.coming", cargo.size);
+            if (!incoming.isEmpty()) prompt = Lang.t("truck.coming", incoming.size);
             else prompt = Lang.t("truck.none");
             return;
         }
@@ -639,7 +666,7 @@ public class Shop {
         sounds.play(Sounds.Sfx.BOX);
         unloadedTonight++;
         if (cargo.isEmpty()) {
-            truckHere = false;              // всё разгрузили — машина уезжает довольная
+            truckHere = false;              // все коробки унесли
             say(player, Lang.t("truck.done"), GOOD);
         }
         if (story != null) story.boxUnloaded(unloadedTonight);
@@ -657,7 +684,7 @@ public class Shop {
     public void ensureCargo(int boxes) {
         Array<Product> vegetables = new Array<>();
         for (Product p : Product.values()) if (!p.isChilled() && stocked(p)) vegetables.add(p);
-        while (cargo.size < boxes) cargo.add(vegetables.random());
+        while (incoming.size < boxes) incoming.add(vegetables.random());
     }
 
     /**
@@ -812,8 +839,29 @@ public class Shop {
             case COUNTER: useCounter(f, use); break;
             case MOP: useMop(use); break;
             case PHONE: usePhone(use); break;
+            case LOCKER: useLocker(use); break;
             default: break;
         }
+    }
+
+    /**
+     * The cashier's locker by the register (story only): the letter, the flash drive, business cards, the phone.
+     * It used to be hidden "under the counter" and nobody guessed it was there; now it is a thing of its own.
+     */
+    private void useLocker(boolean use) {
+        if (story == null) return;
+        String hub = story.hubPrompt();
+        if (hub == null) {
+            prompt = "Шкафчик. Сменная футболка, зонт. Больше ничего";
+            return;
+        }
+        prompt = hub;
+        if (use) story.openHub();
+    }
+
+    /** Something new lies in the locker (the letter, the flash drive, a card to call): the locker gets a mark. */
+    public boolean lockerHasSomething() {
+        return story != null && story.hubPrompt() != null;
     }
 
     /** The bucket with the mop: take the mop with empty hands, or put it back. */
@@ -1026,13 +1074,7 @@ public class Shop {
         }
         Customer c = queue.isEmpty() ? null : queue.first();
         if (c == null || c.getState() != Customer.State.QUEUED) {
-            // в сюжете под прилавком лежат визитка, телефон и шкафчик с вещами героя
-            String hub = story != null ? story.hubPrompt() : null;
-            if (hub != null) {
-                prompt = hub;
-                if (use) story.openHub();
-                return;
-            }
+            // вещи героя (письмо, флешка, визитки) теперь в отдельном шкафчике справа от кассы — см. useLocker
             prompt = Lang.t("counter.nobody");
             return;
         }
@@ -1219,7 +1261,7 @@ public class Shop {
                 s.takeBox(cargo.removeIndex(0));
                 stockerSound();
                 if (cargo.isEmpty()) {
-                    truckHere = false;                                      // всё вынесли — машина уезжает
+                    truckHere = false;                                      // все коробки от входа унесли
                     say(s, Lang.t("truck.done"), GOOD);
                 }
             }
@@ -1370,6 +1412,9 @@ public class Shop {
             return;
         }
         Customer c = new Customer(art.customers.random(), mainRoom, tileX(DOOR_COL), tileY(ty(DOOR_ROW)));
+        // у каждого покупателя имя над головой: случайное из списка в файле с текстами (на каждом языке свои имена)
+        String[] names = Lang.t("customer.names").split(",");
+        c.setName(names[MathUtils.random(names.length - 1)].trim());
         Array<Product> shoppingList = new Array<>();
         for (Product product : Product.values()) if (onSale(product)) shoppingList.add(product);
         shoppingList.shuffle();
@@ -1765,6 +1810,7 @@ public class Shop {
         save.putBoolean("coldRoom", coldRoomOpen);
         save.putBoolean("helper", stocker != null);
         save.putString("cargo", productNames(cargo));
+        save.putString("incoming", productNames(incoming));
         save.putString("extraShelves", productNames(extraShelves()));
         save.putString("mainStock", stocks(mainRoom, Fixture.Kind.SHELF));
         save.putString("coldStock", stocks(coldRoom, Fixture.Kind.SHELF));
@@ -1785,7 +1831,15 @@ public class Shop {
         setStocks(coldRoom, Fixture.Kind.SHELF, save.getString("coldStock", ""));
         setStocks(warehouse, Fixture.Kind.RACK, save.getString("racks", ""));
         cargo.clear();
-        cargo.addAll(products(save.getString("cargo", "")));
+        incoming.clear();
+        // старые сохранения: раньше в "cargo" лежало то, что машина везёт, а "incoming" не было
+        if (save.contains("incoming")) {
+            cargo.addAll(products(save.getString("cargo", "")));
+            incoming.addAll(products(save.getString("incoming", "")));
+        } else {
+            incoming.addAll(products(save.getString("cargo", "")));
+        }
+        truckHere = !cargo.isEmpty();
         if (story != null) story.load(save);
     }
 
