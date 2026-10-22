@@ -27,8 +27,6 @@ public class Customer extends Walker {
     private Scene scene;
     private String storyName;
     private int storyPay;
-    /** The name shown over an ordinary shopper's head (guests and people of the story have their own). */
-    private String name;
     /** Starts the talk on their own as soon as they reach the register (the owner), instead of waiting for E. */
     private boolean autoTalk;
     private boolean done;
@@ -134,15 +132,11 @@ public class Customer extends Walker {
         return storyName;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /** The name over their head: a person of the story, a special guest, or just a shopper's first name. */
+    /** The name under their portrait in a talk: a person of the story or a special guest; null for an ordinary shopper. */
     public String getDisplayName() {
         if (storyName != null) return storyName;
         if (visitor != null) return visitor.getName();
-        return name;
+        return null;
     }
 
     /** What a story guest pays for what they take (coffee, water...); the scene may change it. */

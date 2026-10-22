@@ -1552,6 +1552,15 @@ class Nights {
             || mailOpen().test(s) || gavrilovOpen().test(s) || orlovOpen().test(s);
     }
 
+    /**
+     * A short "snapshot" of what is in the locker right now: where the letter, the recorder and the flash drive are,
+     * whether the letter was read, and who can be called. If it differs from the last look, something is new there.
+     */
+    String hubKey() {
+        return s.where(LETTER) + "," + s.has("READ_LETTER") + "," + s.where(DVR) + "," + s.where(DRIVE) + ","
+            + mailOpen().test(s) + "," + gavrilovOpen().test(s) + "," + orlovOpen().test(s);
+    }
+
     /** Under the counter: what the cashier keeps there, and the phone. */
     Scene hub() {
         return Scene.screen("hub")

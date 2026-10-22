@@ -859,9 +859,12 @@ public class Shop {
         if (use) story.openHub();
     }
 
-    /** Something new lies in the locker (the letter, the flash drive, a card to call): the locker gets a mark. */
+    /**
+     * Something new lies in the locker (the letter, the flash drive, a card to call) that the cashier hasn't looked at
+     * yet: the locker gets a mark. Once he opens it, the mark goes out until something new turns up.
+     */
     public boolean lockerHasSomething() {
-        return story != null && story.hubPrompt() != null;
+        return story != null && story.hubHasNews();
     }
 
     /** The bucket with the mop: take the mop with empty hands, or put it back. */
@@ -1412,9 +1415,6 @@ public class Shop {
             return;
         }
         Customer c = new Customer(art.customers.random(), mainRoom, tileX(DOOR_COL), tileY(ty(DOOR_ROW)));
-        // у каждого покупателя имя над головой: случайное из списка в файле с текстами (на каждом языке свои имена)
-        String[] names = Lang.t("customer.names").split(",");
-        c.setName(names[MathUtils.random(names.length - 1)].trim());
         Array<Product> shoppingList = new Array<>();
         for (Product product : Product.values()) if (onSale(product)) shoppingList.add(product);
         shoppingList.shuffle();

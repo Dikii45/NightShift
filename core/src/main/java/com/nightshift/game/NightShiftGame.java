@@ -513,10 +513,7 @@ public class NightShiftGame extends ApplicationAdapter {
         batch.setColor(Shop.GOOD);
         batch.draw(art.pixel, bx, pad + bh - 2 * ui, bw, 2 * ui);
         batch.setColor(Color.WHITE);
-        if (guest != null) {
-            float scale = 3 * ui;
-            batch.draw(guest.frame(), bx + 14 * ui, pad + bh - 20 * scale - 14 * ui, Art.CHAR_W * scale, Art.CHAR_H * scale);
-        }
+        if (guest != null) drawPortrait(guest, bx, pad + bh);
         float y = pad + bh - 10 * ui;
         if (speaker != null) text(speaker, textX, y, Shop.GOOD, Align.left);
         y -= 22 * ui;
@@ -863,7 +860,6 @@ public class NightShiftGame extends ApplicationAdapter {
         }
 
         if ((shop.getPhase() == Shop.Phase.SHIFT || closed) && talk == null && !scene) {
-            drawNames();
             drawOrderNote();
         }
 
@@ -972,8 +968,7 @@ public class NightShiftGame extends ApplicationAdapter {
         batch.setColor(Color.WHITE);
 
         // портрет: кадр гостя «лицом к нам», увеличенный в 3 раза
-        float scale = 3 * ui;
-        batch.draw(talk.getGuest().frame(), bx + 14 * ui, by + bh - 20 * scale - 14 * ui, Art.CHAR_W * scale, Art.CHAR_H * scale);
+        drawPortrait(talk.getGuest(), bx, by + bh);
 
         float textX = bx + 80 * ui, textW = bw - 90 * ui, top = by + bh - 10 * ui;
         text(visitor.getName(), textX, top, Shop.GOOD, Align.left);
@@ -1072,21 +1067,20 @@ public class NightShiftGame extends ApplicationAdapter {
 
     private static final Color NAME_COLOR = Color.valueOf("f3ead2");
 
-    /** A small name over every shopper's head: people of the story, guests and ordinary shoppers alike. */
-    private void drawNames() {
-        float scale = font.getScaleX();
-        font.getData().setScale(Math.max(0.6f, scale * 0.7f));
-        for (Customer c : shop.getCustomers()) {
-            if (c.getRoom() != shop.getCurrentRoom()) continue;
-            String name = c.getDisplayName();
-            if (name == null) continue;
-            // над головой бывает пузырь с товаром (13 пикселей) или полоска терпения (5) — имя ставим над ними
-            Customer.State state = c.getState();
-            float above = state == Customer.State.TO_SHELF || state == Customer.State.PICKING ? 14 : 7;
-            worldView.project(tmp.set(c.getX(), c.getY() + 19 + above));
-            text(name, tmp.x, tmp.y + font.getCapHeight() + 2 * ui, NAME_COLOR, Align.center);
-        }
-        font.getData().setScale(scale);
+    /**
+     * The portrait of the one at the register, 3 times bigger, with their name under it in small letters.
+     * The name stays there for the whole talk, also on lines where nobody speaks ("He silently takes a coffee").
+     */
+    private void drawPortrait(Customer guest, float bx, float top) {
+        float scale = 3 * ui, portraitY = top - 20 * scale - 14 * ui;
+        batch.draw(guest.frame(), bx + 14 * ui, portraitY, Art.CHAR_W * scale, Art.CHAR_H * scale);
+        String name = guest.getDisplayName();
+        if (name == null) return;
+        float fontScale = font.getScaleX();
+        font.getData().setScale(Math.max(0.6f, fontScale * 0.7f));
+        // колонка под портретом шириной 70: длинное имя («Бабушка из соседнего дома») переносится на вторую строку
+        centeredBlock(name, bx + 14 * ui + Art.CHAR_W * scale / 2, portraitY - 4 * ui, 70 * ui, NAME_COLOR);
+        font.getData().setScale(fontScale);
     }
 
     /**

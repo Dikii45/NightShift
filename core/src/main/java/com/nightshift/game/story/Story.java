@@ -231,6 +231,11 @@ public class Story {
         guest = null;
         echo = null;
         open.clear();
+        // закрыли шкафчик (и дочитали письмо из него): то, что герой сам там сделал, — не новость для «!»
+        if (inHub) {
+            hubSeen = nights.hubKey();
+            if (waiting.isEmpty()) inHub = false;
+        }
         if (done != null) shop.guestDone(done, guestPay);
         if (ending != null && !finishing) {
             Endings.Ending e = ending;
@@ -367,7 +372,19 @@ public class Story {
     }
 
     public void openHub() {
+        hubSeen = nights.hubKey();          // заглянули — всё, что там лежит, уже видели
+        inHub = true;
         play(nights.hub());
+    }
+
+    /** What the locker held the last time the cashier looked inside (see Nights.hubKey). */
+    private String hubSeen = "";
+    /** The locker is open (with the letter read from it, if any): what the cashier does there doesn't count as news. */
+    private boolean inHub;
+
+    /** Something new is in the locker since the last look: the "!" over it is shown. */
+    public boolean hubHasNews() {
+        return nights.hubHasSomething() && !nights.hubKey().equals(hubSeen);
     }
 
     /** The cashier has carried another box out of the truck tonight. */
@@ -395,9 +412,11 @@ public class Story {
 
     public void save(Preferences save) {
         state.save(save);
+        save.putString("hubSeen", hubSeen);
     }
 
     public void load(Preferences save) {
         state.load(save);
+        hubSeen = save.getString("hubSeen", "");
     }
 }
