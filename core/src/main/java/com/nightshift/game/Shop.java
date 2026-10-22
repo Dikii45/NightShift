@@ -180,6 +180,8 @@ public class Shop {
     private final Array<Product> deliveredShelves = new Array<>();
     //цена полки берётся из Upgrade (там все цены улучшений), сам квадратик на карту не ставится
     private final Upgrade shelfPrice = new Upgrade(Upgrade.Kind.SHELF, null, -1, -1);
+    //и цена помощника тоже: его теперь нанимают звонком владельцу, а не квадратиком на складе
+    private final Upgrade helperPrice = new Upgrade(Upgrade.Kind.HELPER, null, -1, -1);
     //первая ночь: владелец водит героя по магазину. Пока он водит, смена не идёт (часы стоят, покупателей нет)
     private Customer guide;                                          //владелец, или null, когда экскурсии нет
     private Room guideRoom;                                          //куда он идёт
@@ -462,7 +464,7 @@ public class Shop {
         updatePlayer(delta);
 
         //отслеживаем время до окончания смены
-        if (clock < SHIFT_HOURS && customers.size < MAX_CUSTOMERS) {
+        if (clock < SHIFT_HOURS && customers.size < maxCustomers()) {
             spawnTimer -= delta;
             if (spawnTimer <= 0) {
                 spawnCustomer();
@@ -678,7 +680,13 @@ public class Shop {
         else if (hour < 3) delay = MathUtils.random(6f, 10f);
         else if (hour < 5) delay = MathUtils.random(9f, 13f);
         else delay = MathUtils.random(4f, 7f);
-        return delay * Math.max(0.6f, 1f - 0.08f * (night - 1));
+        // первая ночь — людей мало (паузы в 3 раза длиннее), каждая следующая — паузы короче на 0.17, пока не дойдут до 0.9
+        return delay * Math.max(0.9f, 3f - 0.17f * (night - 1));
+    }
+
+    /** How many shoppers can be in the shop at once: 2 on the first night, one more every two nights, at most 6. */
+    private int maxCustomers() {
+        return Math.min(MAX_CUSTOMERS, 2 + (night - 1) / 2);
     }
 
     // ---------------------------------------------------------------- the cashier
@@ -828,6 +836,28 @@ public class Shop {
     public boolean orderShelf(Product product) {
         if (!canOrderShelf(product) || !spend(shelfPrice())) return false;
         orderedShelves.add(product);
+        sounds.play(Sounds.Sfx.BUY);
+        return true;
+    }
+
+    /** What hiring the stocker costs once (the price is set in Upgrade); each night they also get HELPER_WAGE. */
+    public int helperPrice() {
+        return helperPrice.getPrice();
+    }
+
+    public int helperWage() {
+        return HELPER_WAGE;
+    }
+
+    /** The owner can still send a stocker: nobody has been hired yet. */
+    public boolean canHireHelper() {
+        return stocker == null;
+    }
+
+    /** Hires the stocker over the phone, paying now; they turn up in the warehouse right away. False if money is short. */
+    public boolean hireHelper() {
+        if (!canHireHelper() || !spend(helperPrice())) return false;
+        hireStocker();
         sounds.play(Sounds.Sfx.BUY);
         return true;
     }

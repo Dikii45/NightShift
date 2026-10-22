@@ -25,7 +25,7 @@ class Nights {
     // кто говорит: эти имена видны в окне разговора над репликой
     static final String YOU = "Вы", ORLOV = "Орлов", BELOVA = "Белова", ALICE = "Алиса", GAVRILOV = "Гаврилов",
         HOBBS = "Мистер Хоббс", RITA = "Рита", SAM = "Сэм", VIKTOR = "Виктор Палыч", GENA = "Гена",
-        MIKHAIL = "Михаил", CAT = "Кот";
+        MIKHAIL = "Михаил", CAT = "Кот", WIFE = "Жена Виктора Палыча";
     /** Michael's brother pays for his coffee without sugar. */
     private static final int COFFEE = 3;
 
@@ -99,6 +99,8 @@ class Nights {
 
     /** Виктор Палыч, пока он в магазине (в первую ночь он водит героя по магазину). */
     private Customer viktor;
+    /** Сколько раз за эту ночь звонили владельцу просто так (для шутки в phoneOwner). */
+    private int emptyCalls;
 
     /** Makes a scene at the moment it starts (java.util.function.Supplier is missing on old Androids, minSdk 21). */
     private interface Later {
@@ -135,7 +137,8 @@ class Nights {
             case 3: return Scene.talk("owner3")
                 .say(VIKTOR, "— Яблоки. Антоновка, кислая, самое то. Полка в самом низу.")
                 .say(VIKTOR, "— Их держат отдельно: от яблок соседние овощи быстрее портятся.")
-                .say(VIKTOR, "— Медсестра из больницы спрашивала. Говорит, после смены хочется сладкого, а конфеты — это уже совсем грустно.");
+                .say(VIKTOR, "— Медсестра из больницы спрашивала. Говорит, после смены хочется сладкого, а конфеты — это уже совсем грустно.")
+                .say(VIKTOR, "— Видал, народ возвращается? Каждую ночь всё больше. Один не управишься — звони, Серёгу пришлю.");
             case 4: return Scene.talk("owner4")
                 .say(VIKTOR, "— Капусту привёз. Третья полка сверху.")
                 .say(VIKTOR, "— Из одного кочана выходит кастрюля щей на неделю. Мать нас так всю зиму кормила.")
@@ -222,11 +225,16 @@ class Nights {
             .say(VIKTOR, "— Телефон. Подходишь, [E] — и ты звонишь мне. Номер там один, не перепутаешь.")
             .say(VIKTOR, "— Полок мало станет — звони. Привезу к следующей ночи и сам поставлю, тебе только разложить. Полка — $"
                 + shop().shelfPrice() + ", из кассы.")
+            .say(VIKTOR, "— Народу пока мало. Потом, глядишь, разойдётся — перестанешь успевать, тоже звони. Пришлю помощника, будет коробки таскать.")
+            .say(VIKTOR, "— А просто так не звони. Я ночью сплю.")
             .say(VIKTOR, "— Всё, я домой. Будет что — звони.")
                 .does(st -> shop().endTour());          // дочитали — он уходит, и смена начинается
     }
 
-    /** E at the phone: a call to the owner. Here more shelves are ordered; they come the next night. */
+    /**
+     * E at the phone: a call to the owner. More shelves are ordered here (they come the next night),
+     * and here the stocker is hired (he comes at once). Calling for nothing again and again makes Viktor more and more cross.
+     */
     Scene phoneOwner() {
         Scene call = Scene.screen("phone_owner")
             .text("Длинные гудки. Потом щелчок.")
@@ -236,6 +244,8 @@ class Nights {
             call.choiceIf(st -> shop().canOrderShelf(product),
                 "«Нужна ещё полка: " + product.getTitle().toLowerCase() + "» ($" + shop().shelfPrice() + ")", "shelf_" + product.name());
         }
+        call.choiceIf(st -> shop().canHireHelper(),
+            "«Не успеваю. Нужен помощник» ($" + shop().helperPrice() + ", потом $" + shop().helperWage() + " за ночь)", "helper");
         call.choice("«Ничего. Проверял, работает ли»", "nothing");
         for (Product product : Product.values()) {
             if (product.isChilled()) continue;
@@ -243,8 +253,30 @@ class Nights {
         }
         return call
             .node("ok").say(VIKTOR, "— Понял. Завтра привезу и поставлю. Ты только товар разложи.")
-            .node("broke").say(VIKTOR, "— А в кассе на неё есть? Наберётся — звони.")
-            .node("nothing").say(VIKTOR, "— Работает. Не балуйся.");
+            .node("helper").go(st -> shop().hireHelper() ? "helper_ok" : "broke")
+            .node("helper_ok").say(VIKTOR, "— Ладно. Серёгу пришлю, племянника. Он тут рядом живёт — через пять минут будет на складе.")
+                .say(VIKTOR, "— Сам носит коробки со склада на пустые полки. В конце смены платишь ему $" + shop().helperWage()
+                    + " из кассы. Не обижай парня.")
+            .node("broke").say(VIKTOR, "— А в кассе на это есть? Наберётся — звони.")
+            // пустые звонки: с каждым разом Виктор Палыч злится сильнее (счётчик сбрасывается каждую ночь)
+            .node("nothing").go(st -> "prank" + Math.min(++emptyCalls, 7))
+            .node("prank1").say(VIKTOR, "— Работает. Не балуйся.")
+            .node("prank2").say(VIKTOR, "— Опять ты? Работает, говорю. Иди работай.")
+            .node("prank3").say(VIKTOR, "— …Ты на часы смотрел? Я сплю.")
+                .say(VIKTOR, "— Ещё раз позвонишь просто так — я тебе тоже буду звонить. В шесть утра. Каждый день.")
+            .node("prank4").text("Трубку берёт женщина.")
+                .say(WIFE, "— Алло?.. Из магазина, что ли? Витя спит. Он сказал: если опять позвонишь — передать тебе одно слово.")
+                .choice("«Какое?»", "word")
+                .choice("[Положить трубку]", Scene.END)
+            .node("word").say(WIFE, "— «Уволю». Спокойной ночи, молодой человек.")
+            .node("prank5").text("Гудки. Долгие. Потом щелчок.")
+                .say(VIKTOR, "— Отдел жалоб на продавцов. Ваш продавец звонит начальству по ночам без причины? Нажмите один.")
+                .text("Пауза.")
+                .say(VIKTOR, "— Это я, балда. Испугался? Всё, последнее предупреждение.")
+            .node("prank6").text("Гудки. Потом автоответчик, голосом Виктора Палыча:")
+                .say(VIKTOR, "— Вы позвонили Виктору Палычу. Если ты из магазина и тебе ничего не надо — положи трубку. Если надо — тоже положи и подумай ещё раз.")
+            .node("prank7").text("Гудки. Никто не берёт.")
+                .text("Кажется, телефон у Виктора Палыча теперь стоит на беззвучном.");
     }
 
     /** Night 8: the driver won't unload at the front any more, and the back door has to be opened. */
@@ -265,6 +297,7 @@ class Nights {
     // ---------------------------------------------------------------- the timetable of each night
 
     void plan(int night) {
+        emptyCalls = 0;
         Scene talk = ownerTalk(night);
         if (talk != null) {
             story.expectOwner();                // герой ждёт его у кассы
