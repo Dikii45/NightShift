@@ -6,29 +6,16 @@ public class Upgrade {
     // COLD_ROOM — открыть холодильную комнату, FRIDGE — поставить холодильник, ORDER — заказать коробку на завтра
     public enum Kind { SHELF, COUNTER, HELPER, COLD_ROOM, FRIDGE, ORDER}
 
-    private int shelfPrice = 2;
-    private int counterPrice = 90;
-    private int helperPrice = 5;
-    private int coldRoomPrice = 2;
-    private int fridgePrice = 2;
-
     /*
-     * ВРЕМЕННО: true — тестовые цены выше (всё почти даром, удобно проверять).
-     * Перед выпуском поставить false — тогда работают цены из расчёта баланса (симуляция 13 ночей сюжета):
+     * Цены из расчёта баланса (симуляция 13 ночей сюжета):
      * полка $20 — примерно одна за ночь с 2-й по 8-ю; помощник $50 (+$10 за ночь) — по карману к ночам 4–7,
      * как раз когда народу становится много; холодильная комната $40 и холодильник $30 — только в обычной игре.
      */
-    private static final boolean TEST_PRICES = true;
-    private static final int RELEASE_SHELF = 20, RELEASE_HELPER = 50, RELEASE_COLD_ROOM = 40, RELEASE_FRIDGE = 30;
-
-    {
-        if (!TEST_PRICES) {
-            shelfPrice = RELEASE_SHELF;
-            helperPrice = RELEASE_HELPER;
-            coldRoomPrice = RELEASE_COLD_ROOM;
-            fridgePrice = RELEASE_FRIDGE;
-        }
-    }
+    private int shelfPrice = 20;
+    private int counterPrice = 90;
+    private int helperPrice = 50;
+    private int coldRoomPrice = 40;
+    private int fridgePrice = 30;
 
 
 
