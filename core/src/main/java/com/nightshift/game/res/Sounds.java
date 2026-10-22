@@ -23,7 +23,8 @@ import java.util.Random;
  * a few seconds before a track ends the next one starts quietly and grows louder while the old one fades away.
  */
 public final class Sounds implements Disposable {
-    public enum Sfx { BELL, REGISTER, COFFEE, BOX, SPLASH, CLEAN, TRUCK, CLICK, BUY, TALK }
+    // DESK — звонок на прилавке: покупатель подошёл к кассе
+    public enum Sfx { BELL, REGISTER, COFFEE, BOX, SPLASH, CLEAN, TRUCK, CLICK, BUY, TALK, DESK }
 
     private static final int RATE = 22050;                       // сэмплов в секунду: для простых звуков хватает
     private static final float MUSIC_VOLUME = 0.35f;
@@ -123,6 +124,11 @@ public final class Sounds implements Disposable {
                 out = buffer(1.3f);
                 bell(out, 0f, 1318.5f, 0.9f, 0.35f);
                 bell(out, 0.22f, 987.8f, 1f, 0.35f);
+                return out;
+            case DESK:          // настольный звонок «дзынь»: один короткий высокий удар, тише дверного колокольчика
+                out = buffer(0.6f);
+                noise(out, 0f, 0.01f, 0.15f, 0.2f);                    // щелчок по кнопке звонка
+                bell(out, 0.005f, 2349.3f, 0.35f, 0.18f);
                 return out;
             case REGISTER:      // касса: щелчок ящика и звон
                 out = buffer(0.7f);

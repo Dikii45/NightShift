@@ -1562,6 +1562,12 @@ public class Shop {
                 if (arrived && c.getState() == Customer.State.TO_QUEUE) {
                     c.setState(Customer.State.QUEUED);
                     c.setDir(QUEUE_FACING);
+                    // подошёл к кассе — тихий «дзынь» звонка на прилавке. Только один раз: когда очередь
+                    // сдвигается, люди снова «подходят» к своему месту, и без этого звенело бы на каждом шаге
+                    if (!c.hasRung()) {
+                        c.markRung();
+                        sounds.play(Sounds.Sfx.DESK);
+                    }
                 }
                 // владелец не ждёт, пока кассир подойдёт: дошёл до кассы — сам начинает разговор
                 if (c.isAutoTalk() && c.getState() == Customer.State.QUEUED && queue.size > 0 && queue.first() == c

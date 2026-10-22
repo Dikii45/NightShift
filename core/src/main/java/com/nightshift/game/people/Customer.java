@@ -29,7 +29,7 @@ public class Customer extends Walker {
     private int storyPay;
     /** Starts the talk on their own as soon as they reach the register (the owner), instead of waiting for E. */
     private boolean autoTalk;
-    private boolean done;
+    private boolean done, rung;
     private final Array<Vector2> path = new Array<>();
     /** The shelf the customer chose for the current wish; picked once so it doesn't change on the way. */
     private Fixture targetShelf;
@@ -146,6 +146,15 @@ public class Customer extends Walker {
 
     public void setStoryPay(int pay) {
         storyPay = pay;
+    }
+
+    /** The desk bell has already rung for this customer (it rings once, when they first reach the queue). */
+    public boolean hasRung() {
+        return rung;
+    }
+
+    public void markRung() {
+        rung = true;
     }
 
     public boolean isAutoTalk() {
