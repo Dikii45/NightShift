@@ -32,9 +32,18 @@ public class Controls {
     private float stickRadius, useRadius, dropRadius, pauseRadius;
     private boolean useHeld, dropHeld, pauseHeld, stickHeld;
 
-    public Controls() {
+    /**
+     * @param touch what the platform knows about the device (Yandex Games: phone or computer), or null to guess:
+     *              a phone app is touch, a computer is not, and in a browser — whether the screen is a touch screen
+     */
+    public Controls(Boolean touch) {
+        if (touch != null) {
+            touchScreen = touch;
+            return;
+        }
         Application.ApplicationType type = Gdx.app.getType();
-        touchScreen = type == Application.ApplicationType.Android || type == Application.ApplicationType.iOS;
+        touchScreen = type == Application.ApplicationType.Android || type == Application.ApplicationType.iOS
+            || (type == Application.ApplicationType.WebGL && Gdx.input.isPeripheralAvailable(Input.Peripheral.MultitouchScreen));
     }
 
     /** Reads the keys and fingers of this frame. Call once per frame, before the game uses the answers. */

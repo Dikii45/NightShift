@@ -3,12 +3,9 @@ package com.nightshift.game.res;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Disposable;
 
-import java.io.File;
-import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
@@ -17,8 +14,8 @@ import java.util.Random;
 
 /**
  * All sounds and the music. The sound effects, like the pictures in {@link Art}, are not files from somewhere:
- * they are computed here from sine waves and noise when the game starts. Each one is written as a small WAV file
- * into the temp folder, because libGDX plays sounds from files.
+ * they are computed here from sine waves and noise (see synth). The game itself plays ready WAV files from
+ * assets/sfx: a browser can't write files, so they are made once with {@code ./gradlew bakeSounds}.
  * The music is four guitar tracks from Pixabay (assets/music, see assets/README.txt), played one after another:
  * a few seconds before a track ends the next one starts quietly and grows louder while the old one fades away.
  */
@@ -42,11 +39,13 @@ public final class Sounds implements Disposable {
     /** How far the crossfade has gone: from 0 (only the old track is heard) to 1 (only the new one). */
     private float fade;
     private boolean enabled;
+    /** Quiet for now (hidden tab, an ad), whatever the sound setting says. */
+    private boolean suspended;
 
     public Sounds(boolean enabled) {
         this.enabled = enabled;
         try {
-            for (Sfx sfx : Sfx.values()) sounds[sfx.ordinal()] = Gdx.audio.newSound(write(sfx.name(), synth(sfx)));
+            for (Sfx sfx : Sfx.values()) sounds[sfx.ordinal()] = Gdx.audio.newSound(Gdx.files.internal(file(sfx)));
         } catch (Exception e) {
             // без звука игра всё равно игра: если звук не завёлся, просто играем молча
             Gdx.app.error("Sounds", "Sound is off: " + e.getMessage());
@@ -62,7 +61,7 @@ public final class Sounds implements Disposable {
 
     /** Called every frame: starts the next track near the end of this one and blends them. */
     public void update(float delta) {
-        if (!enabled || music == null) return;
+        if (!enabled || suspended || music == null) return;
         if (nextMusic == null) {
             // трек вдруг кончился раньше (например, телефон «съел» часть позиции) — сразу следующий
             boolean ended = !music.isPlaying();
@@ -99,7 +98,24 @@ public final class Sounds implements Disposable {
 
     public void play(Sfx sfx) {
         Sound sound = sounds[sfx.ordinal()];
-        if (enabled && sound != null) sound.play(0.6f);
+        if (enabled && !suspended && sound != null) sound.play(0.6f);
+    }
+
+    /**
+     * Quiet for a while, without touching the player's sound setting: the browser tab is hidden or an ad is on.
+     * Yandex Games requires the game to be silent then.
+     */
+    public void suspend() {
+        suspended = true;
+        for (Music m : new Music[]{music, nextMusic}) if (m != null) m.pause();
+    }
+
+    /** The sound comes back (if the player has it on). */
+    public void unsuspend() {
+        if (!suspended) return;
+        suspended = false;
+        if (!enabled) return;
+        for (Music m : new Music[]{music, nextMusic}) if (m != null) m.play();
     }
 
     public boolean isEnabled() {
@@ -110,7 +126,7 @@ public final class Sounds implements Disposable {
         this.enabled = enabled;
         for (Music m : new Music[]{music, nextMusic}) {
             if (m == null) continue;
-            if (enabled) m.play();
+            if (enabled && !suspended) m.play();
             else m.pause();
         }
     }
@@ -253,8 +269,18 @@ public final class Sounds implements Disposable {
         return Math.min(1, Math.min(t / edge, (length - t) / edge));
     }
 
-    /** Writes samples as a 16-bit mono WAV file into the temp folder and returns it. */
-    private static FileHandle write(String name, float[] samples) throws IOException {
+    /** Where the ready sound lies in assets, e.g. "sfx/bell.wav". */
+    public static String file(Sfx sfx) {
+        return "sfx/" + sfx.name().toLowerCase(Locale.ROOT) + ".wav";
+    }
+
+    /**
+     * The sound as a 16-bit mono WAV file. The game doesn't call this: the files are made once by
+     * {@code ./gradlew bakeSounds} (see lwjgl3 SoundBaker) and put into assets/sfx, because a browser
+     * cannot write files. Change a sound in synth() — run bakeSounds again.
+     */
+    public static byte[] wav(Sfx sfx) {
+        float[] samples = synth(sfx);
         int dataSize = samples.length * 2;
         ByteBuffer bytes = ByteBuffer.allocate(44 + dataSize).order(ByteOrder.LITTLE_ENDIAN);
         bytes.put("RIFF".getBytes(StandardCharsets.US_ASCII)).putInt(36 + dataSize);
@@ -265,12 +291,7 @@ public final class Sounds implements Disposable {
             .putShort((short) 2).putShort((short) 16);          // байт на сэмпл, бит на сэмпл
         bytes.put("data".getBytes(StandardCharsets.US_ASCII)).putInt(dataSize);
         for (float v : samples) bytes.putShort((short) (MathUtils.clamp(v, -1f, 1f) * 32767));
-
-        // имя постоянное: при следующем запуске файл перезапишется, а не появится ещё один (на телефоне кэш не разрастается)
-        File file = new File(System.getProperty("java.io.tmpdir"), "nightshift-" + name.toLowerCase(Locale.ROOT) + ".wav");
-        FileHandle handle = Gdx.files.absolute(file.getAbsolutePath());
-        handle.writeBytes(bytes.array(), false);
-        return handle;
+        return bytes.array();
     }
 
     @Override

@@ -3,19 +3,18 @@ package com.nightshift.game.world;
 
 public class Upgrade {
 
-    // COLD_ROOM — открыть холодильную комнату, FRIDGE — поставить холодильник, ORDER — заказать коробку на завтра
-    public enum Kind { SHELF, COUNTER, HELPER, COLD_ROOM, FRIDGE, ORDER}
+    // SHELF и HELPER — только цены (полку и помощника заказывают по телефону), COLD_ROOM — открыть холодильную
+    // комнату (квадратик есть только в обычной игре), ORDER — заказать коробку на завтра
+    public enum Kind { SHELF, HELPER, COLD_ROOM, ORDER }
 
     /*
      * Цены из расчёта баланса (симуляция 13 ночей сюжета):
      * полка $20 — примерно одна за ночь с 2-й по 8-ю; помощник $50 (+$10 за ночь) — по карману к ночам 4–7,
-     * как раз когда народу становится много; холодильная комната $40 и холодильник $30 — только в обычной игре.
+     * как раз когда народу становится много; холодильная комната $40 — только в обычной игре.
      */
     private int shelfPrice = 20;
-    private int counterPrice = 90;
     private int helperPrice = 50;
     private int coldRoomPrice = 40;
-    private int fridgePrice = 30;
 
 
 
@@ -46,29 +45,14 @@ public class Upgrade {
         return ty * Room.T;
     }
 
-    public int getShelfPrice(){
-        return shelfPrice;
-    }
-
     /** What this upgrade costs, whatever kind it is. */
     public int getPrice() {
         switch (kind) {
-            case COUNTER: return counterPrice;
             case HELPER: return helperPrice;
             case COLD_ROOM: return coldRoomPrice;
-            case FRIDGE: return fridgePrice;
             case ORDER: return product.boxCost();       // заказ стоит столько же, сколько коробка товара
             default: return shelfPrice;
         }
-    }
-
-    public void setTxTy(int tx, int ty){
-        this.tx = tx;
-        this.ty = ty;
-    }
-
-    public void setTx(int tx) {
-        this.tx = tx;
     }
 
     public int getTx() {
@@ -81,10 +65,6 @@ public class Upgrade {
 
     public Product getProduct() {
         return product;
-    }
-
-    public void setProduct(Product product) {
-        this.product = product;
     }
 
 }

@@ -49,7 +49,7 @@ public class Warehouse extends Room {
      *  ряд 5  #.........ККК.ТТТ...#ooo   капуста, тыква
      *  ряд 6-8#...................Вooo   В — ворота, за ними машина
      *  ряд 9  #.........ЯЯЯ.МОЛ...#ooo   яблоки, молоко
-     *  ряд 11 #.........СЫР.МОР...#ooo   сыр, мороженое
+     *  ряд 11 #.........СЫР.......#ooo   сыр
      *  ряд 12 #Дквадратики........#ooo   Д — табличка доставки; заказ коробок на завтра, по одному на товар
      *         ##################WW#ooo
      *
@@ -69,7 +69,6 @@ public class Warehouse extends Room {
         rack(Product.APPLE, 10, 9, 1);
         rack(Product.MILK, 14, 9, 0);
         rack(Product.CHEESE, 10, 11, 0);
-        rack(Product.ICE_CREAM, 14, 11, 0);
 
         //ворота: стоят в стене, игрок подходит к ним слева и берёт коробки из машины
         dock = new Fixture(Fixture.Kind.DOCK, GATE_COL, ty(GATE_ROW + GATE_HEIGHT - 1), 1, GATE_HEIGHT, null, art.gateClosed);

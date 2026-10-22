@@ -91,7 +91,7 @@ public final class Art implements Disposable {
     public final TextureRegion warehouseFloor, warehouseWallUpper, warehouseWallLower, rack, coldRack;
     public final TextureRegion gateClosed, gateOpen, truck, asphalt, backDoor, doorway;
     /** Marks that a glowing square is an upgrade: a "+" badge in its corner and a sign on the wall above. */
-    public final TextureRegion plus, upgradeSign;
+    public final TextureRegion plus;
     /** Marks that a glowing square is a delivery order: a little truck in its corner and a sign post next to the row. */
     public final TextureRegion truckBadge, deliverySign;
     /** The coffee machine in the back room that keeps the cashier awake. */
@@ -101,7 +101,7 @@ public final class Art implements Disposable {
     /** The phone on a little table in the warehouse: the cashier calls the owner from it. */
     public final TextureRegion phone, locker;
     /** A mess on the floor, the icon on the helper's upgrade square, the shop window frame, a round button. */
-    public final TextureRegion puddle, helperIcon, windowFrame, disc;
+    public final TextureRegion puddle, windowFrame, disc;
     /** Special guests, each a sheet like the customers (4 directions by 3 frames). */
     public final TextureRegion[][] grandpa, taxiDriver, nurse, cat;
     /** Passers-by of the story, one per night. */
@@ -342,17 +342,6 @@ public final class Art implements Disposable {
             rect(p, "ffffff", 3, 2, 1, 3);                        // white plus
             rect(p, "ffffff", 2, 3, 3, 1);
         });
-        upgradeSign = region(26, 14, p -> {
-            rect(p, "4a2c1a", 0, 0, 26, 14);                      // wooden board on the wall
-            rect(p, "3f8f6b", 1, 1, 24, 12);                      // green, like the shop apron
-            rect(p, "ffffff", 5, 3, 2, 8);                        // big "+"
-            rect(p, "ffffff", 2, 6, 8, 2);
-            rect(p, "b07a48", 12, 3, 11, 8);                      // a little shelf: what you get here
-            rect(p, "7a4e2c", 13, 4, 9, 3);
-            rect(p, "e04a3a", 14, 5, 2, 2);
-            rect(p, "f08a24", 17, 5, 2, 2);
-            rect(p, "7cc35a", 20, 5, 1, 2);
-        });
         coffeeMachine = region(16, 32, p -> {
             // a big coffee machine against the right wall, two tiles tall; its front faces left, into the room
             rect(p, "1e2124", 2, 0, 14, 32);                      // outline
@@ -446,14 +435,6 @@ public final class Art implements Disposable {
             rect(p, "c0453a", 14, 14, 2, 1);
             rect(p, "f4f0e8", 10, 10, 3, 2);                      // a torn bit of the package
             rect(p, "c9b48f", 10, 11, 3, 1);
-        });
-        helperIcon = region(9, 9, p -> {
-            rect(p, "c68642", 2, 1, 5, 5);                        // the helper's face
-            rect(p, "2b1d16", 2, 0, 5, 2);                        // hair
-            rect(p, "2b1d16", 3, 3, 1, 1);
-            rect(p, "2b1d16", 5, 3, 1, 1);
-            rect(p, "3f8f6b", 1, 6, 7, 3);                        // green shop apron
-            outline(p, c("3a2a20"));
         });
         windowFrame = region(40, 26, p -> {
             // a wooden window frame with a cross; the glass is left transparent, the sky is drawn behind it
@@ -612,12 +593,6 @@ public final class Art implements Disposable {
                 rect(p, "f2c94c", 1, 6, 7, 2);
                 rect(p, "c99a2e", 5, 5, 1, 1);   // holes
                 rect(p, "c99a2e", 3, 6, 1, 1);
-                break;
-            case ICE_CREAM:
-                p.setColor(c("d9a066"));
-                p.fillTriangle(2, 4, 6, 4, 4, 7);  // cone
-                circle(p, "f7a8c4", 4, 3, 2);      // scoop
-                rect(p, "ffffff", 3, 2, 1, 1);
                 break;
         }
     }

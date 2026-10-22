@@ -55,7 +55,10 @@ public final class Lang {
     public static void use(Language language) {
         // простой формат: только {0}, {1}... Иначе апостроф во французском "l'entrepôt" ломал бы строку
         I18NBundle.setSimpleFormatter(true);
-        bundle = I18NBundle.createBundle(Gdx.files.internal("i18n/strings"), Locale.forLanguageTag(language.code), "UTF-8");
+        // new Locale("ru"), а не Locale.forLanguageTag: в браузерной сборке (TeaVM) второго нет. Коды у нас простые
+        @SuppressWarnings("deprecation")
+        Locale locale = new Locale(language.code);
+        bundle = I18NBundle.createBundle(Gdx.files.internal("i18n/strings"), locale, "UTF-8");
         current = language;
     }
 

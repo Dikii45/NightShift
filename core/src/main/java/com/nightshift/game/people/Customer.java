@@ -27,8 +27,6 @@ public class Customer extends Walker {
     private Scene scene;
     private String storyName;
     private int storyPay;
-    /** Starts the talk on their own as soon as they reach the register (the owner), instead of waiting for E. */
-    private boolean autoTalk;
     private boolean done, rung;
     private final Array<Vector2> path = new Array<>();
     /** The shelf the customer chose for the current wish; picked once so it doesn't change on the way. */
@@ -155,14 +153,6 @@ public class Customer extends Walker {
 
     public void markRung() {
         rung = true;
-    }
-
-    public boolean isAutoTalk() {
-        return autoTalk;
-    }
-
-    public void setAutoTalk(boolean autoTalk) {
-        this.autoTalk = autoTalk;
     }
 
     /** Special guests and people of the story don't run out of patience and always come to the register. */

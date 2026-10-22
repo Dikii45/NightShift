@@ -1,35 +1,25 @@
-# NightShift
+# Ночная смена (NightShift)
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+Уютная пиксельная игра про ночного кассира с сюжетом на 13 ночей. Сделана на [libGDX](https://libgdx.com/),
+выходит на [Яндекс Играх](https://yandex.ru/games/).
 
-This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
+## Модули
 
-## Platforms
+- `core` — вся игра: магазин, сюжет, рисование, звуки.
+- `lwjgl3` — версия для Windows: удобно проверять игру.
+- `web` — версия для браузера (Яндекс Игры). Java переводится в JavaScript через
+  [gdx-teavm](https://github.com/xpenatan/gdx-teavm). Связь с Yandex Games SDK — `web/webapp/yandex.js`.
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
-- `android`: Android mobile platform. Needs Android SDK.
+## Команды
 
-## Gradle
+- `./gradlew :lwjgl3:run` — запустить на компьютере.
+- `./gradlew :lwjgl3:packageWinX64` — собрать exe для Windows (`lwjgl3/build/construo/dist`).
+- `./gradlew :web:gdx_teavm_web_js_run` — собрать веб-версию и открыть её на http://localhost:8080.
+- `./gradlew :web:yandexZip` — архив для загрузки в Яндекс Игры: `web/build/yandex/NightShift-yandex.zip`.
+- `./gradlew :lwjgl3:bakeSounds` — заново сделать звуки из `Sounds.synth` в `assets/sfx` (после правки звуков).
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+## Документы
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `android:lint`: performs Android project validation.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
-
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+- `docs/STORY_MAP.html` — схема сюжета: ночи, выборы, концовки.
+- `docs/STORY.md` — исходный сценарий.
+- `assets/README.txt` — откуда музыка и шрифт и по каким лицензиям.

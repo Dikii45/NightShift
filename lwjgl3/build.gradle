@@ -210,3 +210,11 @@ tasks.withType(JavaExec.class).configureEach {
 if(enableGraalNative == 'true') {
   apply from: file("nativeimage.gradle")
 }
+// ./gradlew bakeSounds — заново делает звуки из Sounds.synth и кладёт их в assets/sfx (см. SoundBaker)
+tasks.register('bakeSounds', JavaExec) {
+  group = 'nightshift'
+  description = 'Computes the sound effects and saves them into assets/sfx.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.nightshift.game.lwjgl3.SoundBaker'
+  args rootProject.file('assets').path
+}

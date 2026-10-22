@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <!-- на телефоне: без масштабирования пальцами, игра на весь экран -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Ночная смена</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #140f0f;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        #canvas {
+            border: none;
+            touch-action: none;
+        }
+    </style>
+    <!-- Yandex Games SDK: на Яндексе этот файл отдаёт сам Яндекс. Локально его нет — игра работает без него -->
+    <script src="/sdk.js"></script>
+    <script src="yandex.js"></script>
+</head>
+<body oncontextmenu="return false">
+<div>
+    <canvas id="canvas"></canvas>
+</div>
+<script>
+    // сначала Яндекс (SDK и облачное сохранение), потом игра: иначе она прочитала бы старое сохранение
+    window.addEventListener("load", function () {
+        window.nsYandex.init().then(function () { main(); });
+    });
+</script>
+<script src="app.js"></script>
+</body>
+</html>

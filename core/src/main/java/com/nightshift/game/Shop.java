@@ -432,8 +432,6 @@ public class Shop {
             lockedUpgrades.removeIndex(i);
             if (u.getKind() == Upgrade.Kind.COLD_ROOM) {
                 if (!coldRoomOpen) mainRoom.add(u);         // сюда доходит только обычная игра: в сюжете квадратика нет
-            } else if (u.getKind() == Upgrade.Kind.FRIDGE) {
-                coldRoom.add(u);
             } else {
                 warehouse.add(u);
             }
@@ -725,7 +723,8 @@ public class Shop {
 
     public String timeText() {
         int minutes = (int) (clock * 60) % 60 / 10 * 10;
-        return String.format("%02d:%02d", hour(), minutes);
+        // без String.format: в браузерной сборке (TeaVM) он есть не везде, а «07:30» легко собрать руками
+        return (hour() < 10 ? "0" : "") + hour() + ":" + (minutes < 10 ? "0" : "") + minutes;
     }
 
     public boolean closing() {
@@ -1355,10 +1354,6 @@ public class Shop {
 
     private void hireStocker() {
         stocker = new Stocker(art.helper, warehouse, tileX(STOCKER_REST_COL), tileY(ty(STOCKER_REST_ROW)));
-        for (Upgrade u : warehouse.upgrades) if (u.getKind() == Upgrade.Kind.HELPER) {
-            warehouse.upgrades.removeValue(u, true);    // наняли — квадратик пропадает
-            break;
-        }
     }
 
     /** A new night: the stocker starts again at the warehouse; a whole box left in their hands goes back on its rack. */
@@ -1569,13 +1564,6 @@ public class Shop {
                         sounds.play(Sounds.Sfx.DESK);
                     }
                 }
-                // владелец не ждёт, пока кассир подойдёт: дошёл до кассы — сам начинает разговор
-                if (c.isAutoTalk() && c.getState() == Customer.State.QUEUED && queue.size > 0 && queue.first() == c
-                        && story != null && !story.isBusy()) {
-                    c.setAutoTalk(false);
-                    sounds.play(Sounds.Sfx.TALK);
-                    story.talk(c);
-                }
                 // беспорядок раздражает: каждое пятно на полу — очередь злится на четверть быстрее.
                 // гости (Хоббс, Рита, Сэм, кот) не уходят: они ждут, пока кассир подойдёт
                 if (!c.isGuest() && c.losePatience(delta * (1 + SPILL_IMPATIENCE * spills.size))) {
@@ -1686,37 +1674,21 @@ public class Shop {
         return false;
      }
 
+    // на полу остались только два вида квадратиков: заказ коробки на складе и (в обычной игре) холодильная комната.
+    // Полки и помощника заказывают по телефону
     private void addUpgrade(Upgrade upgrade) {
-        if(upgrade.getKind() == Upgrade.Kind.SHELF){
-            addShelf(upgrade);
-        } else if (upgrade.getKind() == Upgrade.Kind.COLD_ROOM) {
+        if (upgrade.getKind() == Upgrade.Kind.COLD_ROOM) {
             openColdRoom(upgrade);
-        } else if (upgrade.getKind() == Upgrade.Kind.FRIDGE) {
-            addFridge(upgrade);
+            mainRoom.findAccessTiles();                 // дверь открылась — у мебели рядом могли поменяться подходы
         } else if (upgrade.getKind() == Upgrade.Kind.ORDER) {
             orderBox(upgrade);
-        } else if (upgrade.getKind() == Upgrade.Kind.HELPER) {
-            if (pay(upgrade)) {
-                hireStocker();
-                say(player, Lang.t("helper.hired", HELPER_WAGE), GOOD);
-            }
         }
-
-        mainRoom.findAccessTiles();
-
     }
 
     /** The text at the bottom of the screen while the cashier stands on an upgrade. */
     private String upgradePrompt(Upgrade upgrade) {
-        switch (upgrade.getKind()) {
-            case SHELF: return Lang.t("upgrade.shelf", upgrade.getProduct().getTitle(), shelfCount(upgrade.getProduct()) - 1,
-                mainRoom.extraShelfSlots(upgrade.getProduct()).length, upgrade.getPrice());
-            case COLD_ROOM: return Lang.t("upgrade.coldRoom", upgrade.getPrice());
-            case HELPER: return Lang.t("upgrade.helper", upgrade.getPrice(), HELPER_WAGE);
-            case FRIDGE: return Lang.t("upgrade.fridge", upgrade.getProduct().getTitle(), upgrade.getPrice());
-            case ORDER: return Lang.t("upgrade.order", upgrade.getProduct().getTitle(), upgrade.getPrice(), order.size, TRUCK_CAPACITY);
-            default: return Lang.t("upgrade.other");
-        }
+        if (upgrade.getKind() == Upgrade.Kind.COLD_ROOM) return Lang.t("upgrade.coldRoom", upgrade.getPrice());
+        return Lang.t("upgrade.order", upgrade.getProduct().getTitle(), upgrade.getPrice(), order.size, TRUCK_CAPACITY);
     }
 
     /** Takes the price of an upgrade; returns false (and says so) if there isn't enough money. */
@@ -1749,17 +1721,6 @@ public class Shop {
         refreshOrderSpots();                            // молоко и сыр теперь можно заказывать
     }
 
-    private void addFridge(Upgrade upgrade) {
-        if (!pay(upgrade)) return;
-        coldRoom.upgrades.removeValue(upgrade, true);
-        // холодильник встаёт прямо за квадратиком: на ряд выше (row - 1), квадратик посередине (tx - 1 .. tx + 1)
-        int spotRow = ty(upgrade.getTy());
-        coldRoom.fridge(upgrade.getProduct(), upgrade.getTx() - 1, spotRow - 1, 0);
-        coldRoom.findAccessTiles();
-        refreshOrderSpots();                            // новый товар (мороженое) — появляется и его доставка
-        say(player, Lang.t("fridge.new"), GOOD);
-    }
-
     // ---------------------------------------------------------------- extra shelves in the sales floor
 
     /** How many shelves of this product stand in the sales floor, the first one included. */
@@ -1771,42 +1732,13 @@ public class Shop {
         return count;
     }
 
-    /** Buys the next (empty) extra shelf for the upgrade's product; after the last one the spot disappears. */
-    private void addShelf(Upgrade upgrade) {
-        Product product = upgrade.getProduct();
-        int[][] slots = mainRoom.extraShelfSlots(product);
-        // сколько уже куплено считаем прямо по полкам на карте: первая полка стоит с самого начала
-        int bought = shelfCount(product) - 1;
-        if (bought >= slots.length) return;
-
-        int col = slots[bought][0], row = slots[bought][1];
-        // проверяем место до оплаты: вдруг там уже что-то стоит
-        for (int tx = col; tx < col + 3; tx++) {
-            if (!mainRoom.walkable(tx, ty(row))) {
-                say(player, Lang.t("shelf.noRoom"), BAD);
-                return;
-            }
-        }
-        if (!pay(upgrade)) return;
-
-        placeShelf(product);
-        say(player, Lang.t("shelf.new", bought + 1, slots.length), GOOD);
-    }
-
-    /** Puts the next (empty) extra shelf of a product in its row; after the last one its upgrade square disappears. */
+    /** Puts the next (empty) extra shelf of a product in its row (the owner brings shelves ordered by phone). */
     private void placeShelf(Product product) {
         int[][] slots = mainRoom.extraShelfSlots(product);
         int bought = shelfCount(product) - 1;
         if (bought >= slots.length) return;
         mainRoom.shelf(product, slots[bought][0], slots[bought][1], 0);   // новая полка пустая — её нужно заполнить
         mainRoom.findAccessTiles();
-        // купили последнюю — квадратик пропадает (он стоит на складе, а полка — в зале)
-        if (bought + 1 == slots.length) {
-            for (Upgrade u : warehouse.upgrades) if (u.getKind() == Upgrade.Kind.SHELF && u.getProduct() == product) {
-                warehouse.upgrades.removeValue(u, true);
-                break;
-            }
-        }
     }
 
     // ---------------------------------------------------------------- saving and loading

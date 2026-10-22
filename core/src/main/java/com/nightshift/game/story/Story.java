@@ -361,8 +361,7 @@ public class Story {
             case APPLE: return 3;
             case CABBAGE: return 4;
             case MILK: return 5;            // холодильную комнату открывает владелец: сначала молоко,
-            case CHEESE: return 6;          // на следующую ночь — сыр
-            default: return 7;              // мороженое (его холодильника пока нет)
+            default: return 6;              // на следующую ночь — сыр
         }
     }
 

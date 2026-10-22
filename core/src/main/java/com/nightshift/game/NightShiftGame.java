@@ -53,6 +53,24 @@ public class NightShiftGame extends ApplicationAdapter {
     /** The buttons of the main menu and the pause menu. */
     private enum MenuItem { CONTINUE, NEW_GAME, STORY_CONTINUE, STORY_NEW, SOUND, LANGUAGE, EXIT, RESUME, MAIN_MENU }
 
+    /** Where the game runs: a computer, or Yandex Games in a browser (see Platform). */
+    private final Platform platform;
+    /** An ad between nights is on screen: the game waits. */
+    private boolean adPlaying;
+    // что мы последний раз сообщили платформе: играет ли игрок и какая ночь (0 — в меню)
+    private boolean wasPlaying;
+    private int lastNight;
+
+    /** On a computer: no platform tricks. */
+    public NightShiftGame() {
+        this(new Platform() {
+        });
+    }
+
+    public NightShiftGame(Platform platform) {
+        this.platform = platform;
+    }
+
     private SpriteBatch batch;
     private Art art;
     private Sounds sounds;
@@ -99,20 +117,22 @@ public class NightShiftGame extends ApplicationAdapter {
     public void create() {
         batch = new SpriteBatch();
         art = new Art();
-        controls = new Controls();
+        controls = new Controls(platform.touchScreen());
         // настройки (звук) и сохранение — разные файлы: «Новая игра» стирает сохранение, но не настройки
         settings = Gdx.app.getPreferences("nightshift-settings");
         savePrefs = Gdx.app.getPreferences("nightshift-save");
         storyPrefs = Gdx.app.getPreferences("nightshift-story");
         sounds = new Sounds(settings.getBoolean("sound", true));
-        // язык: выбранный раньше в меню, а при первом запуске — язык телефона (если он есть в игре)
+        // язык: выбранный раньше в меню; при первом запуске — язык игрока на Яндексе, а если его нет — язык системы
         Lang.Language language = Lang.Language.byCode(settings.getString("language", ""));
+        if (language == null && platform.language() != null) language = Lang.Language.byCode(platform.language());
         Lang.use(language != null ? language : Lang.fromSystem());
         backdrop = new Shop(art, sounds, controls, savePrefs);
         worldView = new FitViewport(Room.COLS * T, Room.ROWS * T);
         hudView = new ScreenViewport();
         font = createFont();
         Gdx.input.setCatchKey(Input.Keys.BACK, true);       // кнопка «Назад» на Android — пауза, а не выход из игры
+        platform.gameReady();                               // всё загружено: Яндекс убирает свою полоску загрузки
     }
 
     /**
@@ -141,10 +161,17 @@ public class NightShiftGame extends ApplicationAdapter {
         fs = Math.max(1, Math.round(ui * 0.6f));
     }
 
-    /** The phone went to the background (a call, the home button): pause the night. */
+    /** The phone went to the background, or the browser tab was hidden: pause the night and keep quiet. */
     @Override
     public void pause() {
         if (shop != null) paused = true;
+        sounds.suspend();
+    }
+
+    /** Back on screen: the music goes on (the night stays on pause until the player resumes it). */
+    @Override
+    public void resume() {
+        if (!adPlaying) sounds.unsuspend();
     }
 
     //главная магия) каждые 60 кадров вызывается этот метод
@@ -153,6 +180,13 @@ public class NightShiftGame extends ApplicationAdapter {
         float delta = Math.min(Gdx.graphics.getDeltaTime(), 1 / 20f);
         controls.update(hudView, ui);
         sounds.update(delta);                               // музыка: плавный переход между треками
+
+        // идёт реклама между ночами: игра стоит, только рисуем последний кадр
+        if (adPlaying) {
+            controls.consume();
+            draw(delta);
+            return;
+        }
 
         // сначала экраны поверх игры: меню, пауза, разговор. Потом — сама игра, если она не стоит
         if (shop == null || paused) {
@@ -168,21 +202,48 @@ public class NightShiftGame extends ApplicationAdapter {
             updateDialogue();
         }
         if (shop != null && !paused) shop.update(delta);
-        // ВРЕМЕННО, для проверки: F переключает скорость смены x1 → x2 → x4 → x8 → x1.
-        // Не умножаем delta (с большим шагом герой проскочит сквозь стену), а прокручиваем смену ещё несколько раз.
-        // Нажатия этого кадра стираем, чтобы одно [E] не сработало восемь раз. Перед выпуском удалить
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F)) speedIndex = (speedIndex + 1) % SPEEDS.length;
-        if (shop != null && !paused && speed() > 1) {
-            controls.consume();
-            for (int i = 1; i < speed(); i++) shop.update(delta);
-        }
         // сюжет дошёл до конца: сохранение сюжета больше не нужно, возвращаемся в главное меню
         if (shop != null && shop.getPhase() == Shop.Phase.FINISHED) {
             storyPrefs.clear();
             storyPrefs.flush();
+            platform.saved();
             shop = null;
             menuIndex = 0;
         }
+        watchPlatform();
+        draw(delta);
+    }
+
+    /**
+     * Tells the platform what is going on: whether the player is playing right now, and when a new night begins.
+     * A new night means the game has just saved itself, and it is a good moment for a short ad break:
+     * the previous night is over, the next one hasn't started yet (its title screen is on).
+     */
+    private void watchPlatform() {
+        boolean playing = shop != null && !paused;
+        if (playing != wasPlaying) {
+            wasPlaying = playing;
+            platform.gameplay(playing);
+        }
+        int night = shop != null ? shop.getNight() : 0;
+        if (night != lastNight) {
+            boolean nextNight = lastNight != 0 && night == lastNight + 1;
+            lastNight = night;
+            if (nextNight) {
+                platform.saved();
+                adPlaying = true;
+                sounds.suspend();
+                platform.gameplay(false);
+                platform.adBreak(() -> {
+                    adPlaying = false;
+                    sounds.unsuspend();
+                    wasPlaying = false;             // на следующем кадре снова скажем платформе, что играем
+                });
+            }
+        }
+    }
+
+    private void draw(float delta) {
         world = shop != null ? shop : backdrop;
         updateCamera(delta);
 
@@ -210,7 +271,8 @@ public class NightShiftGame extends ApplicationAdapter {
             menu.add(MenuItem.STORY_NEW);
             menu.add(MenuItem.SOUND);
             menu.add(MenuItem.LANGUAGE);
-            if (!controls.touchScreen) menu.add(MenuItem.EXIT);      // на телефоне из игры выходят кнопкой «Домой»
+            // на телефоне из игры выходят кнопкой «Домой», а в браузере (Яндекс Игры) кнопка «Выход» запрещена
+            if (!controls.touchScreen && platform.canExit()) menu.add(MenuItem.EXIT);
         } else {
             menu.add(MenuItem.RESUME);
             menu.add(MenuItem.SOUND);
@@ -245,7 +307,7 @@ public class NightShiftGame extends ApplicationAdapter {
         buildMenu();
         if (controls.pause()) {
             if (shop != null) activate(MenuItem.RESUME);     // ещё раз Esc / «Назад» — вернуться в игру
-            else Gdx.app.exit();
+            else if (platform.canExit()) Gdx.app.exit();
             return;
         }
         if (controls.menuUp()) menuIndex = (menuIndex + menu.size - 1) % menu.size;
@@ -286,12 +348,14 @@ public class NightShiftGame extends ApplicationAdapter {
                 sounds.setEnabled(!sounds.isEnabled());
                 settings.putBoolean("sound", sounds.isEnabled());
                 settings.flush();
+                platform.saved();
                 break;
             case LANGUAGE:
                 // следующий язык по кругу; все тексты сразу берутся из нового файла, перезапускать игру не нужно
                 Lang.use(Lang.current().next());
                 settings.putString("language", Lang.current().getCode());
                 settings.flush();
+                platform.saved();
                 break;
             case EXIT:
                 Gdx.app.exit();
@@ -382,16 +446,6 @@ public class NightShiftGame extends ApplicationAdapter {
     /** Where the answers of the story scene were drawn last frame: taps are checked against them. */
     private final Array<Rectangle> storyButtons = new Array<>();
     private static final Color NARRATION = Color.valueOf("d8cfc0");
-
-    /** ВРЕМЕННО: скорости, между которыми переключает F. */
-    private static final int[] SPEEDS = {1, 2, 4, 8};
-    /** ВРЕМЕННО: какая скорость из SPEEDS включена сейчас (0 — обычная). */
-    private int speedIndex;
-
-    /** ВРЕМЕННО: во сколько раз быстрее идёт смена сейчас. Ускоряется только сама смена, не меню и не итоги. */
-    private int speed() {
-        return shop != null && shop.getPhase() == Shop.Phase.SHIFT ? SPEEDS[speedIndex] : 1;
-    }
 
     /** A line of the story: "go on" with E or a tap; or pick an answer (number keys, arrows + E, or a tap). */
 
@@ -741,7 +795,6 @@ public class NightShiftGame extends ApplicationAdapter {
 
             //рисуем центральную картинку
             if (upgrade.getProduct() != null) batch.draw(icon(upgrade.getProduct()), x + 4, y + 3);
-            else if (upgrade.getKind() == Upgrade.Kind.HELPER) batch.draw(art.helperIcon, x + 4, y + 3);
 
             // мигает, если хватает денег (нажатие E обрабатывает Shop.interactUpgrade)
             if (world.getMoney() >= upgrade.getPrice()) {
@@ -847,7 +900,6 @@ public class NightShiftGame extends ApplicationAdapter {
             } else if (player.hasMop()) {
                 text("В руках: швабра", w / 2, y + 22 * ui, Color.LIGHT_GRAY, Align.center);
             }
-            if (speed() > 1) text(">> x" + speed() + " (F)", w / 2, y + 36 * ui, Color.YELLOW, Align.center);   // ВРЕМЕННО
             String prompt = shop.getPrompt();
             if (!prompt.isEmpty()) {
                 // длинная подсказка (в некоторых языках) переносится на вторую строку, а не уходит за край экрана

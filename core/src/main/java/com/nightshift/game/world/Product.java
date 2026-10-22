@@ -14,8 +14,7 @@ public enum Product {
     APPLE(2, false),
     // холодные товары: лежат в холодильниках холодильной комнаты
     MILK(3, true),
-    CHEESE(5, true),
-    ICE_CREAM(7, true);
+    CHEESE(5, true);
 
     /** How many items a box from the back room holds. */
     public static final int BOX_SIZE = 6;
@@ -35,7 +34,7 @@ public enum Product {
 
     /** The name in the player's language, e.g. "Carrots" or "Морковь" (the key is product.carrot). */
     public String getTitle() {
-        // Locale.ROOT: на турецком телефоне "ICE_CREAM".toLowerCase() дал бы "ıce_cream" с турецкой «ı» без точки
+        // Locale.ROOT: на турецком телефоне "PUMPKIN".toLowerCase() дал бы "pumpkın" с турецкой «ı» без точки
         return Lang.t("product." + name().toLowerCase(Locale.ROOT));
     }
 
