@@ -32,6 +32,8 @@ public class MainRoom extends Room {
     public static final int COLD_DOOR_COL = 23;
     //большая кофемашина: в подсобке у правой стены, под растением. COFFEE_ROW — её верхняя клетка, высота 2 клетки
     static final int COFFEE_COL = 22, COFFEE_ROW = 4, COFFEE_HEIGHT = 2;
+    //швабра: левый верхний угол подсобки
+    static final int MOP_COL = 16, MOP_ROW = 3;
     //окно в верхней стене (колонки 11-13): за ним небо меняется от ночи к рассвету. Здесь — левый нижний угол рамки в пикселях
     public static final float WINDOW_X = 11 * T, WINDOW_Y = ty(2) * T + 5;
     //касса: левый край прилавка и его ряд. Всё остальное ниже считается от них — двигай кассу только здесь
@@ -92,13 +94,15 @@ public class MainRoom extends Room {
         add(new Fixture(Fixture.Kind.COUNTER, COUNTER_COL, ty(COUNTER_ROW), COUNTER_WIDTH, 1, null, art.counter));
 
         //украшения: растения по краям верхнего ряда, цветы по обе стороны от входа
-        decor(art.plant, 1, 3);
+        // в колонке 1 слева от полок стоят таблички с товаром, поэтому растения в левом углу нет
         decor(art.plant, 14, 3);
         decor(art.plant, 22, 3);
 
         //кофемашина в подсобке, у правой стены: подходишь слева, смотришь вправо и пьёшь кофе.
         //ty() считает снизу, поэтому левая нижняя клетка — это нижний ряд машины (COFFEE_ROW + COFFEE_HEIGHT - 1)
         add(new Fixture(Fixture.Kind.COFFEE, COFFEE_COL, ty(COFFEE_ROW + COFFEE_HEIGHT - 1), 1, COFFEE_HEIGHT, null, art.coffeeMachine));
+        //швабра в ведре: в левом верхнем углу подсобки, подходишь снизу. Без неё лужу не вытереть
+        add(new Fixture(Fixture.Kind.MOP, MOP_COL, ty(MOP_ROW), 1, 1, null, art.mopStand));
         for (int col = 1; col <= 3; col++) decor(art.flowers, col, 13);
         for (int col = 20; col <= 22; col++) decor(art.flowers, col, 13);
 

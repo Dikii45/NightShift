@@ -12,10 +12,11 @@ import java.util.Locale;
  * here is only what each answer brings.
  */
 public enum Visitor {
-    GRANDPA(Product.PUMPKIN, 45f, new Choice(5, 0), new Choice(2, 0), new Choice(0, 0)),
-    TAXI_DRIVER(null, 18f, new Choice(4, 0), new Choice(0, 50), new Choice(0, 0)),
-    NURSE(Product.APPLE, 35f, new Choice(6, 0), new Choice(1, 0), new Choice(0, 0)),
-    CAT(null, 60f, new Choice(0, 30), new Choice(-3, 50), new Choice(0, 0));
+    // гости не уходят из очереди сами: они ждут, сколько нужно, — поэтому терпения у них нет
+    GRANDPA(Product.PUMPKIN, new Choice(5, 0), new Choice(2, 0), new Choice(0, 0)),
+    TAXI_DRIVER(null, new Choice(4, 0), new Choice(0, 50), new Choice(0, 0)),
+    NURSE(Product.APPLE, new Choice(6, 0), new Choice(1, 0), new Choice(0, 0)),
+    CAT(null, new Choice(0, 30), new Choice(-3, 50), new Choice(0, 0));
 
     /** One answer the cashier can give: its words come from the language file, its outcome is here. */
     public static final class Choice {
@@ -50,13 +51,10 @@ public enum Visitor {
 
     /** What they come for; null means any product on sale (or nothing at all, for the cat). */
     private final Product wants;
-    /** How long they wait in the queue, in seconds. A taxi driver is in a hurry, a cat has all night. */
-    private final float patience;
     private final Choice[] choices;
 
-    Visitor(Product wants, float patience, Choice... choices) {
+    Visitor(Product wants, Choice... choices) {
         this.wants = wants;
-        this.patience = patience;
         this.choices = choices;
         // ответ знает, чей он и какой по счёту, — по этому он находит свои слова в файле с текстами
         for (int i = 0; i < choices.length; i++) {
@@ -80,10 +78,6 @@ public enum Visitor {
 
     public Product getWants() {
         return wants;
-    }
-
-    public float getPatience() {
-        return patience;
     }
 
     public Choice[] getChoices() {

@@ -4,8 +4,9 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 /** A solid piece of furniture occupying a rectangle of tiles. Tile rows count upwards from the bottom of the map. */
 public class Fixture {
-    // RACK — стеллаж на складе (хранит коробки), DOCK — ворота склада, куда подъезжает машина, COFFEE — кофемашина
-    public enum Kind { SHELF, RACK, DOCK, COUNTER, COFFEE, DECOR }
+    // RACK — стеллаж на складе (хранит коробки), DOCK — ворота склада, куда подъезжает машина, COFFEE — кофемашина,
+    // MOP — швабра в ведре (без неё лужу не вытереть), PHONE — телефон на складе: звонить владельцу
+    public enum Kind { SHELF, RACK, DOCK, COUNTER, COFFEE, DECOR, MOP, PHONE }
 
     public static final int SHELF_CAPACITY = 6;
     /** How many boxes fit on a warehouse rack. */
@@ -17,6 +18,8 @@ public class Fixture {
     private final Product product;
     private final TextureRegion texture;
     private int stock;               // количество товара на полке или коробок на стеллаже
+    /** Not in the shop yet (the story adds goods night by night): not drawn, not in the way, not usable. */
+    private boolean hidden;
     /** Tile customers stand on to use this fixture. */
     private int accessX, accessY;
 
@@ -76,6 +79,14 @@ public class Fixture {
         if (stock == 0) return false;
         stock--;
         return true;
+    }
+
+    public boolean isHidden() {
+        return hidden;
+    }
+
+    public void setHidden(boolean hidden) {
+        this.hidden = hidden;
     }
 
     public int getAccessX() {

@@ -195,7 +195,8 @@ public abstract class Room {
     /** The furniture on a tile, or null if there is none (or the tile is off the map). */
     public Fixture fixtureAt(int tx, int ty) {
         if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return null;
-        return fixtureAt[tx][ty];
+        Fixture f = fixtureAt[tx][ty];
+        return f != null && f.isHidden() ? null : f;        // спрятанной мебели как будто нет
     }
 
     // ---------------------------------------------------------------- layout
@@ -280,7 +281,7 @@ public abstract class Room {
     //Проверка стоит что-то на месте или нет
     public boolean walkable(int tx, int ty) {
         char tile = tile(tx, ty);
-        return (tile == '.' || tile == 'P' || tile == 'W') && fixtureAt[tx][ty] == null;
+        return (tile == '.' || tile == 'P' || tile == 'W') && fixtureAt(tx, ty) == null;
     }
 
     public Fixture shelfFor(Product product) {
@@ -291,6 +292,7 @@ public abstract class Room {
         Fixture sF = null;
 
         for (Fixture f : fixtures) {
+            if (f.isHidden()) continue;
             if (f.getKind() == Fixture.Kind.SHELF && f.getProduct() == product && f.getStock() > stock) {
                 bestFixture = f;
                 stock = f.getStock();

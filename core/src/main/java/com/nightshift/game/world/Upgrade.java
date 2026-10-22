@@ -8,7 +8,7 @@ public class Upgrade {
 
     private int shelfPrice = 2;
     private int counterPrice = 90;
-    private int helperPrice = 100;
+    private int helperPrice = 5;
     private int coldRoomPrice = 2;
     private int fridgePrice = 2;
 

@@ -8,6 +8,8 @@ import com.nightshift.game.people.Walker;
 import com.nightshift.game.res.Art;
 import com.nightshift.game.res.Lang;
 import com.nightshift.game.res.Sounds;
+import com.nightshift.game.story.Scene;
+import com.nightshift.game.story.Story;
 import com.nightshift.game.world.Fixture;
 import com.nightshift.game.world.MainRoom;
 import com.nightshift.game.world.Product;
@@ -48,7 +50,7 @@ public class NightShiftGame extends ApplicationAdapter {
     private static final float TALK_ZOOM = 0.45f;
 
     /** The buttons of the main menu and the pause menu. */
-    private enum MenuItem { CONTINUE, NEW_GAME, SOUND, LANGUAGE, EXIT, RESUME, MAIN_MENU }
+    private enum MenuItem { CONTINUE, NEW_GAME, STORY_CONTINUE, STORY_NEW, SOUND, LANGUAGE, EXIT, RESUME, MAIN_MENU }
 
     private SpriteBatch batch;
     private Art art;
@@ -60,7 +62,8 @@ public class NightShiftGame extends ApplicationAdapter {
     private Shop backdrop;
     /** The shop on screen this frame: the game, or the backdrop behind the menu. */
     private Shop world;
-    private Preferences savePrefs, settings;
+    /** settings — звук и язык; savePrefs — обычная игра; storyPrefs — сюжет (свой файл, чтобы игры не мешали друг другу). */
+    private Preferences savePrefs, settings, storyPrefs;
     /** The shop is drawn at a small fixed resolution and scaled up, which keeps pixels crisp. */
     private Viewport worldView;
     /** Text is drawn in real screen pixels. */
@@ -82,7 +85,7 @@ public class NightShiftGame extends ApplicationAdapter {
     private float menuTextWidth;
 
     // меню и пауза
-    private boolean paused, confirmNew;
+    private boolean paused, confirmNew, confirmStory;
     private int menuIndex, choiceIndex;
     private final Array<MenuItem> menu = new Array<>();
 
@@ -99,6 +102,7 @@ public class NightShiftGame extends ApplicationAdapter {
         // настройки (звук) и сохранение — разные файлы: «Новая игра» стирает сохранение, но не настройки
         settings = Gdx.app.getPreferences("nightshift-settings");
         savePrefs = Gdx.app.getPreferences("nightshift-save");
+        storyPrefs = Gdx.app.getPreferences("nightshift-story");
         sounds = new Sounds(settings.getBoolean("sound", true));
         // язык: выбранный раньше в меню, а при первом запуске — язык телефона (если он есть в игре)
         Lang.Language language = Lang.Language.byCode(settings.getString("language", ""));
@@ -157,10 +161,19 @@ public class NightShiftGame extends ApplicationAdapter {
             menuIndex = 0;
             controls.consume();
             sounds.play(Sounds.Sfx.CLICK);
+        } else if (shop.getStory() != null && shop.getStory().isBusy()) {
+            updateStory(delta);
         } else if (shop.getDialogue() != null) {
             updateDialogue();
         }
         if (shop != null && !paused) shop.update(delta);
+        // сюжет дошёл до конца: сохранение сюжета больше не нужно, возвращаемся в главное меню
+        if (shop != null && shop.getPhase() == Shop.Phase.FINISHED) {
+            storyPrefs.clear();
+            storyPrefs.flush();
+            shop = null;
+            menuIndex = 0;
+        }
         world = shop != null ? shop : backdrop;
         updateCamera(delta);
 
@@ -183,8 +196,9 @@ public class NightShiftGame extends ApplicationAdapter {
     private void buildMenu() {
         menu.clear();
         if (shop == null) {
-            if (Shop.hasSave(savePrefs)) menu.add(MenuItem.CONTINUE);
-            menu.add(MenuItem.NEW_GAME);
+            // в игре остался только сюжет; обычный режим (CONTINUE / NEW_GAME) из меню убран, но код startGame не удалён
+            if (Shop.hasSave(storyPrefs)) menu.add(MenuItem.STORY_CONTINUE);
+            menu.add(MenuItem.STORY_NEW);
             menu.add(MenuItem.SOUND);
             menu.add(MenuItem.LANGUAGE);
             if (!controls.touchScreen) menu.add(MenuItem.EXIT);      // на телефоне из игры выходят кнопкой «Домой»
@@ -207,6 +221,9 @@ public class NightShiftGame extends ApplicationAdapter {
         switch (item) {
             case CONTINUE: return Lang.t("menu.continue", savePrefs.getInteger("night", 1));
             case NEW_GAME: return Lang.t(confirmNew ? "menu.newConfirm" : "menu.new");
+            // режим один, поэтому кнопки — обычные «Продолжить» и «Новая игра» (они переведены на все языки)
+            case STORY_CONTINUE: return Lang.t("menu.continue", storyPrefs.getInteger("night", 1));
+            case STORY_NEW: return Lang.t(confirmStory ? "menu.newConfirm" : "menu.new");
             case SOUND: return Lang.t(sounds.isEnabled() ? "menu.soundOn" : "menu.soundOff");
             case LANGUAGE: return Lang.t("menu.language", Lang.current().getTitle());
             case EXIT: return Lang.t("menu.exit");
@@ -249,6 +266,13 @@ public class NightShiftGame extends ApplicationAdapter {
                 if (Shop.hasSave(savePrefs) && !confirmNew) confirmNew = true;
                 else startGame(true);
                 break;
+            case STORY_CONTINUE:
+                startStory(false);
+                break;
+            case STORY_NEW:
+                if (Shop.hasSave(storyPrefs) && !confirmStory) confirmStory = true;
+                else startStory(true);
+                break;
             case SOUND:
                 sounds.setEnabled(!sounds.isEnabled());
                 settings.putBoolean("sound", sounds.isEnabled());
@@ -289,11 +313,31 @@ public class NightShiftGame extends ApplicationAdapter {
         menuIndex = 0;
     }
 
+    /** The story "The last customer": the same shop, its own save, and the story on top. */
+    private void startStory(boolean fresh) {
+        shop = new Shop(art, sounds, controls, storyPrefs, true);
+        if (fresh) {
+            storyPrefs.clear();
+            shop.saveGame();
+        } else {
+            shop.loadGame();
+        }
+        shop.beginStoryNight();
+        confirmStory = false;
+        confirmNew = false;
+        paused = false;
+        menuIndex = 0;
+        choiceIndex = 0;
+    }
+
     /** Where menu button number i is on screen. */
     private Rectangle menuButton(int i) {
-        float w = hudView.getWorldWidth(), h = hudView.getWorldHeight(), bh = 30 * ui;
+        float w = hudView.getWorldWidth(), h = hudView.getWorldHeight();
+        // кнопки занимают место от середины экрана до низа; если их много — каждая чуть ниже, чтобы все влезли
+        float top = h / 2 + 36 * ui, bottom = 30 * ui;
+        float slot = Math.min(38 * ui, (top - bottom) / Math.max(1, menu.size)), bh = slot - 6 * ui;
         float bw = Math.min(w - 20 * ui, Math.max(300 * ui, menuTextWidth + 40 * ui));     // шире, если текст длинный
-        return rect.set(w / 2 - bw / 2, h / 2 - i * (bh + 8 * ui), bw, bh);
+        return rect.set(w / 2 - bw / 2, top - (i + 1) * slot + 3 * ui, bw, bh);
     }
 
     // ---------------------------------------------------------------- talking to a guest
@@ -324,6 +368,139 @@ public class NightShiftGame extends ApplicationAdapter {
         controls.consume();
     }
 
+    // ---------------------------------------------------------------- a scene of the story
+
+    /** Where the answers of the story scene were drawn last frame: taps are checked against them. */
+    private final Array<Rectangle> storyButtons = new Array<>();
+    private static final Color NARRATION = Color.valueOf("d8cfc0");
+
+    /** A line of the story: "go on" with E or a tap; or pick an answer (number keys, arrows + E, or a tap). */
+    private void updateStory(float delta) {
+        Story story = shop.getStory();
+        story.tick(delta);                                  // выбор с таймером (звонок 112) делается сам
+        if (!story.isBusy()) return;
+        int count = story.getChoices().size;
+        if (count > 0) {
+            choiceIndex = MathUtils.clamp(choiceIndex, 0, count - 1);
+            for (int i = 0; i < Math.min(count, 9); i++) {
+                if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1 + i)) {
+                    pickStory(i);
+                    return;
+                }
+            }
+            if (controls.menuUp()) choiceIndex = (choiceIndex + count - 1) % count;
+            if (controls.menuDown()) choiceIndex = (choiceIndex + 1) % count;
+            Vector2 tap = controls.tap();
+            if (tap != null) {
+                for (int i = 0; i < Math.min(count, storyButtons.size); i++) {
+                    if (storyButtons.get(i).contains(tap)) {
+                        pickStory(i);
+                        return;
+                    }
+                }
+            } else if (controls.confirm()) {
+                pickStory(choiceIndex);
+            }
+        } else if (controls.confirm() || controls.use()) {
+            story.advance();
+            choiceIndex = 0;
+            controls.consume();
+        }
+    }
+
+    private void pickStory(int index) {
+        shop.getStory().choose(index);
+        choiceIndex = 0;
+        sounds.play(Sounds.Sfx.CLICK);
+        controls.consume();
+    }
+
+    private float measure(String s, float width) {
+        layout.setText(font, s, Color.WHITE, width, Align.left, true);
+        return layout.height;
+    }
+
+    private float choiceHeight(String label, float width) {
+        return Math.max(22 * ui, measure(label, width - 16 * ui) + 10 * ui);
+    }
+
+    private float choicesHeight(Array<Scene.Choice> choices, float width) {
+        float total = 0;
+        for (int i = 0; i < choices.size; i++) total += choiceHeight((i + 1) + ". " + choices.get(i).getText(), width) + 4 * ui;
+        return total;
+    }
+
+    /** The answers, one under another from {@code top} down; long ones wrap. Remembers where they are for taps. */
+    private void drawChoices(Array<Scene.Choice> choices, float x, float top, float width) {
+        while (storyButtons.size < choices.size) storyButtons.add(new Rectangle());
+        float y = top;
+        for (int i = 0; i < choices.size; i++) {
+            String label = (i + 1) + ". " + choices.get(i).getText();
+            float bh = choiceHeight(label, width), textH = measure(label, width - 16 * ui);
+            storyButtons.get(i).set(x, y - bh, width, bh);
+            boolean selected = i == choiceIndex && !controls.touchScreen;
+            batch.setColor(selected ? 0.45f : 0.22f, selected ? 0.33f : 0.17f, selected ? 0.12f : 0.12f, 1f);
+            batch.draw(art.pixel, x, y - bh, width, bh);
+            batch.setColor(Color.WHITE);
+            wrapped(label, x + 8 * ui, y - (bh - textH) / 2, width - 16 * ui, selected ? Shop.GOOD : Color.WHITE);
+            y -= bh + 4 * ui;
+        }
+    }
+
+    private void drawStory(Story story) {
+        Scene.Node node = story.getNode();
+        if (node == null) return;
+        Array<Scene.Choice> choices = story.getChoices();
+        String speaker = node.getSpeaker(), echo = story.getEcho(), text = node.getText();
+        Color color = speaker == null ? NARRATION : Color.WHITE;
+        String hint = Lang.t(controls.touchScreen ? "talk.tap" : "talk.key");
+        float w = hudView.getWorldWidth(), h = hudView.getWorldHeight(), pad = 8 * ui;
+
+        if (story.getScene().getMode() == Scene.Mode.SCREEN) {
+            // свой тёмный экран: мысли, письмо, телефон, воспоминание, концовка
+            batch.setColor(0.03f, 0.025f, 0.03f, 0.94f);
+            batch.draw(art.pixel, 0, 0, w, h);
+            batch.setColor(Color.WHITE);
+            float colW = Math.min(w - 40 * ui, 640 * ui), x = w / 2 - colW / 2;
+            float total = (speaker != null ? 24 * ui : 0) + (echo != null ? measure(echo, colW) + 12 * ui : 0)
+                + measure(text, colW) + 18 * ui + (choices.size > 0 ? choicesHeight(choices, colW) : 20 * ui);
+            float y = Math.min(h - 30 * ui, h / 2 + total / 2);       // блок по центру, но не выше края экрана
+            if (speaker != null) {
+                text(speaker, x, y, Shop.GOOD, Align.left);
+                y -= 24 * ui;
+            }
+            if (echo != null) y -= wrapped(Lang.t("talk.you", echo), x, y, colW, Color.GRAY) + 12 * ui;
+            y -= wrapped(text, x, y, colW, color) + 18 * ui;
+            if (choices.size > 0) drawChoices(choices, x, y, colW);
+            else text(hint, w / 2, Math.max(20 * ui, y - 10 * ui), Color.GRAY, Align.center);
+            return;
+        }
+
+        // разговор у кассы: окно внизу экрана, слева портрет гостя
+        Customer guest = story.getGuest();
+        float bx = pad, bw = w - 2 * pad;
+        float textX = bx + (guest != null ? 80 * ui : 14 * ui), textW = bx + bw - textX - 10 * ui;
+        float content = 30 * ui + (echo != null ? measure(echo, textW) + 10 * ui : 0) + measure(text, textW) + 12 * ui
+            + (choices.size > 0 ? choicesHeight(choices, textW) : 22 * ui) + 10 * ui;
+        float bh = Math.min(h - 40 * ui, Math.max(150 * ui, content));
+        batch.setColor(0.1f, 0.07f, 0.06f, 1f);
+        batch.draw(art.pixel, bx, pad, bw, bh);
+        batch.setColor(Shop.GOOD);
+        batch.draw(art.pixel, bx, pad + bh - 2 * ui, bw, 2 * ui);
+        batch.setColor(Color.WHITE);
+        if (guest != null) {
+            float scale = 3 * ui;
+            batch.draw(guest.frame(), bx + 14 * ui, pad + bh - 20 * scale - 14 * ui, Art.CHAR_W * scale, Art.CHAR_H * scale);
+        }
+        float y = pad + bh - 10 * ui;
+        if (speaker != null) text(speaker, textX, y, Shop.GOOD, Align.left);
+        y -= 22 * ui;
+        if (echo != null) y -= wrapped(Lang.t("talk.you", echo), textX, y, textW, Color.LIGHT_GRAY) + 10 * ui;
+        y -= wrapped(text, textX, y, textW, color) + 12 * ui;
+        if (choices.size > 0) drawChoices(choices, textX, y, textW);
+        else text(hint, bx + bw - 10 * ui, pad + 18 * ui, Color.GRAY, Align.right);
+    }
+
     /** The dialogue box: along the bottom of the screen, under the zoomed-in register. */
     private Rectangle dialogueBox() {
         float w = hudView.getWorldWidth(), pad = 8 * ui;
@@ -342,9 +519,14 @@ public class NightShiftGame extends ApplicationAdapter {
         OrthographicCamera camera = (OrthographicCamera) worldView.getCamera();
         float zoom = 1, x = Room.COLS * T / 2f, y = Room.ROWS * T / 2f;
         Shop.Dialogue talk = shop != null ? shop.getDialogue() : null;
-        if (talk != null) {
+        // с кем говорим у кассы: особый гость или человек из сюжета
+        Customer guest = talk != null ? talk.getGuest() : null;
+        Story story = shop != null ? shop.getStory() : null;
+        if (guest == null && story != null && story.isBusy() && story.getScene().getMode() == Scene.Mode.TALK) {
+            guest = story.getGuest();
+        }
+        if (guest != null) {
             Player player = shop.getPlayer();
-            Customer guest = talk.getGuest();
             zoom = TALK_ZOOM;
             x = (player.getX() + guest.getX()) / 2;
             // камера чуть ниже героев: снизу экрана окно диалога, а герои должны быть видны над ним
@@ -413,19 +595,43 @@ public class NightShiftGame extends ApplicationAdapter {
 
         //рисуем мебель
         for (Fixture f : room.getFixtures()) {
+            if (f.isHidden()) continue;                     // сюжет: этот товар владелец ещё не завёз
             if (f.getKind() == Fixture.Kind.DOCK) {
                 drawDock(f);
                 continue;
             }
-            batch.draw(f.getTexture(), f.px(), f.py());
+            // швабра у героя — в углу стоит пустое ведро
+            boolean mopTaken = f.getKind() == Fixture.Kind.MOP && world.getPlayer().hasMop();
+            batch.draw(mopTaken ? art.bucket : f.getTexture(), f.px(), f.py());
 
             if (f.getKind() == Fixture.Kind.SHELF) {
                 for (int i = 0; i < f.getStock(); i++) batch.draw(icon(f.getProduct()), f.px() + 3 + i * 7, f.py() + 5);
+                // табличка на столбике слева от ряда полок: видно, что здесь лежит, даже когда полка пустая.
+                // докупленные полки стоят вплотную правее первой — у них слева полка, и таблички нет
+                Fixture left = room.fixtureAt(f.getTx() - 1, f.getTy());
+                if (left == null || left.getKind() != Fixture.Kind.SHELF) {
+                    float signX = f.px() - T + 2, signY = f.py();      // табличка 13 пикселей — по середине клетки
+                    batch.draw(art.shelfSign, signX, signY);
+                    batch.draw(icon(f.getProduct()), signX + 2, signY + 5);
+                }
             } else if (f.getKind() == Fixture.Kind.RACK) {
                 batch.draw(icon(f.getProduct()), f.px() + 2, f.py() + 4);        // табличка: чей это стеллаж
                 for (int i = 0; i < f.getStock(); i++) drawBox(f.getProduct(), f.px() + 13 + i * 11, f.py() + 2);
+            } else if (f.getKind() == Fixture.Kind.DECOR && f.getProduct() != null) {
+                batch.draw(icon(f.getProduct()), f.px() + 2, f.py() + 4);        // коробка с надписью (сюжет: «Тыквы»)
             }
 
+        }
+
+        // сюжет: ночи 1-7 машина стоит у входа — её коробки видны в дверях
+        if (room == world.getMainRoom() && world.truckAtFront()) {
+            Array<Product> cargo = world.getCargo();
+            for (int i = 0; i < Math.min(cargo.size, 2); i++) drawBox(cargo.get(i), (MainRoom.DOOR_COL + i) * T + 2, 2);
+        }
+        // сюжет: рыжий кот сидит на улице у служебной двери склада
+        Story story = world.getStory();
+        if (story != null && room == world.getWarehouse() && story.catAtDoor() && !world.truckAtGate()) {
+            batch.draw(art.cat[Walker.LEFT][0], 21 * T + 2, 7 * T);
         }
 
         walkers.clear();
@@ -519,7 +725,7 @@ public class NightShiftGame extends ApplicationAdapter {
 
     /** The warehouse gate: closed, or open with the truck behind it and its next boxes in the doorway. */
     private void drawDock(Fixture gate) {
-        if (!world.isTruckHere()) {
+        if (!world.truckAtGate()) {
             batch.draw(art.gateClosed, gate.px(), gate.py());
             return;
         }
@@ -541,6 +747,7 @@ public class NightShiftGame extends ApplicationAdapter {
         if (w instanceof Player) {
             Player p = (Player) w;
             if (p.getCarrying() != null) drawBox(p.getCarrying(), x - 6, top - 1);
+            if (p.hasMop()) batch.draw(art.mopHeld, x + 3, y - 2);     // швабра в руке, тряпкой к полу
         } else if (w instanceof Stocker) {                   // грузчик несёт коробку над головой, как герой
             Stocker s = (Stocker) w;
             if (s.getCarrying() != null) drawBox(s.getCarrying(), x - 6, top - 1);
@@ -550,7 +757,8 @@ public class NightShiftGame extends ApplicationAdapter {
             if (state == Customer.State.TO_SHELF || state == Customer.State.PICKING) {
                 batch.draw(art.bubble, x - 6, top);
                 batch.draw(icon(c.wish()), x - 4, top + 2);
-            } else if (state == Customer.State.TO_QUEUE || state == Customer.State.QUEUED) {
+            } else if ((state == Customer.State.TO_QUEUE || state == Customer.State.QUEUED) && !c.isGuest()) {
+                // полоска терпения — только у обычных покупателей: гости ждут сколько угодно
                 float left = Math.max(0, c.getPatience() / c.getMaxPatience());
                 batch.setColor(0.1f, 0.07f, 0.06f, 1f);
                 batch.draw(art.pixel, x - 7, top + 1, 14, 4);
@@ -575,15 +783,21 @@ public class NightShiftGame extends ApplicationAdapter {
         }
         float w = hudView.getWorldWidth(), h = hudView.getWorldHeight(), pad = 8 * ui;
         Shop.Dialogue talk = shop.getDialogue();
+        Story story = shop.getStory();
+        boolean scene = story != null && story.isBusy();
 
         panel(0, h - 26 * ui, w, 26 * ui);
         text(Lang.t("hud.night", shop.getNight()) + "    " + shop.timeText(), pad, h - pad, Color.WHITE, Align.left);
         text("$" + shop.getMoney(), w - pad, h - pad, Shop.GOOD, Align.right);
         drawEnergy(w - pad, h - 26 * ui - pad);
 
-        if (shop.getPhase() == Shop.Phase.SHIFT && talk == null) {
+        if (shop.getPhase() == Shop.Phase.SHIFT && talk == null && !scene) {
             if (shop.closing()) text(Lang.t("hud.closing"), w / 2, h - pad, Shop.BAD, Align.center);
-            if (shop.isTruckHere()) {
+            if (shop.truckAtFront()) {
+                // сюжет, ночи 1-7: служебная дверь заперта, машина стоит у входа (сюжет пока только на русском)
+                text("Машина у входа: коробок — " + shop.getCargo().size + ", уедет через " + shop.truckMinutesLeft() + " мин",
+                    w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
+            } else if (shop.isTruckHere()) {
                 text(Lang.t("hud.truck", shop.getCargo().size, shop.truckMinutesLeft()), w / 2, h - 26 * ui - pad,
                     Shop.GOOD, Align.center);
             }
@@ -593,6 +807,8 @@ public class NightShiftGame extends ApplicationAdapter {
             if (player.getCarrying() != null) {
                 text(Lang.t("hud.carrying", player.getCarrying().getTitle(), player.getCarryCount()),
                     w / 2, y + 22 * ui, Color.LIGHT_GRAY, Align.center);
+            } else if (player.hasMop()) {
+                text("В руках: швабра", w / 2, y + 22 * ui, Color.LIGHT_GRAY, Align.center);
             }
             String prompt = shop.getPrompt();
             if (!prompt.isEmpty()) {
@@ -616,7 +832,17 @@ public class NightShiftGame extends ApplicationAdapter {
         if (talk != null) drawDialogue(talk);
 
         boolean touch = controls.touchScreen;
-        if (shop.getPhase() == Shop.Phase.TITLE) {
+        if (shop.getPhase() == Shop.Phase.TITLE && story != null) {
+            // сюжет: дата и акт; в первую ночь — ещё и кнопки. Как работать, рассказывает владелец в начале смены
+            if (shop.getNight() == 1) {
+                overlay(story.title(), story.subtitle(), "", Lang.t("title.line1"),
+                    "", Lang.t(touch ? "title.touch" : "title.keys"), "", Lang.t(touch ? "start.tap" : "start.key"));
+            } else {
+                overlay(story.title(), story.subtitle(), "", Lang.t(touch ? "start.tap" : "start.key"));
+            }
+        } else if (shop.getPhase() == Shop.Phase.NOTE) {
+            drawNote(shop.getDeliveredShelves());
+        } else if (shop.getPhase() == Shop.Phase.TITLE) {
             overlay(Lang.t("title.heading", shop.getNight()),
                 Lang.t("title.line1"),
                 Lang.t("title.line2"),
@@ -639,6 +865,7 @@ public class NightShiftGame extends ApplicationAdapter {
                 Lang.t(touch ? "next.tap" : "next.key"));
         }
 
+        if (scene) drawStory(story);
         if (paused) drawMenu(Lang.t("menu.paused"), Lang.t("menu.saved"));
     }
 
@@ -778,6 +1005,73 @@ public class NightShiftGame extends ApplicationAdapter {
             }
             y -= centeredBlock(line, w / 2, y, maxWidth, Color.WHITE) + gap;
         }
+    }
+
+    // записка владельца: бумага в линейку, красное поле слева, полоска скотча сверху, синие «чернила»
+    private static final Color PAPER = Color.valueOf("f7f0dc"), PAPER_EDGE = Color.valueOf("d9cba8"),
+        RULE = Color.valueOf("bcd3e6"), MARGIN = Color.valueOf("e39a9a"), INK = Color.valueOf("2c3e7a"),
+        TAPE = new Color(0.96f, 0.88f, 0.6f, 0.85f);
+
+    /** The owner's note at the start of the night: he has put up the shelves ordered by phone. */
+    private void drawNote(Array<Product> shelves) {
+        float w = hudView.getWorldWidth(), h = hudView.getWorldHeight();
+        batch.setColor(0, 0, 0, 0.7f);
+        batch.draw(art.pixel, 0, 0, w, h);
+
+        // полки одного товара — одной строкой: «морковь ×2»
+        Array<Product> kinds = new Array<>();
+        for (Product p : shelves) if (!kinds.contains(p, true)) kinds.add(p);
+        Array<String> before = Array.with("Привет!", "Привёз полки, поставил в зал:");
+        Array<String> after = Array.with("Товар на них разложи сам.", "Удачной смены!", "Если что — звони.");
+
+        float lh = font.getLineHeight() * 1.25f, capH = font.getCapHeight();
+        float pw = Math.min(w - 40 * ui, 330 * ui), lines = before.size + kinds.size + after.size + 1.5f;
+        float ph = 34 * ui + lines * lh + 16 * ui;
+        float px = w / 2 - pw / 2, py = Math.max(40 * ui, h / 2 - ph / 2 + 10 * ui), top = py + ph;
+
+        batch.setColor(0, 0, 0, 0.4f);                                      // тень под бумагой
+        batch.draw(art.pixel, px + 5 * ui, py - 5 * ui, pw, ph);
+        batch.setColor(PAPER_EDGE);
+        batch.draw(art.pixel, px - ui, py - ui, pw + 2 * ui, ph + 2 * ui);
+        batch.setColor(PAPER);
+        batch.draw(art.pixel, px, py, pw, ph);
+
+        float textX = px + 32 * ui, y = top - 30 * ui;
+        int rows = (int) lines;
+        batch.setColor(RULE);                                               // линейки под каждой строкой
+        for (int i = 0; i < rows; i++) batch.draw(art.pixel, px + 6 * ui, y - i * lh - capH - 0.3f * lh, pw - 12 * ui, ui);
+        batch.setColor(MARGIN);                                             // красное поле, как в тетради
+        batch.draw(art.pixel, px + 24 * ui, py, ui, ph);
+        batch.setColor(TAPE);                                               // скотч чуть наискосок
+        batch.draw(art.pixel, w / 2 - 34 * ui, top - 8 * ui, 34 * ui, 8 * ui, 68 * ui, 16 * ui, 1, 1, -4);
+        batch.setColor(Color.WHITE);
+
+        font.setColor(INK);
+        for (String line : before) {
+            font.draw(batch, line, textX, y);
+            y -= lh;
+        }
+        float iconSize = capH + 6 * ui;
+        for (Product p : kinds) {
+            int count = 0;
+            for (Product s : shelves) if (s == p) count++;
+            batch.draw(icon(p), textX + 8 * ui, y - capH - 3 * ui, iconSize, iconSize);
+            font.setColor(INK);
+            font.draw(batch, p.getTitle().toLowerCase() + (count > 1 ? " ×" + count : ""), textX + 14 * ui + iconSize, y);
+            y -= lh;
+        }
+        for (String line : after) {
+            font.draw(batch, line, textX, y);
+            y -= lh;
+        }
+        layout.setText(font, "В. П.");                                     // подпись справа, с росчерком
+        float signX = px + pw - 30 * ui - layout.width;
+        font.draw(batch, "В. П.", signX, y - 0.3f * lh);
+        batch.setColor(INK);
+        batch.draw(art.pixel, signX - 6 * ui, y - 0.3f * lh - capH - 4 * ui, layout.width + 14 * ui, ui);
+        batch.setColor(Color.WHITE);
+
+        text(Lang.t(controls.touchScreen ? "start.tap" : "start.key"), w / 2, py - 16 * ui, Color.LIGHT_GRAY, Align.center);
     }
 
     /** Where to put the top of one line of text so that it sits in the middle of a box from y to y + height. */

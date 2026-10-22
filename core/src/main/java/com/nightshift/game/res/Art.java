@@ -45,6 +45,17 @@ public final class Art implements Disposable {
     private static final Look GRANDPA = new Look("f1c9a5", "e8e8e8", "8b5a3c", "5a4632", "6b4a2a", false, false);
     private static final Look TAXI_DRIVER = new Look("e0ac69", "2b1d16", "f2c94c", "2f2f3a", "2f2f3a", true, false);
     private static final Look NURSE = new Look("8d5524", "1f2a44", "5fb3a8", "5fb3a8", null, true, false);
+    /*
+     * Story characters. Artyom: a work jacket, unshaven, dark hair. Orlov: a grey coat. Belova: a dark-blue jacket.
+     * Alice: a green parka, light hair. Gavrilov: an expensive black coat, grey hair.
+     */
+    private static final Look ARTEM = new Look("f1c9a5", "3a2a1e", "4a5a3a", "2f2f3a", null, false, false);
+    private static final Look ORLOV = new Look("e0ac69", "6b6b6b", "7a7a80", "3b3b44", null, false, false);
+    private static final Look BELOVA = new Look("ffdbac", "2b1d16", "2a3a5a", "2a3a5a", null, true, false);
+    private static final Look ALICE = new Look("f1c9a5", "d9a441", "5a7a4a", "3b4a6b", null, true, false);
+    private static final Look GAVRILOV = new Look("e0ac69", "b0b0b0", "1e1e24", "1e1e24", null, false, false);
+    /** Viktor Palych, the owner of the shop: grey hair, a brown knitted cardigan. */
+    private static final Look OWNER = new Look("e0ac69", "9e9e9e", "8b5a3c", "3b3b44", null, false, false);
     private static final String[] SKINS = {"f1c9a5", "e0ac69", "c68642", "8d5524", "ffdbac"};
     private static final String[] HAIRS = {"2b1d16", "6b3e26", "d9a441", "a33b2a", "9e9e9e", "1f2a44"};
     private static final String[] SHIRTS = {"4a7fc1", "7bb661", "e3a33b", "8e5aa8", "d06a8f", "3f9c97", "c0504d"};
@@ -56,6 +67,8 @@ public final class Art implements Disposable {
 
     public final TextureRegion pixel, floor, wallUpper, wallLower, wallTop, door;
     public final TextureRegion shelf, counter, box, bubble, shadow;
+    /** A sign on a post to the left of a row of shelves: the product's picture shows what lies there. */
+    public final TextureRegion shelfSign;
     public final TextureRegion rug, plant, flowers, calendar, clock;
     /** The cold room: tiled floor and walls, fridges, the steel door and the strip curtain. */
     public final TextureRegion coldFloor, coldWallUpper, coldWallLower, fridge, coldDoor, strips;
@@ -68,10 +81,16 @@ public final class Art implements Disposable {
     public final TextureRegion truckBadge, deliverySign;
     /** The coffee machine in the back room that keeps the cashier awake. */
     public final TextureRegion coffeeMachine;
+    /** The mop in its bucket, the empty bucket (the mop is in the cashier's hands), the mop being carried. */
+    public final TextureRegion mopStand, bucket, mopHeld;
+    /** The phone on a little table in the warehouse: the cashier calls the owner from it. */
+    public final TextureRegion phone;
     /** A mess on the floor, the icon on the helper's upgrade square, the shop window frame, a round button. */
     public final TextureRegion puddle, helperIcon, windowFrame, disc;
     /** Special guests, each a sheet like the customers (4 directions by 3 frames). */
     public final TextureRegion[][] grandpa, taxiDriver, nurse, cat;
+    /** The people of the story mode. */
+    public final TextureRegion[][] artem, orlov, belova, alice, gavrilov, owner;
     public final TextureRegion[] icons = new TextureRegion[Product.values().length];
     public final TextureRegion[][] cashier, helper;
     public final Array<TextureRegion[][]> customers = new Array<>();
@@ -129,6 +148,12 @@ public final class Art implements Disposable {
             rect(p, "6b4a2a", 0, 0, 12, 9);
             rect(p, "c9a26b", 1, 1, 10, 7);
             rect(p, "b08850", 1, 3, 10, 1);
+        });
+        shelfSign = region(13, 16, p -> {
+            rect(p, "6b4a2a", 6, 13, 2, 3);      // столбик
+            rect(p, "4a2c1a", 0, 0, 13, 13);     // тёмная рамка
+            rect(p, "4a90d9", 1, 1, 11, 11);     // синяя доска, как у вывески доставки
+            rect(p, "f4f0e8", 2, 2, 9, 9);       // белая карточка ровно под картинку товара 9x9
         });
         bubble = region(13, 13, p -> {
             rect(p, "3a2a20", 1, 0, 11, 12);
@@ -330,6 +355,32 @@ public final class Art implements Disposable {
             rect(p, "c3cfd4", 4, 25, 9, 1);                       // drip tray
             rect(p, "2b2f33", 3, 28, 13, 3);                      // base
         });
+        // швабра в ведре: картинка выше клетки, верх палки заходит на стену, будто она к ней прислонена
+        mopStand = region(16, 24, p -> {
+            rect(p, "3a2a20", 9, 0, 3, 16);                       // палка с тёмным контуром
+            rect(p, "c9a26b", 10, 0, 1, 16);
+            paintBucket(p);                                       // ведро закрывает низ палки
+            rect(p, "e8e2d0", 7, 12, 7, 3);                       // тряпка торчит из ведра
+            rect(p, "cfc8b4", 8, 14, 5, 1);
+        });
+        bucket = region(16, 24, Art::paintBucket);
+        mopHeld = region(7, 20, p -> {
+            rect(p, "3a2a20", 2, 0, 3, 15);                       // палка
+            rect(p, "c9a26b", 3, 0, 1, 15);
+            rect(p, "3a2a20", 0, 14, 7, 6);                       // тряпка внизу
+            rect(p, "e8e2d0", 1, 15, 5, 4);
+            rect(p, "cfc8b4", 1, 18, 5, 1);
+        });
+        phone = region(16, 16, p -> {
+            rect(p, "4a2c1a", 1, 4, 14, 12);                      // столик
+            rect(p, "b07a48", 2, 5, 12, 6);
+            rect(p, "8b5a32", 2, 11, 12, 4);
+            rect(p, "1e2124", 3, 1, 10, 8);                       // чёрный телефон
+            rect(p, "c94a3a", 4, 2, 8, 6);                        // красный корпус
+            rect(p, "1e2124", 3, 0, 10, 2);                       // трубка сверху
+            rect(p, "f4f0e8", 6, 4, 4, 3);                        // диск с цифрами
+            rect(p, "1e2124", 7, 5, 2, 1);
+        });
         truckBadge = region(9, 7, p -> paintTruckIcon(p, 0, 0));
         deliverySign = region(16, 16, p -> {
             rect(p, "6b4a2a", 7, 10, 2, 6);                       // post
@@ -397,6 +448,12 @@ public final class Art implements Disposable {
         taxiDriver = character(TAXI_DRIVER);
         nurse = character(NURSE);
         cat = catSheet();
+        artem = character(ARTEM);
+        orlov = character(ORLOV);
+        belova = character(BELOVA);
+        alice = character(ALICE);
+        gavrilov = character(GAVRILOV);
+        owner = character(OWNER);
         for (int i = 0; i < 10; i++) customers.add(character(randomLook()));
     }
 
@@ -669,6 +726,15 @@ public final class Art implements Disposable {
         if (w <= 0 || h <= 0) return;
         p.setColor(color);
         p.fillRectangle(mirror ? ox + CHAR_W - x - w : ox + x, oy + y + 1, w, h);
+    }
+
+    /** A blue plastic bucket at the bottom of a 16x24 picture: the mop stands in it. */
+    private static void paintBucket(Pixmap p) {
+        rect(p, "1f3a5c", 3, 14, 10, 10);                         // контур
+        rect(p, "3f7fc1", 4, 15, 8, 8);                           // синее ведро
+        rect(p, "5d9bd8", 4, 15, 8, 1);
+        rect(p, "2c5f94", 4, 19, 8, 1);                           // ободок
+        rect(p, "9fc6e8", 5, 15, 6, 2);                           // вода в ведре
     }
 
     /** Draws a dark outline around everything opaque, which makes small sprites read clearly. */

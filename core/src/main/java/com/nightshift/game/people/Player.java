@@ -15,7 +15,11 @@ public class Player extends Walker {
     /** Product in the box the player is carrying, or null when empty-handed. */
     private Product carrying;
     private int carryCount;
+    /** The cashier holds the mop: puddles can be wiped, but boxes can't be taken until it goes back in its bucket. */
+    private boolean mop;
     private float energy = MAX_ENERGY;           // бодрость: тратится со временем, восстанавливается кофе
+    /** The most energy the cashier can have. In the story every lie he keeps up costs him sleep, and it gets lower. */
+    private float energyCap = MAX_ENERGY;
 
     public Player(TextureRegion[][] frames, float x, float y) {
         super(frames, x, y);
@@ -43,14 +47,29 @@ public class Player extends Walker {
         energy = Math.max(0, energy - ENERGY_DRAIN * delta);
     }
 
-    /** A cup of coffee, or a good day's sleep: full energy again. */
+    /** A cup of coffee, or a good day's sleep: full energy again (as full as the cap allows). */
     public void restoreEnergy() {
-        energy = MAX_ENERGY;
+        energy = energyCap;
     }
 
     /** A small pick-me-up, like a kind word or a purring cat. */
     public void addEnergy(float amount) {
-        energy = Math.min(MAX_ENERGY, energy + amount);
+        energy = Math.min(energyCap, energy + amount);
+    }
+
+    public float getEnergyCap() {
+        return energyCap;
+    }
+
+    /** share: from 0 to 1 of MAX_ENERGY. */
+    public void setEnergyCap(float share) {
+        energyCap = MAX_ENERGY * share;
+        energy = Math.min(energy, energyCap);
+    }
+
+    /** The night wears the cashier out; {@code pace} below 1 makes it slower (the story mode has longer hours). */
+    public void tire(float delta, float pace) {
+        energy = Math.max(0, energy - ENERGY_DRAIN * delta * pace);
     }
 
     public boolean isSleepy() {
@@ -64,6 +83,14 @@ public class Player extends Walker {
     public float speedFactor() {
         if (!isSleepy()) return 1f;
         return SLEEPY_SPEED + (1f - SLEEPY_SPEED) * energyShare() / SLEEPY;
+    }
+
+    public boolean hasMop() {
+        return mop;
+    }
+
+    public void setMop(boolean mop) {
+        this.mop = mop;
     }
 
     /** Picks up a full box of the given product. */

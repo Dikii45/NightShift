@@ -8,6 +8,8 @@ import com.nightshift.game.people.Walker;
 import com.nightshift.game.res.Art;
 import com.nightshift.game.res.Lang;
 import com.nightshift.game.res.Sounds;
+import com.nightshift.game.story.Scene;
+import com.nightshift.game.story.Story;
 import com.nightshift.game.world.ColdRoom;
 import com.nightshift.game.world.Fixture;
 import com.nightshift.game.world.MainRoom;
@@ -28,10 +30,10 @@ import static com.nightshift.game.world.Room.*;
 /** The rules of a night shift: the cashier, the customers, the money and the rooms they move between. */
 public class Shop {
     public static final int SHIFT_START_HOUR = 22, SHIFT_HOURS = 8;   //смена
-    private static final float SECONDS_PER_HOUR = 25f;        // 1-час 25 минут
+    private static final float SECONDS_PER_HOUR = 25f / 1.5f; // 1-час ≈ 17 секунд (было 25, ночь стала короче в 1.5 раза)
     private static final int MAX_CUSTOMERS = 6;        // более 6 покупателей одновременно
-    //машина с товаром: приезжает в 02:00 и ждёт полчаса. clock считает часы от начала смены (22:00), поэтому 02:00 — это 4
-    private static final float TRUCK_ARRIVES = (24 + 2 - SHIFT_START_HOUR) % 24, TRUCK_WAIT = 0.5f;
+    //машина с товаром: приезжает в 02:00 и ждёт 2 часа, до 04:00. clock считает часы от начала смены (22:00), поэтому 02:00 — это 4
+    private static final float TRUCK_ARRIVES = (24 + 2 - SHIFT_START_HOUR) % 24, TRUCK_WAIT = 2f;
     public static final int TRUCK_CAPACITY = 6;        // сколько коробок помещается в машину
     private static final int COFFEE_PRICE = 3;         // чашка кофе
     private static final float YAWN_EVERY = 4f;        // как часто сонный герой зевает (секунды)
@@ -49,8 +51,9 @@ public class Shop {
 
 
 
-    //3 фазы игры, заставка, идет смена, итоги ночи
-    public enum Phase { TITLE, SHIFT, SUMMARY }
+    //фазы игры: заставка, идет смена, итоги ночи; FINISHED — сюжет закончился, пора в главное меню;
+    //NOTE — после заставки записка от владельца: он привёз заказанные по телефону полки
+    public enum Phase { TITLE, NOTE, SHIFT, SUMMARY, FINISHED }
 
 
     //всплывающие надписи
@@ -99,11 +102,17 @@ public class Shop {
     public static final class Spill {
         private final Room room;
         private final int tx, ty;
+        private final boolean story;      // лужу положил сюжет: за ней что-то найдётся
 
         Spill(Room room, int tx, int ty) {
+            this(room, tx, ty, false);
+        }
+
+        Spill(Room room, int tx, int ty, boolean story) {
             this.room = room;
             this.tx = tx;
             this.ty = ty;
+            this.story = story;
         }
 
         public Room getRoom() {
@@ -162,6 +171,20 @@ public class Shop {
     private final Array<Visitor> metTonight = new Array<>();         //особые гости, которые уже приходили этой ночью
     private Dialogue dialogue;                                       //разговор с гостем; пока он идёт, игра стоит
     private Stocker stocker;                                         //нанятый грузчик, или null
+    private final Story story;                                       //сюжет «Последний покупатель», или null в обычной игре
+    private final Array<Upgrade> lockedUpgrades = new Array<>();     //квадратики товаров, которых в сюжете ещё не завезли
+    private float frozen;                                            //сколько ещё секунд герой не может двигаться
+    private int unloadedTonight;                                     //сколько коробок вынесено из машины этой ночью
+    //полки, заказанные по телефону: владелец ставит их к следующей ночи и оставляет записку
+    private final Array<Product> orderedShelves = new Array<>();
+    private final Array<Product> deliveredShelves = new Array<>();
+    //цена полки берётся из Upgrade (там все цены улучшений), сам квадратик на карту не ставится
+    private final Upgrade shelfPrice = new Upgrade(Upgrade.Kind.SHELF, null, -1, -1);
+    //первая ночь: владелец водит героя по магазину. Пока он водит, смена не идёт (часы стоят, покупателей нет)
+    private Customer guide;                                          //владелец, или null, когда экскурсии нет
+    private Room guideRoom;                                          //куда он идёт
+    private int guideTx, guideTy;
+    private Runnable guideReached;                                   //что будет, когда герой к нему подойдёт
 
     //начнем с заставки)
     private Phase phase = Phase.TITLE;
@@ -174,6 +197,11 @@ public class Shop {
     private float yawnTimer;            //до следующего зевка сонного героя
 
     public Shop(Art art, Sounds sounds, Controls controls, Preferences save) {
+        this(art, sounds, controls, save, false);
+    }
+
+    /** storyMode: the night shifts of the story "The last customer" instead of the ordinary game. */
+    public Shop(Art art, Sounds sounds, Controls controls, Preferences save, boolean storyMode) {
         this.art = art;
         this.sounds = sounds;
         this.controls = controls;
@@ -195,6 +223,8 @@ public class Shop {
 
         //создаем игрока
         player = new Player(art.cashier, tileX(CASHIER_COL), tileY(ty(CASHIER_ROW)));
+
+        story = storyMode ? new Story(this) : null;
     }
 
     // ---------------------------------------------------------------- read-only access for drawing
@@ -218,6 +248,25 @@ public class Shop {
 
     public boolean isTruckHere() {
         return truckHere;
+    }
+
+    /** The truck stands at the warehouse gate (always, except the first nights of the story). */
+    public boolean truckAtGate() {
+        return truckHere && (story == null || !story.frontDelivery());
+    }
+
+    /** The first nights of the story: the back door stays shut, and the truck stops at the front entrance. */
+    public boolean truckAtFront() {
+        return truckHere && story != null && story.frontDelivery();
+    }
+
+    /** The story of this game, or null in the ordinary game. */
+    public Story getStory() {
+        return story;
+    }
+
+    public Art getArt() {
+        return art;
     }
 
     /** The boxes still in tonight's truck, the next one to unload first. */
@@ -314,9 +363,50 @@ public class Shop {
 
     /** Customers only ask for products they can actually reach: the room is open and has a shelf for it. */
     private boolean onSale(Product product) {
+        if (!stocked(product)) return false;
         Room room = roomFor(product);
         if (room == coldRoom && !coldRoomOpen) return false;
         return room.shelfFor(product) != null;
+    }
+
+    /** In the story the owner brings new goods night by night; in the ordinary game everything is there from the start. */
+    private boolean stocked(Product product) {
+        return story == null || story.carries(product);
+    }
+
+    /**
+     * Shows only the goods the shop carries tonight. The rest is hidden, not removed: the save remembers shelves
+     * and racks by their order in the room, so they all have to stay in place.
+     */
+    private void applyAssortment() {
+        for (Room room : new Room[]{mainRoom, coldRoom, warehouse}) {
+            for (Fixture f : room.getFixtures()) {
+                if (f.getProduct() != null && (f.getKind() == Fixture.Kind.SHELF || f.getKind() == Fixture.Kind.RACK)) {
+                    f.setHidden(!stocked(f.getProduct()));
+                }
+            }
+            // квадратики улучшений и заказа для незавезённых товаров откладываем в сторону, завезли — возвращаем
+            for (int i = room.upgrades.size - 1; i >= 0; i--) {
+                Upgrade u = room.upgrades.get(i);
+                if (u.getProduct() != null && !stocked(u.getProduct())) {
+                    room.upgrades.removeIndex(i);
+                    lockedUpgrades.add(u);
+                }
+            }
+        }
+        for (int i = lockedUpgrades.size - 1; i >= 0; i--) {
+            Upgrade u = lockedUpgrades.get(i);
+            if (!stocked(u.getProduct())) continue;
+            lockedUpgrades.removeIndex(i);
+            if (u.getKind() == Upgrade.Kind.COLD_ROOM) {
+                if (!coldRoomOpen) mainRoom.add(u);
+            } else if (u.getKind() == Upgrade.Kind.FRIDGE) {
+                coldRoom.add(u);
+            } else {
+                warehouse.add(u);
+            }
+        }
+        refreshOrderSpots();
     }
 
     // ---------------------------------------------------------------- game loop
@@ -331,19 +421,40 @@ public class Shop {
             if (f.age > Floater.LIFE) floaters.removeIndex(i);
         }
 
+        // идёт сцена сюжета — мир ждёт, пока игрок её дочитает (нажатия обрабатывает экран сцены)
+        if (story != null && story.isBusy()) return;
+        if (phase == Phase.FINISHED) return;
+
         //что делаем во время паузы
         if (phase == Phase.TITLE) {
-            if (controls.confirm()) phase = Phase.SHIFT;
+            if (controls.confirm()) phase = deliveredShelves.isEmpty() ? Phase.SHIFT : Phase.NOTE;
+            return;
+        }
+        if (phase == Phase.NOTE) {
+            if (controls.confirm()) {
+                deliveredShelves.clear();               // прочитали записку — больше её не показываем
+                phase = Phase.SHIFT;
+            }
             return;
         }
         if (phase == Phase.SUMMARY) {
-            if (controls.confirm()) startNextNight();
+            if (controls.confirm()) {
+                // в сюжете после итогов — мысли героя, а потом следующая ночь или концовка
+                if (story != null) story.nightOver();
+                else startNextNight();
+            }
             return;
         }
         // идёт разговор с гостем — весь мир ждёт, пока игрок ответит (ответы обрабатывает экран диалога)
         if (dialogue != null) return;
+        // владелец показывает магазин — смена ещё не началась
+        if (guide != null) {
+            updateTour(delta);
+            return;
+        }
 
-        clock += delta / SECONDS_PER_HOUR;
+        clock += delta / secondsPerHour();
+        if (story != null) story.update(clock);
         updateTruck();
         updateEnergy(delta);
         updateStocker(delta);
@@ -373,9 +484,16 @@ public class Shop {
         phase = Phase.SUMMARY;
     }
 
-    private void startNextNight() {
+    /** How many real seconds a game hour lasts: longer in the story, so there is time between the scenes. */
+    private float secondsPerHour() {
+        return story != null ? Story.SECONDS_PER_HOUR : SECONDS_PER_HOUR;
+    }
+
+    public void startNextNight() {
         night++;
         clock = 0;
+        unloadedTonight = 0;
+        frozen = 0;
         served = lost = earned = 0;
         spawnTimer = 2f;
         floaters.clear();
@@ -385,20 +503,39 @@ public class Shop {
         cargo.addAll(order);
         order.clear();
         truckHere = false;
+        //полки, заказанные по телефону, владелец поставил днём; перед сменой герой найдёт записку
+        deliveredShelves.clear();
+        for (Product product : orderedShelves) {
+            placeShelf(product);
+            deliveredShelves.add(product);
+        }
+        orderedShelves.clear();
+        player.setMop(false);               // швабра снова стоит в ведре
         player.restoreEnergy();             // за день герой выспался
         spills.clear();                     // днём прибралась дневная смена
         metTonight.clear();
         resetStocker();
         enter(mainRoom, CASHIER_COL, ty(CASHIER_ROW));
-        phase = Phase.SHIFT;
+        phase = story != null ? Phase.TITLE : Phase.SHIFT;      // в сюжете каждая ночь начинается с заставки: дата, акт
         saveGame();                         // автосохранение: в начале каждой ночи
+        beginStoryNight();
+    }
+
+    /** In the story: what happens tonight, and how much the cashier can sleep with the lies he keeps. */
+    public void beginStoryNight() {
+        if (story == null) return;
+        story.beginNight(night);
+        applyAssortment();
+        player.setEnergyCap(story.state().energyCap());
+        player.restoreEnergy();
     }
 
     // ---------------------------------------------------------------- energy and coffee
 
     /** The cashier gets tired as the night goes on; when sleepy, they mumble now and then. */
     private void updateEnergy(float delta) {
-        player.tire(delta);
+        // бодрость кончается за 3 игровых часа: в сюжете час длиннее, значит и тратится она медленнее
+        player.tire(delta, SECONDS_PER_HOUR / secondsPerHour());
         if (!player.isSleepy()) {
             yawnTimer = 0;
             return;
@@ -413,7 +550,7 @@ public class Shop {
     /** Facing the coffee machine: a cup costs money and wakes the cashier up completely. */
     private void useCoffee(boolean use) {
         int energy = Math.round(player.energyShare() * 100);
-        if (player.getEnergy() >= Player.MAX_ENERGY) {
+        if (player.getEnergy() >= player.getEnergyCap()) {
             prompt = Lang.t("coffee.awake");
             return;
         }
@@ -431,11 +568,13 @@ public class Shop {
 
     // ---------------------------------------------------------------- the night truck
 
-    /** The truck comes at 02:00 if something was ordered, and drives away after half an hour, unloaded or not. */
+    /** The truck comes at 02:00 if something was ordered, and drives away two hours later, unloaded or not. */
     private void updateTruck() {
         if (!truckHere && !cargo.isEmpty() && clock >= TRUCK_ARRIVES && clock < TRUCK_ARRIVES + TRUCK_WAIT) {
             truckHere = true;
-            say(player, Lang.t("truck.here"), GOOD);
+            // в сюжете ночи 1–7 служебная дверь заперта: герой сам объясняет, почему машина у входа
+            if (truckAtFront()) say(player, "Машина у входа. Сзади не открываю.", GOOD);
+            else say(player, Lang.t("truck.here"), GOOD);
             sounds.play(Sounds.Sfx.TRUCK);
         }
         if (truckHere && clock >= TRUCK_ARRIVES + TRUCK_WAIT) {
@@ -446,8 +585,18 @@ public class Shop {
         }
     }
 
-    /** Facing the gate: takes the next box out of the truck. */
+    /** Facing the gate: takes the next box out of the truck. In the story, without a truck there, it is the back door. */
     private void useDock(boolean use) {
+        if (story != null && !truckAtGate()) {
+            prompt = story.gatePrompt();
+            if (use) story.openGate();
+            return;
+        }
+        unload(use);
+    }
+
+    /** Takes the next box out of the truck, wherever it stands (at the gate, or at the front door in the story). */
+    private void unload(boolean use) {
         if (!truckHere) {
             if (!cargo.isEmpty() && clock < TRUCK_ARRIVES) prompt = Lang.t("truck.coming", cargo.size);
             else prompt = Lang.t("truck.none");
@@ -457,14 +606,35 @@ public class Shop {
             prompt = Lang.t("truck.handsFull");
             return;
         }
+        if (player.hasMop()) {
+            prompt = "Руки заняты шваброй — поставьте её в ведро";
+            return;
+        }
         prompt = Lang.t("truck.unload", cargo.first().getTitle(), cargo.size);
         if (!use) return;
         player.takeBox(cargo.removeIndex(0));
         sounds.play(Sounds.Sfx.BOX);
+        unloadedTonight++;
         if (cargo.isEmpty()) {
             truckHere = false;              // всё разгрузили — машина уезжает довольная
             say(player, Lang.t("truck.done"), GOOD);
         }
+        if (story != null) story.boxUnloaded(unloadedTonight);
+    }
+
+    /** In the first nights of the story the boxes are taken at the front door: is the cashier facing it? */
+    private boolean facingFrontDoor() {
+        if (current != mainRoom) return false;
+        float x = player.getX(), y = player.getY() + 3;
+        if (player.getDir() != Walker.DOWN) return false;
+        return mainRoom.tile(MathUtils.floor(x / T), MathUtils.floor((y - 10) / T)) == 'D';
+    }
+
+    /** Makes sure the truck brings at least this many boxes tonight (night 8 of the story: the driver comes anyway). */
+    public void ensureCargo(int boxes) {
+        Array<Product> vegetables = new Array<>();
+        for (Product p : Product.values()) if (!p.isChilled() && stocked(p)) vegetables.add(p);
+        while (cargo.size < boxes) cargo.add(vegetables.random());
     }
 
     /**
@@ -514,6 +684,22 @@ public class Shop {
     // ---------------------------------------------------------------- the cashier
 
     private void updatePlayer(float delta) {
+        // герой замер (в сюжете: колокольчик в 02:17) — стоит на месте, пока не пройдёт время
+        if (frozen > 0) {
+            frozen -= delta;
+            player.setMoving(false);
+            player.animate(delta);
+            prompt = "";
+            return;
+        }
+        // в начале смены к кассе идёт владелец: герой стоит за кассой, пока они не поговорят
+        if (story != null && story.waitingForOwner()) {
+            player.setMoving(false);
+            player.setDir(Walker.UP);
+            player.animate(delta);
+            prompt = "Виктор Палыч идёт к кассе. Подождите его.";
+            return;
+        }
 
         // куда идти — с клавиатуры или с экранного джойстика, Controls уже поправил диагональ
         float vx = controls.moveX(), vy = controls.moveY();
@@ -573,10 +759,17 @@ public class Shop {
         return current.fixtureAt(MathUtils.floor(x / T), MathUtils.floor(y / T));
     }
 
-    // берем вещи в руки
+    // смотрим что перед нами и выполняем действия
     private void interact(boolean use) {
         prompt = "";
         Fixture f = facedFixture();
+
+        // сюжет, ночи 1-7: машина стоит у входа, коробки берут у входной двери
+        if (f == null && story != null && story.frontDelivery() && facingFrontDoor()) {
+            unload(use);
+            return;
+        }
+
         if (f == null) return;
         switch (f.getKind()) {
             case RACK: useRack(f, use); break;
@@ -584,7 +777,124 @@ public class Shop {
             case COFFEE: useCoffee(use); break;
             case SHELF: useShelf(f, use); break;
             case COUNTER: useCounter(f, use); break;
+            case MOP: useMop(use); break;
+            case PHONE: usePhone(use); break;
             default: break;
+        }
+    }
+
+    /** The bucket with the mop: take the mop with empty hands, or put it back. */
+    private void useMop(boolean use) {
+        if (player.hasMop()) {
+            prompt = "[E] Поставить швабру в ведро";
+            if (use) player.setMop(false);
+        } else if (player.getCarrying() != null) {
+            prompt = "Швабра. Сначала освободите руки";
+        } else {
+            prompt = "[E] Взять швабру";
+            if (use) {
+                player.setMop(true);
+                say(player, "Швабра в руках. [E] у лужи — вытереть", INFO);
+            }
+        }
+    }
+
+    /** The phone in the warehouse: a call to the owner (more shelves are ordered this way). */
+    private void usePhone(boolean use) {
+        if (story == null) {
+            prompt = "Телефон";
+            return;
+        }
+        prompt = "[E] Позвонить Виктору Палычу";
+        if (use) story.callOwner();
+    }
+
+    // ---------------------------------------------------------------- shelves ordered by phone
+
+    /** What one more shelf costs (the price is set in Upgrade). */
+    public int shelfPrice() {
+        return shelfPrice.getPrice();
+    }
+
+    /** One more shelf of this product can be ordered: it is sold here, and its row still has room. */
+    public boolean canOrderShelf(Product product) {
+        if (product.isChilled() || !stocked(product)) return false;
+        int ordered = 0;
+        for (Product p : orderedShelves) if (p == product) ordered++;
+        return shelfCount(product) - 1 + ordered < mainRoom.extraShelfSlots(product).length;
+    }
+
+    /** Orders a shelf for tomorrow and pays for it now; false if there isn't enough money. */
+    public boolean orderShelf(Product product) {
+        if (!canOrderShelf(product) || !spend(shelfPrice())) return false;
+        orderedShelves.add(product);
+        sounds.play(Sounds.Sfx.BUY);
+        return true;
+    }
+
+    /** The shelves the owner put up today, for the note at the start of the night (empty when there is no note). */
+    public Array<Product> getDeliveredShelves() {
+        return deliveredShelves;
+    }
+
+    // ---------------------------------------------------------------- the owner
+
+    /** The owner appears right in front of the register and starts talking at once. */
+    public Customer spawnOwner(TextureRegion[][] look, String name, Scene scene) {
+        int[] slot = QUEUE[0];
+        Customer c = new Customer(look, mainRoom, tileX(slot[0]), tileY(ty(slot[1])));
+        c.setStory(name, scene, 0);
+        c.setState(Customer.State.QUEUED);
+        c.setDir(QUEUE_FACING);
+        customers.add(c);
+        enter(mainRoom, CASHIER_COL, ty(CASHIER_ROW));      // герой за кассой, лицом к нему
+        player.setDir(Walker.UP);
+        player.setMoving(false);
+        sounds.play(Sounds.Sfx.TALK);
+        story.talk(c);
+        return c;
+    }
+
+    /**
+     * The owner walks to a tile (in any room) and waits there. Once the cashier comes up to him, {@code reached} runs
+     * (it plays his next words). Until {@link #endTour()} the shift doesn't start.
+     */
+    public void guide(Customer owner, Room room, int tx, int ty, Runnable reached) {
+        guide = owner;
+        guideRoom = room;
+        guideTx = tx;
+        guideTy = ty;
+        guideReached = reached;
+        owner.setState(Customer.State.GUIDING);
+        route(owner, room, tx, ty);
+    }
+
+    /** The tour is over: when the owner's last words are read, he goes home and the shift begins. */
+    public void endTour() {
+        guide = null;
+        guideReached = null;
+    }
+
+    /** While the owner shows the shop: the cashier walks after him; the clock stands still. */
+    private void updateTour(float delta) {
+        updatePlayer(delta);
+        updateCustomer(guide, delta);
+        if (guideReached == null) return;
+        boolean there = guide.getRoom() == guideRoom && MathUtils.floor(guide.getX() / T) == guideTx
+            && MathUtils.floor(guide.getY() / T) == guideTy && !guide.isMoving();
+        boolean near = current == guide.getRoom() && Math.abs(player.getX() - guide.getX()) <= 2.5f * T
+            && Math.abs(player.getY() - guide.getY()) <= 2.5f * T;
+        if (there && near) {
+            Runnable reached = guideReached;
+            guideReached = null;
+            guide.face(player.getX() - guide.getX(), player.getY() - guide.getY());
+            player.face(guide.getX() - player.getX(), guide.getY() - player.getY());
+            player.setMoving(false);
+            prompt = "";
+            sounds.play(Sounds.Sfx.TALK);
+            reached.run();
+        } else if (prompt.isEmpty()) {
+            prompt = "Идите за Виктором Палычем";
         }
     }
 
@@ -605,6 +915,10 @@ public class Shop {
     private void useRack(Fixture rack, boolean use) {
         Product product = rack.getProduct();
         String label = Lang.t("rack.label", product.getTitle(), rack.getStock(), Fixture.RACK_CAPACITY);
+        if (player.hasMop()) {
+            prompt = label + " — руки заняты шваброй";
+            return;
+        }
         if (player.getCarrying() == null) {
             if (rack.getStock() == 0) {
                 prompt = Lang.t("rack.empty", label);
@@ -657,7 +971,27 @@ public class Shop {
         }
         Customer c = queue.isEmpty() ? null : queue.first();
         if (c == null || c.getState() != Customer.State.QUEUED) {
+            // в сюжете под прилавком лежат визитка, телефон и шкафчик с вещами героя
+            String hub = story != null ? story.hubPrompt() : null;
+            if (hub != null) {
+                prompt = hub;
+                if (use) story.openHub();
+                return;
+            }
             prompt = Lang.t("counter.nobody");
+            return;
+        }
+        // человек из сюжета: вместо оплаты начинается его сцена
+        if (c.getScene() != null) {
+            prompt = Lang.t("counter.talk", c.getStoryName());
+            if (use) {
+                player.setDir(Walker.UP);
+                player.setMoving(false);
+                c.setDir(Walker.DOWN);
+                prompt = "";
+                sounds.play(Sounds.Sfx.TALK);
+                story.talk(c);
+            }
             return;
         }
         // особый гость не просто платит — с ним надо поговорить
@@ -927,11 +1261,17 @@ public class Shop {
             Spill s = spills.get(i);
             if (s.room != current) continue;
             if ((s.tx == feetX && s.ty == feetY) || (s.tx == frontX && s.ty == frontY)) {
+                // вытереть можно только шваброй — она стоит в ведре в подсобке
+                if (!player.hasMop()) {
+                    prompt = "Лужа. Нужна швабра — она в подсобке";
+                    return true;
+                }
                 prompt = Lang.t("spill.prompt");
                 if (use) {
                     spills.removeIndex(i);
                     say(player, Lang.t("spill.clean"), GOOD);
                     sounds.play(Sounds.Sfx.CLEAN);
+                    if (s.story && story != null) story.storySpillCleaned();
                 }
                 return true;
             }
@@ -942,7 +1282,8 @@ public class Shop {
     // ---------------------------------------------------------------- customers
 
     private void spawnCustomer() {
-        Visitor visitor = MathUtils.randomBoolean(VISITOR_CHANCE) ? pickVisitor() : null;
+        // в сюжете постоянные гости приходят по расписанию, а не случайно
+        Visitor visitor = story == null && MathUtils.randomBoolean(VISITOR_CHANCE) ? pickVisitor() : null;
         if (visitor != null) {
             spawnVisitor(visitor);
             return;
@@ -954,7 +1295,6 @@ public class Shop {
         shoppingList.truncate(MathUtils.random(1, 3));
         c.addWishes(shoppingList);
         customers.add(c);
-        sounds.play(Sounds.Sfx.BELL);
         nextStep(c);
     }
 
@@ -984,8 +1324,75 @@ public class Shop {
         c.addWishes(shoppingList);
         customers.add(c);
         metTonight.add(visitor);
-        sounds.play(Sounds.Sfx.BELL);
         nextStep(c);
+    }
+
+    // ---------------------------------------------------------------- what the story asks the shop to do
+
+    /** A regular (Hobbs, Rita, Sam) comes in with their ordinary talk from the normal game. */
+    public void spawnRegular(Visitor visitor) {
+        if (visitor.getWants() != null && !onSale(visitor.getWants())) return;
+        spawnVisitor(visitor);
+    }
+
+    /**
+     * A person of the story walks in. They take {@code wish} if it is on sale (Hobbs and his pumpkin) and come
+     * to the register; there their scene starts. They never lose patience.
+     */
+    public Customer spawnStoryGuest(TextureRegion[][] look, String name, Scene scene, int pay, Product wish) {
+        Customer c = new Customer(look, mainRoom, tileX(DOOR_COL), tileY(ty(DOOR_ROW)));
+        c.setStory(name, scene, pay);
+        Array<Product> shoppingList = new Array<>();
+        if (wish != null && onSale(wish)) shoppingList.add(wish);
+        c.addWishes(shoppingList);
+        customers.add(c);
+        nextStep(c);
+        return c;
+    }
+
+    /** The scene with a story guest is over: they pay for what they took and leave. */
+    public void guestDone(Customer c, int pay) {
+        if (!customers.contains(c, true)) return;
+        if (c == guide) return;                         // владелец ещё не всё показал — не уходит
+        ringUp(c, pay);
+    }
+
+    /** The puddle on the warehouse floor on night 6 of the story: behind it is the old video recorder. */
+    public void addStorySpill() {
+        spills.add(new Spill(warehouse, 13, ty(5), true));
+    }
+
+    /** The bell over the door rings. */
+    public void ringBell() {
+        sounds.play(Sounds.Sfx.BELL);
+    }
+
+    /** The cashier freezes for a moment and can't move. */
+    public void freezePlayer(float seconds) {
+        frozen = seconds;
+    }
+
+    /** Words over the cashier's head. */
+    public void sayHero(String text) {
+        say(player, text, INFO);
+    }
+
+    public void addMoney(int amount) {
+        money += amount;
+        say(player, Lang.t("money.plus", amount), GOOD);
+        sounds.play(Sounds.Sfx.REGISTER);
+    }
+
+    /** Pays from the till; false if there isn't enough. */
+    public boolean spend(int amount) {
+        if (money < amount) return false;
+        money -= amount;
+        return true;
+    }
+
+    /** The story has reached its end: the game goes back to the main menu. */
+    public void finishStory() {
+        phase = Phase.FINISHED;
     }
 
     private TextureRegion[][] framesFor(Visitor visitor) {
@@ -1022,8 +1429,16 @@ public class Shop {
                     c.setState(Customer.State.QUEUED);
                     c.setDir(QUEUE_FACING);
                 }
-                // беспорядок раздражает: каждое пятно на полу — очередь злится на четверть быстрее
-                if (c.losePatience(delta * (1 + SPILL_IMPATIENCE * spills.size))) {
+                // владелец не ждёт, пока кассир подойдёт: дошёл до кассы — сам начинает разговор
+                if (c.isAutoTalk() && c.getState() == Customer.State.QUEUED && queue.size > 0 && queue.first() == c
+                        && story != null && !story.isBusy()) {
+                    c.setAutoTalk(false);
+                    sounds.play(Sounds.Sfx.TALK);
+                    story.talk(c);
+                }
+                // беспорядок раздражает: каждое пятно на полу — очередь злится на четверть быстрее.
+                // гости (Хоббс, Рита, Сэм, кот) не уходят: они ждут, пока кассир подойдёт
+                if (!c.isGuest() && c.losePatience(delta * (1 + SPILL_IMPATIENCE * spills.size))) {
                     lost++;
                     say(c, Lang.t("customer.tooSlow"), BAD);
                     queue.removeValue(c, true);
@@ -1059,7 +1474,7 @@ public class Shop {
             c.setTargetShelf(shelf);
             route(c, room, shelf.getAccessX(), shelf.getAccessY());
             c.setState(Customer.State.TO_SHELF);
-        } else if (c.basketSize() == 0 && c.getVisitor() == null) {
+        } else if (c.basketSize() == 0 && !c.isGuest()) {
             lost++;
             say(c, Lang.t("customer.sad"), BAD);
             leave(c);
@@ -1273,6 +1688,7 @@ public class Shop {
         save.putString("mainStock", stocks(mainRoom, Fixture.Kind.SHELF));
         save.putString("coldStock", stocks(coldRoom, Fixture.Kind.SHELF));
         save.putString("racks", stocks(warehouse, Fixture.Kind.RACK));
+        if (story != null) story.save(save);
         save.flush();
     }
 
@@ -1289,6 +1705,7 @@ public class Shop {
         setStocks(warehouse, Fixture.Kind.RACK, save.getString("racks", ""));
         cargo.clear();
         cargo.addAll(products(save.getString("cargo", "")));
+        if (story != null) story.load(save);
     }
 
     /** Whether there is a saved game to continue. */

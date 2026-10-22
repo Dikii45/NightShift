@@ -1,5 +1,6 @@
 package com.nightshift.game.people;
 
+import com.nightshift.game.story.Scene;
 import com.nightshift.game.world.Fixture;
 import com.nightshift.game.world.Product;
 import com.nightshift.game.world.Room;
@@ -10,7 +11,8 @@ import com.badlogic.gdx.utils.Array;
 
 /** A shopper: walks to the shelves on their list, queues at the counter, pays and leaves. */
 public class Customer extends Walker {
-    public enum State { TO_SHELF, PICKING, TO_QUEUE, QUEUED, LEAVING }
+    // GUIDING — владелец в первую ночь водит героя по магазину: идёт куда надо и ждёт там героя
+    public enum State { TO_SHELF, PICKING, TO_QUEUE, QUEUED, LEAVING, GUIDING }
 
     public static final float SPEED = 40f, PICK_TIME = 0.8f, PATIENCE = 30f;
 
@@ -21,6 +23,12 @@ public class Customer extends Walker {
     private float timer, patience = PATIENCE, maxPatience = PATIENCE;
     /** Who this is if it is a special guest with a dialogue, or null for an ordinary shopper. */
     private Visitor visitor;
+    // человек из сюжета: его сцена, как его называть и сколько он платит
+    private Scene scene;
+    private String storyName;
+    private int storyPay;
+    /** Starts the talk on their own as soon as they reach the register (the owner), instead of waiting for E. */
+    private boolean autoTalk;
     private boolean done;
     private final Array<Vector2> path = new Array<>();
     /** The shelf the customer chose for the current wish; picked once so it doesn't change on the way. */
@@ -102,10 +110,48 @@ public class Customer extends Walker {
         return visitor;
     }
 
-    /** Makes this customer a special guest, who waits as long as the guest's temper allows. */
+    /** Makes this customer a special guest. Guests never run out of patience: they wait until the cashier comes. */
     public void setVisitor(Visitor visitor) {
         this.visitor = visitor;
-        maxPatience = patience = visitor.getPatience();
+    }
+
+    /** The story scene played when the cashier serves this customer, or null for anyone else. */
+    public Scene getScene() {
+        return scene;
+    }
+
+    /** Makes this customer a person of the story: at the register, instead of paying, they start a scene. */
+    public void setStory(String name, Scene scene, int pay) {
+        this.storyName = name;
+        this.scene = scene;
+        this.storyPay = pay;
+    }
+
+    /** Who this is, as the prompt at the register calls them ("Artyom", "A man in a coat"...). */
+    public String getStoryName() {
+        return storyName;
+    }
+
+    /** What a story guest pays for what they take (coffee, water...); the scene may change it. */
+    public int getStoryPay() {
+        return storyPay;
+    }
+
+    public void setStoryPay(int pay) {
+        storyPay = pay;
+    }
+
+    public boolean isAutoTalk() {
+        return autoTalk;
+    }
+
+    public void setAutoTalk(boolean autoTalk) {
+        this.autoTalk = autoTalk;
+    }
+
+    /** Special guests and people of the story don't run out of patience and always come to the register. */
+    public boolean isGuest() {
+        return visitor != null || scene != null;
     }
 
     /** True once the customer has walked out of the door. */

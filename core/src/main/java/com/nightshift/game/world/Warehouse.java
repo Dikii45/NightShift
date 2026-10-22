@@ -37,14 +37,15 @@ public class Warehouse extends Room {
     public static final int DOOR_COL = 18, DOOR_ROW = 14;
     //ворота в правой стене: колонка 20, ряды 6-8. Машина стоит за ними, на улице
     static final int GATE_COL = 20, GATE_ROW = 6, GATE_HEIGHT = 3;
+    //телефон у верхней стены, слева; подходишь к нему снизу
+    static final int PHONE_COL = 3, PHONE_ROW = 3;
 
     /*
      * Планировка (ряды сверху вниз):
      *
      *         0         1         2
      *         012345678901234567890123
-     *  ряд 2  #...+...............#ooo   + — вывеска «улучшения»
-     *  ряд 3  #.уууууп..МММ.ППП...#ooo   у — улучшалки полок зала, п — нанять помощника; стеллажи: морковь, помидоры
+     *  ряд 3  #..Т...п..МММ.ППП...#ooo   Т — телефон (звонить владельцу), п — нанять помощника; стеллажи: морковь, помидоры
      *  ряд 5  #.........ККК.ТТТ...#ooo   капуста, тыква
      *  ряд 6-8#...................Вooo   В — ворота, за ними машина
      *  ряд 9  #.........ЯЯЯ.МОЛ...#ooo   яблоки, молоко
@@ -52,7 +53,7 @@ public class Warehouse extends Room {
      *  ряд 12 #Дквадратики........#ooo   Д — табличка доставки; заказ коробок на завтра, по одному на товар
      *         ##################WW#ooo
      *
-     * Стеллажи стоят близко к воротам: на разгрузку машины всего 30 игровых минут.
+     * Стеллажи стоят близко к воротам: на разгрузку машины 2 игровых часа.
      */
 
     private final Fixture dock;
@@ -74,13 +75,9 @@ public class Warehouse extends Room {
         dock = new Fixture(Fixture.Kind.DOCK, GATE_COL, ty(GATE_ROW + GATE_HEIGHT - 1), 1, GATE_HEIGHT, null, art.gateClosed);
         add(dock);
 
-        //улучшалки полок торгового зала: в верхнем левом углу, под вывеской «улучшения». Сама полка появится в зале
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.CARROT, 2, ty(3)));
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.TOMATO, 3, ty(3)));
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.CABBAGE, 4, ty(3)));
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.PUMPKIN, 5, ty(3)));
-        add(new Upgrade(Upgrade.Kind.SHELF, Product.APPLE, 6, ty(3)));
-        decal(art.upgradeSign, 4 * T + 8 - 13, ty(2) * T + 6);     // вывеска ровно над серединой ряда квадратиков
+        //телефон: на месте бывших улучшалок полок. Новые полки теперь не покупаются здесь, а заказываются у владельца
+        //по телефону — и он привозит их к следующей ночи
+        add(new Fixture(Fixture.Kind.PHONE, PHONE_COL, ty(PHONE_ROW), 1, 1, null, art.phone));
         //нанять грузчика: он сам носит коробки со стеллажей на пустые полки
         add(new Upgrade(Upgrade.Kind.HELPER, null, 7, ty(3)));
 
