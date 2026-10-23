@@ -26,6 +26,10 @@
 При каждом пуше GitHub (`.github/workflows/build.yml`) сам гоняет тесты, собирает версию для Windows и веб-версию.
 Архив для Яндекс Игр после каждой сборки лежит на GitHub: Actions → сборка → Artifacts → `NightShift-yandex`.
 
+Для друзей-тестеров та же веб-версия сама выкладывается на itch.io (страница-черновик, видна только по секретной ссылке),
+если в репозитории (Settings → Secrets and variables → Actions) есть секрет `BUTLER_API_KEY` (ключ с itch.io/user/settings/api-keys)
+и переменная `ITCH_GAME` (например `dikii45/nightshift`).
+
 ## Документы
 
 - `docs/STORY_MAP.html` — схема сюжета: ночи, выборы, концовки.
