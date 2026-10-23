@@ -4,6 +4,7 @@ import com.nightshift.game.Shop;
 import com.nightshift.game.people.Customer;
 import com.nightshift.game.people.Visitor;
 import com.nightshift.game.res.Art;
+import com.nightshift.game.res.Lang;
 import com.nightshift.game.world.Product;
 import com.nightshift.game.world.Room;
 
@@ -230,8 +231,8 @@ class Nights {
     private Scene tourPhone() {
         return Scene.talk("owner1_phone")
             .say(VIKTOR, "— Телефон. Подходишь, [E] — и ты звонишь мне. Номер там один, не перепутаешь.")
-            .say(VIKTOR, "— Полок мало станет — звони. Привезу к следующей ночи и сам поставлю, тебе только разложить. Полка — $"
-                + shop().shelfPrice() + ", из кассы.")
+            .say(VIKTOR, Lang.story("— Полок мало станет — звони. Привезу к следующей ночи и сам поставлю, тебе только разложить. Полка — ${0}, из кассы.",
+                shop().shelfPrice()))
             .say(VIKTOR, "— Народу пока мало. Потом, глядишь, разойдётся — перестанешь успевать, тоже звони. Пришлю помощника, будет коробки таскать.")
             .say(VIKTOR, "— А просто так не звони. Я ночью сплю.")
             .say(VIKTOR, "— Всё, я домой. Будет что — звони.")
@@ -249,10 +250,10 @@ class Nights {
         for (Product product : Product.values()) {
             if (product.isChilled()) continue;                      // холодные товары стоят в холодильниках, не на полках
             call.choiceIf(st -> shop().canOrderShelf(product),
-                "«Нужна ещё полка: " + product.getTitle().toLowerCase() + "» ($" + shop().shelfPrice() + ")", "shelf_" + product.name());
+                Lang.story("«Нужна ещё полка: {0}» (${1})", product.getTitle().toLowerCase(), shop().shelfPrice()), "shelf_" + product.name());
         }
         call.choiceIf(st -> shop().canHireHelper(),
-            "«Не успеваю. Нужен помощник» ($" + shop().helperPrice() + ", потом $" + shop().helperWage() + " за ночь)", "helper");
+            Lang.story("«Не успеваю. Нужен помощник» (${0}, потом ${1} за ночь)", shop().helperPrice(), shop().helperWage()), "helper");
         call.choice("«Ничего. Проверял, работает ли»", "nothing");
         for (Product product : Product.values()) {
             if (product.isChilled()) continue;
@@ -262,8 +263,8 @@ class Nights {
             .node("ok").say(VIKTOR, "— Понял. Завтра привезу и поставлю. Ты только товар разложи.")
             .node("helper").go(st -> shop().hireHelper() ? "helper_ok" : "broke")
             .node("helper_ok").say(VIKTOR, "— Ладно. Серёгу пришлю, племянника. Он тут рядом живёт — через пять минут будет на складе.")
-                .say(VIKTOR, "— Сам носит коробки со склада на пустые полки. В конце смены платишь ему $" + shop().helperWage()
-                    + " из кассы. Не обижай парня.")
+                .say(VIKTOR, Lang.story("— Сам носит коробки со склада на пустые полки. В конце смены платишь ему ${0} из кассы. Не обижай парня.",
+                    shop().helperWage()))
             .node("broke").say(VIKTOR, "— А в кассе на это есть? Наберётся — звони.")
             // пустые звонки: с каждым разом Виктор Палыч злится сильнее (счётчик сбрасывается каждую ночь)
             .node("nothing").go(st -> "prank" + Math.min(++emptyCalls, 7))
@@ -674,7 +675,7 @@ class Nights {
                     break;
                 }
             }
-            scene.text(artem() + " берёт кофе без сахара.");
+            scene.text(Lang.story("{0} берёт кофе без сахара.", Lang.story(artem())));
             if (line != null) scene.say(artem(), line);
             else scene.text("Сегодня он молчит.");
         }
@@ -989,7 +990,7 @@ class Nights {
 
     private Scene n6Artem() {
         Scene scene = Scene.talk("n6_artem")
-            .text(artem() + " берёт кофе. Сегодня он не уходит сразу.")
+            .text(Lang.story("{0} берёт кофе. Сегодня он не уходит сразу.", Lang.story(artem())))
             .does(flag("ARTEM_NAMED"))
             .say("Артём", "— Мама думает, Миша уехал. В командировку. Я не смог ей сказать.")
             .say("Артём", "— В ту ночь он мне звонил. В два с чем-то. Я видел, что он звонит, — и не взял. Устал. Думал, утром перезвоню.")
@@ -1225,7 +1226,7 @@ class Nights {
     }
 
     private Scene n9Artem() {
-        Scene scene = Scene.talk("n9_artem").text(artem() + " берёт кофе без сахара.");
+        Scene scene = Scene.talk("n9_artem").text(Lang.story("{0} берёт кофе без сахара.", Lang.story(artem())));
         if (s.has("LETTER_READ_BY_ARTEM")) {
             scene.say("Артём", "— Брат пишет про человека, который испугался. Кто-то с «Севера». Я найду его.")
                 .choiceIf(st -> st.where(DRIVE) == Where.POCKET, "«Артём… подожди».", "early", null)
@@ -1274,7 +1275,7 @@ class Nights {
     }
 
     private Scene n10Artem() {
-        Scene scene = Scene.talk("n10_artem").text(artem() + " берёт кофе без сахара.");
+        Scene scene = Scene.talk("n10_artem").text(Lang.story("{0} берёт кофе без сахара.", Lang.story(artem())));
         if (s.where(LETTER) == Where.DESTROYED && s.has("ALICE_GAVE_LETTER")) {
             scene.say("Артём", "— Алиса говорит, она отдавала тебе письмо. Для меня. Где оно?")
                     .choice("«Я его выбросил».", "threw", all(add(ARTEM_TRUST, -3), add(CONSCIENCE, 1)))

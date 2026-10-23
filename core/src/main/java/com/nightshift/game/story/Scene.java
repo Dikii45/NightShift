@@ -2,6 +2,7 @@ package com.nightshift.game.story;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.nightshift.game.res.Lang;
 
 /**
  * One scene of the story: lines that follow each other, and choices that lead to different lines.
@@ -53,7 +54,7 @@ public final class Scene {
         }
 
         public String getText() {
-            return text;
+            return Lang.story(text);          // написано по-русски — показываем на языке игрока
         }
 
         boolean isOpen(StoryState s) {
@@ -85,11 +86,11 @@ public final class Scene {
         }
 
         public String getSpeaker() {
-            return speaker;
+            return Lang.story(speaker);
         }
 
         public String getText() {
-            return text;
+            return Lang.story(text);          // написано по-русски — показываем на языке игрока
         }
 
         Array<Choice> getChoices() {

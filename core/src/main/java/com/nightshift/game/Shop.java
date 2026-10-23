@@ -740,11 +740,15 @@ public class Shop {
         else if (hour < 5) delay = MathUtils.random(9f, 13f);
         else delay = MathUtils.random(4f, 7f);
         // первая ночь — людей мало (паузы в 3 раза длиннее), каждая следующая — паузы короче на 0.17, пока не дойдут до 0.9
-        return delay * Math.max(0.9f, 3f - 0.17f * (night - 1));
+        float slow = Math.max(0.9f, 3f - 0.17f * (night - 1));
+        // со второй ночи паузы не длиннее 2.4: во вторую ночь людей заметно больше, чем в первую (было 2.83)
+        if (night >= 2) slow = Math.min(slow, 2.4f);
+        return delay * slow;
     }
 
-    /** How many shoppers can be in the shop at once: 2 on the first night, one more every two nights, at most 6. */
+    /** How many shoppers can be in the shop at once: 2 on the first night, 3 from the second, then more, at most 6. */
     private int maxCustomers() {
+        if (night == 2) return 3;                       // во вторую ночь — трое сразу, как в третью
         return Math.min(MAX_CUSTOMERS, 2 + (night - 1) / 2);
     }
 
@@ -1029,7 +1033,7 @@ public class Shop {
         Product product = rack.getProduct();
         String label = Lang.t("rack.label", product.getTitle(), rack.getStock(), Fixture.RACK_CAPACITY);
         if (player.hasMop()) {
-            prompt = label + " — руки заняты шваброй";
+            prompt = Lang.story("{0} — руки заняты шваброй", label);
             return;
         }
         if (player.getCarrying() == null) {
@@ -1090,7 +1094,7 @@ public class Shop {
         }
         // человек из сюжета: вместо оплаты начинается его сцена
         if (c.getScene() != null) {
-            prompt = Lang.t("counter.talk", c.getStoryName());
+            prompt = Lang.t("counter.talk", Lang.story(c.getStoryName()));
             if (use) {
                 player.setDir(Walker.UP);
                 player.setMoving(false);

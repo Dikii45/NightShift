@@ -1,0 +1,2730 @@
+# The story in Turkish. Each Russian line from the code (story/Nights.java, Endings.java...) is followed by its translation.
+# If a Russian line in the code changes, change it here too, or the game shows it in Russian. Tests check this (StoryLanguageTest).
+
+Коробки у входа: {0}
+Girişteki koliler: {0}
+
+В руках: швабра
+Elinde: paspas
+
+Смена окончена. Магазин закрыт
+Vardiya bitti. Dükkân kapalı
+
+Можно вытереть лужи, разложить товар и заказать на завтра
+Yerleri silebilir, rafları doldurabilir ve yarın için sipariş verebilirsin
+
+Закончить смену
+Vardiyayı bitir
+
+[Enter] Закончить смену
+[Enter] Vardiyayı bitir
+
+Привет!
+Selam!
+
+Привёз полки, поставил в зал:
+Raf getirdim, salona koydum:
+
+Товар на них разложи сам.
+Malları sen dizersin.
+
+Удачной смены!
+İyi vardiyalar!
+
+Если что — звони.
+Bir şey olursa ara.
+
+В. П.
+V. P.
+
+Смена окончена. Можно прибраться
+Vardiya bitti. Biraz toparlanabilirsin
+
+Гена выгрузил коробки у входа и уехал
+Gena kolileri girişe bırakıp gitti
+
+Служебная дверь. Руки заняты
+Arka kapı. Ellerin dolu
+
+Руки заняты шваброй — поставьте её в ведро
+Ellerin paspasla meşgul - onu kovaya geri koy
+
+Виктор Палыч идёт к кассе. Подождите его.
+Viktor Paliç kasaya geliyor. Onu bekle.
+
+Шкафчик. Сменная футболка, зонт. Больше ничего
+Dolabın. Yedek tişört, şemsiye. Başka bir şey yok
+
+[E] Поставить швабру в ведро
+[E] Paspası kovaya koy
+
+Швабра. Сначала освободите руки
+Paspas. Önce ellerini boşalt
+
+[E] Взять швабру
+[E] Paspası al
+
+Швабра в руках. [E] у лужи — вытереть
+Paspas elinde. Su birikintisinde [E] - sil
+
+Телефон
+Telefon
+
+[E] Позвонить Виктору Палычу
+[E] Viktor Paliç'i ara
+
+Идите за Виктором Палычем
+Viktor Paliç'in peşinden git
+
+{0} — руки заняты шваброй
+{0} - ellerin paspasla meşgul
+
+Лужа. Нужна швабра — она в подсобке
+Su birikintisi. Paspas lazım - arka odada
+
+Как он хотел
+Onun İstediği Gibi
+
+Правда
+Gerçek
+
+Явка
+Teslim Olmak
+
+Половина правды
+Gerçeğin Yarısı
+
+Аноним
+Anonim
+
+Доказательства
+Kanıtlar
+
+Пустая смена
+Boş Vardiya
+
+Чужая вина
+Başkasının Suçu
+
+Тьма
+Karanlık
+
+Цена
+Bedel
+
+Бегство
+Kaçış
+
+Касса закрыта. На двери табличка: «Перерыв 15 минут».
+Kasa kapalı. Kapıda bir tabela: "15 dakika ara".
+
+Вы с Артёмом идёте по Заводской к отделению. Идёт дождь — как тогда. Вы идёте рядом и молчите.
+Artyom'la birlikte Zavodskaya Caddesi'nden karakola yürüyorsunuz. Yağmur yağıyor - tıpkı o gece gibi. Yan yana, sessizce yürüyorsunuz.
+
+У дверей отделения Артём останавливается.
+Karakolun kapısında Artyom duruyor.
+
+Артём
+Artyom
+
+— Он писал, что вдвоём вам поверят.
+— İkinize birlikte inanacaklarını yazmıştı.
+
+— Я не могу тебя простить. Не сейчас. Может, никогда.
+— Seni affedemem. Şimdi değil. Belki hiçbir zaman.
+
+— Но я не хочу, чтобы то, ради чего он пришёл к тебе, пропало.
+— Ama sana ne için geldiyse, onun kaybolmasını istemiyorum.
+
+Вы заходите вместе.
+Birlikte içeri giriyorsunuz.
+
+Магазин. Табличка «Перерыв 15 минут» висит до утра. У служебной двери пусто: кот ушёл за вами.
+Dükkân. "15 dakika ara" tabelası sabaha kadar asılı kalıyor. Arka kapının önü boş: kedi senin peşinden gitti.
+
+Он так и не смог произнести это вслух. Вместо него говорила запись.
+Bunu yüksek sesle söylemeyi hiç başaramadı. Onun yerine kayıt konuştu.
+
+«Он хотел, чтобы вы пошли вдвоём. Вы пошли. Слишком поздно — но вдвоём».
+"İkinizin birlikte gitmesini istemişti. Gittiniz. Çok geç - ama birlikte."
+
+Артём звонит в полицию. Журналы у Орлова уже есть — вы отправили их без имени. Теперь у них есть и имя.
+Artyom polisi arıyor. Kayıt defterleri zaten Orlov'da - onları isimsiz göndermiştin. Artık isim de ellerinde.
+
+Артём звонит в полицию. Орлов приезжает через двадцать минут. Вы сами кладёте флешку ему в руку.
+Artyom polisi arıyor. Orlov yirmi dakika sonra geliyor. Flaş belleği onun eline kendin veriyorsun.
+
+Потом — пустой магазин. Артём у кассы. Нетронутый стакан кофе.
+Sonra - boş bir dükkân. Kasada Artyom. Dokunulmamış bir bardak kahve.
+
+— Я хотел узнать, кто его убил. Не думал, что услышу это от тебя.
+— Onu kimin öldürdüğünü öğrenmek istiyordum. Bunu senden duyacağımı hiç düşünmezdim.
+
+— Ты дал им журналы — и оставил себе пандус. Ты всё время выбирал, какую половину правды отдать.
+— Onlara defterleri verdin, rampayı ise kendine sakladın. Hep gerçeğin hangi yarısını vereceğini seçtin.
+
+«Некоторые поступки нельзя исправить. Но правду всё ещё можно рассказать».
+"Bazı şeyler düzeltilemez. Ama gerçek hâlâ anlatılabilir."
+
+Вы так и не сказали Артёму. Через два дня Алиса сказала сама.
+Artyom'a hiç söylemedin. İki gün sonra Alisa kendisi söyledi.
+
+Утром у магазина останавливается машина Орлова.
+Sabah dükkânın önünde Orlov'un arabası duruyor.
+
+Последняя ночь. До рассвета несколько часов. Вы всё-таки набрали номер с визитки.
+Son gece. Şafağa birkaç saat var. Sonunda kartvizitteki numarayı arıyorsun.
+
+Орлов слушает признание прямо в магазине, на ящике у кассы. Белова записывает.
+Orlov itirafını dükkânda, kasanın yanındaki bir sandığın üstünde oturarak dinliyor. Belova not alıyor.
+
+Вы отдаёте флешку.
+Flaş belleği teslim ediyorsun.
+
+Следующая ночь. 02:17. Колокольчик. Артём заходит.
+Ertesi gece. 02:17. Zil. Artyom içeri giriyor.
+
+За кассой — новый кассир. Молодой парень в наушниках.
+Kasada yeni bir kasiyer var. Kulaklıklı genç bir çocuk.
+
+— Кофе. Без сахара.
+— Kahve. Şekersiz.
+
+Новый кассир
+Yeni kasiyer
+
+— Пакет нужен?
+— Poşet ister misiniz?
+
+— …Нет.
+— …Hayır.
+
+Артём стоит у кассы, смотрит на служебную дверь и уходит.
+Artyom kasada duruyor, arka kapıya bakıyor ve çıkıp gidiyor.
+
+«Он дал себе два дня. Правда не стала ждать».
+"Kendine iki gün verdi. Gerçek beklemedi."
+
+«Он сказал правду. Только не тому, кто приходил её услышать».
+"Gerçeği söyledi. Sadece onu duymaya gelen kişiye değil."
+
+Вы признаётесь. Вас задерживают.
+İtiraf ediyorsun. Gözaltına alınıyorsun.
+
+Но журналов нет. Дело об аварии на «Север-12» остаётся закрытым. По документам виноват Михаил.
+Ama defterler yok. Sever-12'deki kaza dosyası kapalı kalıyor. Kâğıt üzerinde suçlu Mihail.
+
+Алиса у здания суда. В руках у неё распечатка письма Михаила.
+Alisa adliyenin önünde. Elinde Mihail'in mektubunun bir çıktısı var.
+
+— Ты признался, что убил его. Хорошо. А то, ради чего он умер, — ты тоже убил.
+— Onu öldürdüğünü itiraf ettin. Güzel. Ama uğruna öldüğü şeyi de sen öldürdün.
+
+Из машины выходит Гаврилов. Кивает Алисе. Она не кивает в ответ.
+Bir arabadan Gavrilov iniyor. Alisa'ya başıyla selam veriyor. Alisa karşılık vermiyor.
+
+«Он рассказал, как Михаил умер. Но не дал узнать, за что Михаил жил».
+"Mihail'in nasıl öldüğünü anlattı. Ama Mihail'in ne için yaşadığının öğrenilmesine izin vermedi."
+
+Радио в магазине: «…задержан заместитель директора „Север-12“… дело о гибели слесаря Рябова пересмотрено… инженер Михаил Соколов, ранее обвинявшийся в халатности, посмертно оправдан…»
+Dükkândaki radyo: "…Sever-12'nin müdür yardımcısı gözaltına alındı… tesisatçı Ryabov'un ölümüyle ilgili dava yeniden açıldı… daha önce ihmalle suçlanan mühendis Mihail Sokolov ölümünden sonra aklandı…"
+
+02:17. Артём заходит. Впервые за много ночей он улыбается.
+02:17. Artyom içeri giriyor. Uzun gecelerden sonra ilk kez gülümsüyor.
+
+— Слышал? Кто-то прислал журналы. Мишино имя чистое.
+— Duydun mu? Biri defterleri göndermiş. Mişa'nın adı temize çıktı.
+
+— Хотел бы я знать, кто это был. Обнял бы.
+— Kim olduğunu bilmek isterdim. Ona sarılırdım.
+
+— Кофе. Без сахара. Как обычно.
+— Kahve. Şekersiz. Her zamanki gibi.
+
+Вы пробиваете кофе.
+Kahveyi kasadan geçiriyorsun.
+
+[Сказать: «Это был я»]
+["O bendim" de]
+
+[Промолчать]
+[Sessiz kal]
+
+— Это был я. Журналы. И пандус. Тоже я.
+— O bendim. Defterler. Ve rampa. O da bendim.
+
+Артём ставит стакан на прилавок.
+Artyom bardağı tezgâha bırakıyor.
+
+— Нет, спасибо.
+— Hayır, teşekkürler.
+
+«Он вернул Михаилу честное имя. Своё оставил себе».
+"Mihail'e onurlu adını geri verdi. Kendi adını kendine sakladı."
+
+чек на 02:17
+02:17 tarihli fiş
+
+кадры с камеры
+kamera görüntüleri
+
+распечатку звонка: «02:34. Сто двенадцать. Четыре секунды»
+arama kaydı: "02:34. Yüz on iki. Dört saniye"
+
+показания Риты
+Rita'nın ifadesi
+
+флешку из коробки из-под тыкв
+balkabağı kolisindeki flaş bellek
+
+письмо Михаила
+Mihail'in mektubu
+
+Орлов и Белова в магазине. Орлов выкладывает на прилавок всё, что у них есть: {0}.
+Orlov ve Belova dükkânda. Orlov ellerindeki her şeyi tezgâha diziyor: {0}.
+
+— Брату вы рассказали половину. Мы знаем вторую.
+— Kardeşine yarısını anlattınız. Diğer yarısını biz biliyoruz.
+
+— Вы набрали скорую. И сбросили. Я двадцать лет на этой работе, и вот это — самое страшное, что я видел в деле. Не толчок. Вот эти четыре секунды.
+— Ambulansı aradınız. Ve kapattınız. Yirmi yıldır bu işteyim ve bir dosyada gördüğüm en korkunç şey bu. İtme değil. O dört saniye.
+
+— Вы ушли внутрь и оставили его на пандусе. До утра.
+— İçeri girdiniz ve onu rampada bıraktınız. Sabaha kadar.
+
+— У вас есть возможность рассказать всё самому.
+— Her şeyi kendiniz anlatma fırsatınız var.
+
+«Я хочу дать показания».
+"İfade vermek istiyorum."
+
+«Мне нечего добавить».
+"Ekleyecek bir şeyim yok."
+
+Вы рассказываете. Всё, по порядку. Орлов не перебивает.
+Anlatıyorsun. Her şeyi, sırasıyla. Orlov sözünü kesmiyor.
+
+Белова защёлкивает наручники. Аккуратно, почти бережно.
+Belova kelepçeleri takıyor. Dikkatle, neredeyse şefkatle.
+
+Пустая касса. Выключенные холодильники. На двери табличка «Закрыто». Кот сидит у служебной двери.
+Boş bir kasa. Kapatılmış buzdolapları. Kapıda "Kapalı" tabelası. Kedi arka kapının önünde oturuyor.
+
+«Можно скрывать правду. Но нельзя выбирать, какие следы она оставит».
+"Gerçeği saklayabilirsin. Ama geride hangi izleri bırakacağını seçemezsin."
+
+Артём знает. Но доказать ничего не может.
+Artyom biliyor. Ama hiçbir şey kanıtlayamıyor.
+
+Артём перестаёт приходить. Сначала один пропущенный день. Потом неделя. Потом месяц.
+Artyom gelmeyi bırakıyor. Önce bir gün gelmiyor. Sonra bir hafta. Sonra bir ay.
+
+Магазин работает. Касса считает. Холодильники гудят.
+Dükkân açık. Kasa sayıyor. Buzdolapları uğulduyor.
+
+02:17. Дверь не открывается.
+02:17. Kapı açılmıyor.
+
+Вы снимаете с верхнего стеллажа коробку из-под тыкв. Смотрите в неё. Ставите обратно.
+En üst raftan balkabağı kolisini indiriyorsun. İçine bakıyorsun. Geri koyuyorsun.
+
+«Я думал, если он перестанет приходить, станет легче.
+"Gelmeyi bırakırsa her şeyin kolaylaşacağını sanmıştım.
+
+Я сохранил работу. Полиция больше не спрашивает.
+İşimi korudum. Polis artık bir şey sormuyor.
+
+И всё равно каждую ночь в 02:17 я смотрю на дверь.
+Ama yine de her gece 02:17'de kapıya bakıyorum.
+
+Наверное, я жду, что он вернётся. Чтобы я наконец смог ответить».
+Galiba geri dönmesini bekliyorum. Sonunda ona cevap verebilmek için."
+
+«Он больше никогда не приходил».
+"Bir daha hiç gelmedi."
+
+Через три дня Алиса приходит в магазин. С распечаткой письма Михаила.
+Üç gün sonra Alisa dükkâna geliyor. Elinde Mihail'in mektubunun çıktısıyla.
+
+— Михаил просил не делать из тебя чудовище. А ты решил сделать чудовищем меня.
+— Mihail senden canavar yaratmamamı istemişti. Sen ise benden canavar yaratmaya karar verdin.
+
+— Ты боишься не того, что узнают про Михаила. Ты боишься, что узнают, каким ты стал после.
+— Mihail hakkında bir şeyler öğrenilmesinden korkmuyorsun. Sonrasında neye dönüştüğünün öğrenilmesinden korkuyorsun.
+
+Вечером приходит Орлов.
+Akşam Orlov geliyor.
+
+— Нам нужно поговорить. Не о госпоже Лавровой.
+— Konuşmamız gerek. Bayan Lavrova hakkında değil.
+
+«Чужая вина не делает тебя невиновным».
+"Başkasının suçu seni masum yapmaz."
+
+Алису вызывают на допрос. Потом ещё раз. Её отстраняют от работы. По Заводской ходят слухи.
+Alisa sorguya çağrılıyor. Sonra bir kez daha. İşinden uzaklaştırılıyor. Zavodskaya'da dedikodular dolaşıyor.
+
+Через месяц. 02:17. Артём заходит и берёт кофе без сахара.
+Bir ay sonra. 02:17. Artyom içeri girip şekersiz bir kahve alıyor.
+
+— Алису задержали. Говорят, она скрывала, что Миша шёл к кому-то с документами. Я бы сам не догадался.
+— Alisa'yı gözaltına almışlar. Mişa'nın belgelerle birine gittiğini sakladığını söylüyorlar. Ben kendi başıma asla anlamazdım.
+
+— Спасибо тебе. Правда. Ты единственный, кто мне тогда помог.
+— Teşekkür ederim. Gerçekten. O zaman bana yardım eden tek kişi sendin.
+
+Он протягивает руку через прилавок.
+Elini tezgâhın üzerinden uzatıyor.
+
+[Пожать руку]
+[Elini sık]
+
+Артём уходит. Кот у служебной двери встаёт и уходит в темноту. Больше он не возвращается.
+Artyom çıkıp gidiyor. Arka kapıdaki kedi kalkıp karanlığa yürüyor. Bir daha geri dönmüyor.
+
+«Ему поверили. Это и было наказанием».
+"Ona inandılar. Asıl ceza buydu."
+
+Деньги в кассе. Вы покупаете всё: новые полки, холодильники, грузчика. Магазин становится лучшим на Заводской.
+Kasada para var. Her şeyi alıyorsun: yeni raflar, buzdolapları, bir hamal. Dükkân Zavodskaya'nın en iyisi oluyor.
+
+Радио: «…заместитель директора „Север-12“ Олег Гаврилов назначен директором предприятия…»
+Radyo: "…Sever-12'nin müdür yardımcısı Oleg Gavrilov, şirketin müdürlüğüne atandı…"
+
+02:17. Колокольчик. Никого. Ветер.
+02:17. Zil. Kimse yok. Rüzgâr.
+
+«Конверт в марте. В ноябре — толще.
+"Martta bir zarf. Kasımda - daha kalın bir tane.
+
+Михаил хотел, чтобы я перестал помогать им лгать.
+Mihail onların yalan söylemesine yardım etmeyi bırakmamı istiyordu.
+
+Я не перестал. Я просто стал дороже».
+Bırakmadım. Sadece daha pahalı oldum."
+
+«У каждого есть цена. Он узнал свою дважды».
+"Herkesin bir bedeli vardır. O, kendi bedelini iki kez öğrendi."
+
+Вы стоите на пандусе под дождём. Снимаете жилет.
+Yağmurun altında rampada duruyorsun. Yeleğini çıkarıyorsun.
+
+Уходите в темноту по той же дороге, по которой в ту ночь ушёл Михаил. Только в другую сторону.
+O gece Mihail'in gittiği yoldan karanlığa yürüyorsun. Sadece ters yöne.
+
+Кот идёт за вами до конца пандуса. И останавливается на краю, как будто дальше нельзя.
+Kedi rampanın sonuna kadar peşinden geliyor. Ve kenarda duruyor, sanki daha ileri gidemezmiş gibi.
+
+02:17. Колокольчик. Артём заходит в пустой магазин. Касса открыта. Тихо играет музыка.
+02:17. Zil. Artyom boş dükkâna giriyor. Kasa açık. Sessizce müzik çalıyor.
+
+На прилавке лежит флешка. На ней маркером: «Михаил». Артём берёт её.
+Tezgâhta bir flaş bellek duruyor. Üzerinde keçeli kalemle: "Mihail". Artyom onu alıyor.
+
+«Он оставил правду. Себя он забрал».
+"Gerçeği bıraktı. Kendini götürdü."
+
+Артём стоит у пустой кассы. Берёт кофе, кладёт деньги на прилавок и садится ждать.
+Artyom boş kasanın başında duruyor. Bir kahve alıyor, parayı tezgâha bırakıyor ve oturup bekliyor.
+
+«Он ждал до утра. Никто не пришёл».
+"Sabaha kadar bekledi. Kimse gelmedi."
+
+«Север-12»: Гаврилов арестован. Дело Павла Рябова пересмотрено. Михаил Соколов посмертно оправдан.
+Sever-12: Gavrilov tutuklandı. Pavel Ryabov davası yeniden görüldü. Mihail Sokolov ölümünden sonra aklandı.
+
+Запись разговора в магазине стала ключевой уликой.
+Dükkândaki konuşmanın kaydı kilit delil oldu.
+
+«Север-12»: дело Павла Рябова закрыто. Виновным признан инженер М. Соколов.
+Sever-12: Pavel Ryabov davası kapandı. Mühendis M. Sokolov suçlu bulundu.
+
+Пломбир
+Kaymak
+
+Рыжий кот
+Sarı kedi
+
+{0} ушёл в темноту и больше не вернулся.
+{0} karanlığa yürüdü ve bir daha geri dönmedi.
+
+{0} остаётся сидеть у служебной двери. Новый кассир его не кормит.
+{0} hâlâ arka kapının önünde oturuyor. Yeni kasiyer onu beslemiyor.
+
+{0} теперь живёт у Артёма. Спит на подоконнике и смотрит на улицу.
+{0} artık Artyom'la yaşıyor. Pencere pervazında uyuyor ve sokağı seyrediyor.
+
+{0} теперь ездит с Ритой. Сидит на переднем сиденье и не любит пассажиров.
+{0} artık Rita'yla taksiye biniyor. Ön koltukta oturuyor ve yolcuları sevmiyor.
+
+Рита получила штраф за ложные показания. Она больше не останавливается на Заводской.
+Rita yalan ifade verdiği için para cezası aldı. Artık Zavodskaya'da durmuyor.
+
+Мистер Хоббс купил тыкву в последний раз в декабре. Марта сказала, что в ту ночь он наконец уснул спокойно.
+Bay Hobbs son balkabağını aralıkta aldı. Marta, o gece sonunda huzurla uyuduğunu söyledi.
+
+Сэм пришла на суд. Села в последний ряд и ушла до приговора.
+Sam duruşmaya geldi. Arka sıraya oturdu ve karardan önce çıkıp gitti.
+
+Артём рассказал матери. Не всё. Только то, что Михаил хотел поступить правильно.
+Artyom annesine anlattı. Her şeyi değil. Sadece Mihail'in doğru olanı yapmak istediğini.
+
+{0} (поздно)
+{0} (çok geç)
+
+Конец
+Son
+
+Концовка «{0}».
+Son: "{0}".
+
+Смена окончена. Спасибо, что отработали «Ночную смену» до конца.
+Vardiya bitti. "Gece Vardiyası"nı sonuna kadar çalıştığın için teşekkürler.
+
+Вы
+Sen
+
+Орлов
+Orlov
+
+Белова
+Belova
+
+Алиса
+Alisa
+
+Гаврилов
+Gavrilov
+
+Мистер Хоббс
+Bay Hobbs
+
+Рита
+Rita
+
+Сэм
+Sam
+
+Виктор Палыч
+Viktor Paliç
+
+Гена
+Gena
+
+Михаил
+Mihail
+
+Кот
+Kedi
+
+Жена Виктора Палыча
+Viktor Paliç'in karısı
+
+Мужчина
+Bir adam
+
+кот
+kedi
+
+— Тыквы привёз. Полка в зале — четвёртая сверху, стеллаж на складе. Табличку я повесил.
+— Balkabağı getirdim. Salondaki raf yukarıdan dördüncü, depoda da bir raf var. Tabelayı astım.
+
+— Хоббс без них ко мне неделю ходил, спрашивал. Его Марта печёт пироги на весь подъезд.
+— Hobbs bir hafta boyunca gelip bunları sordu. Karısı Marta bütün apartmana börek açar.
+
+— Самая большая тыква в мире весила больше тонны. Наши поменьше, не надорвёшься.
+— Dünyanın en büyük balkabağı bir tondan ağırmış. Bizimkiler daha küçük, belini incitmezsin.
+
+— Не забывай заказывать: квадратики с грузовиком на складе. Что не закажешь — того завтра не будет.
+— Sipariş vermeyi unutma: depodaki kamyonlu kareler. Sipariş vermediğin şey yarın olmaz.
+
+— Яблоки. Антоновка, кислая, самое то. Полка в самом низу.
+— Elma. Ekşi, tam kıvamında. En alttaki raf.
+
+— Их держат отдельно: от яблок соседние овощи быстрее портятся.
+— Onları ayrı tutarlar: elmanın yanındaki sebzeler daha çabuk bozulur.
+
+— Медсестра из больницы спрашивала. Говорит, после смены хочется сладкого, а конфеты — это уже совсем грустно.
+— Hastaneden bir hemşire sordu. Vardiyadan sonra canı tatlı istiyormuş, şeker de artık çok hüzünlü geliyormuş.
+
+— Видал, народ возвращается? Каждую ночь всё больше. Один не управишься — звони, Серёгу пришлю.
+— Gördün mü, insanlar geri geliyor? Her gece daha fazla. Tek başına yetişemezsen ara, Sergey'i gönderirim.
+
+— Капусту привёз. Третья полка сверху.
+— Lahana getirdim. Yukarıdan üçüncü raf.
+
+— Из одного кочана выходит кастрюля щей на неделю. Мать нас так всю зиму кормила.
+— Bir lahanadan bir haftalık tencere çorba çıkar. Annem bütün kış bizi böyle besledi.
+
+— И ещё… Может зайти человек из полиции. Про октябрь. Отвечай, что знаешь. Нам проблемы не нужны.
+— Bir de… Polisten biri gelebilir. Ekim hakkında. Ne biliyorsan onu söyle. Başımıza dert istemeyiz.
+
+«А что я знаю? Ничего»
+"Ne biliyorum ki? Hiçbir şey"
+
+— Вот так и отвечай.
+— İşte böyle cevap ver.
+
+Виктор Палыч смотрит на вас дольше обычного. Потом застёгивает куртку.
+Viktor Paliç sana her zamankinden uzun bakıyor. Sonra ceketinin fermuarını çekiyor.
+
+— Холодильную комнату открыл. Дверь справа, за кассой. Компрессор гудит — значит, живой.
+— Soğuk odayı açtım. Kasanın arkasında, sağdaki kapı. Kompresör uğulduyor - demek ki çalışıyor.
+
+— Пока только молоко. Холодильник с сыром завтра включу, посмотрим сначала, как пойдёт.
+— Şimdilik sadece süt. Peynir dolabını yarın açarım, önce bakalım nasıl gidecek.
+
+— Коробки с молоком — на складе, на своём стеллаже. Заказывать — там же, квадратик с грузовиком.
+— Süt kolileri depoda, kendi raflarında. Siparişi de orada verirsin, kamyonlu karede.
+
+— Молоко ночью, кстати, берут чаще, чем днём. Таксисты, медсёстры. И те, у кого дома младенец не спит.
+— Bu arada süt gece gündüzden daha çok satılır. Taksiciler, hemşireler. Bir de evde bebeği uyumayanlar.
+
+— Сыр. Холодильник в холодной комнате включил, второй слева.
+— Peynir. Soğuk odadaki dolabı açtım, soldan ikinci.
+
+— Российский, обычный. Ночью его берут на бутерброды: сторожа, пожарные, водители.
+— Sıradan beyaz peynir. Geceleri sandviç için alırlar: bekçiler, itfaiyeciler, şoförler.
+
+— Всё, я поехал. Не мёрзни там.
+— Tamam, ben gidiyorum. Orada donma.
+
+— Пришёл? Хорошо. Первая смена — покажу, что тут где.
+— Geldin mi? İyi. İlk vardiya - neyin nerede olduğunu göstereyim.
+
+— Это касса. Встал покупатель в очередь — стоишь здесь, снизу, и пробиваешь: [E]. Долго ждать не будут, развернутся и уйдут.
+— Burası kasa. Müşteri sıraya girdi mi - burada, aşağıda durup ürünleri geçirirsin: [E]. Uzun beklemezler, dönüp giderler.
+
+— Справа от кассы — твой шкафчик. Свои вещи держи там, а не под прилавком. Будет там что-то — подойдёшь, [E].
+— Kasanın sağında senin dolabın var. Eşyalarını orada tut, tezgâhın altında değil. Orada bir şey olursa - yanına gelip [E]'ye basarsın.
+
+— Пошли, покажу товар. Иди за мной.
+— Gel, malları göstereyim. Peşimden gel.
+
+— После октября ночью народу — кот наплакал. Я почти весь товар вернул поставщику. Пока торгуем морковкой и помидорами.
+— Ekimden beri geceleri in cin top oynuyor. Malların neredeyse hepsini tedarikçiye geri verdim. Şimdilik havuç ve domates satıyoruz.
+
+— Слева от каждого ряда табличка: что где лежит. Полка пустеет — неси со склада коробку, у полки [E] — раскладываешь.
+— Her sıranın solunda bir tabela var: ne nerede duruyor. Raf boşalınca depodan bir koli getir, rafın önünde [E] - dizersin.
+
+— Пойдёт торговля — буду завозить обратно. Теперь подсобка, справа.
+— İşler açılırsa geri getiririm. Şimdi arka oda, sağda.
+
+— Кофемашина. Спать захочешь — подходишь, [E]. Чашка — три доллара из кассы.
+— Kahve makinesi. Uykun gelirse - yanına gelip [E]. Bir fincan kasadan üç dolar.
+
+— Сонный ходишь как муха осенью, а люди в очереди ждать не любят.
+— Uykulu uykulu sonbahar sineği gibi gezersin, sıradaki insanlar da beklemeyi sevmez.
+
+— И ещё одна вещь, тут рядом.
+— Bir şey daha var, hemen şurada.
+
+— Швабра. Покупатели иногда роняют — то сок, то помидор.
+— Paspas. Müşteriler bazen bir şey düşürür - ya meyve suyu, ya domates.
+
+— Подходишь к ведру, [E] — берёшь швабру. У лужи [E] — вытираешь. Пока на полу грязно, люди в очереди злятся быстрее.
+— Kovaya gelip [E] - paspası alırsın. Su birikintisinde [E] - silersin. Yer kirliyken sıradakiler daha çabuk sinirlenir.
+
+— Со шваброй в руках коробку не возьмёшь, так что ставь её обратно в ведро. Пошли на склад — проход наверху.
+— Elinde paspasla koli taşıyamazsın, o yüzden onu kovaya geri koy. Hadi depoya - geçit yukarıda.
+
+— Склад. На стеллажах коробки. Подходишь, [E] — берёшь, несёшь в зал.
+— Depo. Raflarda koliler. Yanına gelip [E] - alırsın, salona taşırsın.
+
+— Внизу квадратики с грузовиком — это заказ. Встал на квадратик, [E] — коробка на завтра. Деньги сразу из кассы.
+— Aşağıdaki kamyonlu kareler sipariş içindir. Kareye bas, [E] - yarın için bir koli. Para hemen kasadan çıkar.
+
+— Машина приходит в два ночи. Гена выгрузит коробки и уедет, дальше таскаешь сам. Что не закажешь — того завтра не будет.
+— Kamyon gece ikide gelir. Gena kolileri indirip gider, gerisini sen taşırsın. Sipariş vermediğin şey yarın olmaz.
+
+— Что уже заказал — написано на бумажке над табличкой с грузовиком.
+— Neyi sipariş ettiğin, kamyonlu tabelanın üstündeki kâğıtta yazıyor.
+
+— Теперь задняя дверь.
+— Şimdi arka kapı.
+
+— Задняя дверь. Машина обычно встаёт здесь: Гена подаёт коробки, ты носишь на стеллажи.
+— Arka kapı. Kamyon genelde burada durur: Gena kolileri uzatır, sen raflara taşırsın.
+
+Виктор Палыч дёргает ручку. Заперто.
+Viktor Paliç kapı kolunu çekiyor. Kilitli.
+
+— А ключи где? Связка на гвоздике у двери висела.
+— Anahtarlar nerede? Kapının yanındaki çivide bir deste asılıydı.
+
+«Потерял. Простите»
+"Kaybettim. Özür dilerim"
+
+«Они у меня. Просто… пусть дверь побудет закрытой»
+"Bende. Sadece… kapı bir süre kapalı kalsın"
+
+— Потерял он… Ладно. Пока не сделаю дубликат, машина встаёт у главного входа. Коробки таскаешь через весь зал.
+— Kaybetmiş… Peki. Yedeğini yaptırana kadar kamyon ana girişte durur. Kolileri bütün salonun içinden taşırsın.
+
+— Это ещё что за новости?
+— Bu da ne demek şimdi?
+
+Он смотрит на вас. Вы смотрите в пол.
+Sana bakıyor. Sen yere bakıyorsun.
+
+— …Ладно. Мне без разницы, как ты таскаешь. Хочешь через зал — таскай через зал. Только чтоб к шести всё стояло на полках.
+— …Peki. Nasıl taşıdığın umurumda değil. Salondan taşımak istiyorsan salondan taşı. Yeter ki saat altıya kadar her şey raflarda olsun.
+
+Виктор Палыч пишет маркером на картонке «НЕ ОТКРЫВАТЬ. ГРУЗИМ С ПЕРЕДНЕГО ВХОДА» и вешает её на дверь.
+Viktor Paliç bir kartonun üstüne keçeli kalemle "AÇMAYIN. YÜKLEME ÖN GİRİŞTEN" yazıp kapıya asıyor.
+
+— Да, кстати. Как мне звонить — покажу.
+— Ha, bu arada. Beni nasıl arayacağını göstereyim.
+
+— Телефон. Подходишь, [E] — и ты звонишь мне. Номер там один, не перепутаешь.
+— Telefon. Yanına gelip [E] - beni ararsın. Tek bir numara var, karıştıramazsın.
+
+— Полок мало станет — звони. Привезу к следующей ночи и сам поставлю, тебе только разложить. Полка — ${0}, из кассы.
+— Raflar yetmezse ara. Ertesi geceye getirip kendim kurarım, sana sadece dizmek kalır. Bir raf ${0}, kasadan.
+
+— Народу пока мало. Потом, глядишь, разойдётся — перестанешь успевать, тоже звони. Пришлю помощника, будет коробки таскать.
+— Şimdilik insan az. Sonra belki işler açılır - yetişemezsen yine ara. Bir yardımcı gönderirim, kolileri taşır.
+
+— А просто так не звони. Я ночью сплю.
+— Ama boş yere arama. Ben geceleri uyurum.
+
+— Всё, я домой. Будет что — звони.
+— Tamam, ben eve. Bir şey olursa ara.
+
+Длинные гудки. Потом щелчок.
+Uzun çalma sesleri. Sonra bir tık.
+
+— Да. Слушаю.
+— Evet. Dinliyorum.
+
+«Нужна ещё полка: {0}» (${1})
+"Bir raf daha lazım: {0}" (${1})
+
+«Не успеваю. Нужен помощник» (${0}, потом ${1} за ночь)
+"Yetişemiyorum. Bir yardımcı lazım" (${0}, sonra gecelik ${1})
+
+«Ничего. Проверял, работает ли»
+"Hiç. Çalışıyor mu diye denedim"
+
+— Понял. Завтра привезу и поставлю. Ты только товар разложи.
+— Anladım. Yarın getirip kurarım. Sen sadece malları diz.
+
+— Ладно. Серёгу пришлю, племянника. Он тут рядом живёт — через пять минут будет на складе.
+— Peki. Yeğenim Sergey'i gönderirim. Yakında oturuyor - beş dakikaya depoda olur.
+
+— Сам носит коробки со склада на пустые полки. В конце смены платишь ему ${0} из кассы. Не обижай парня.
+— Kolileri depodan boş raflara kendisi taşır. Vardiya sonunda kasadan ona ${0} ödersin. Çocuğu üzme.
+
+— А в кассе на это есть? Наберётся — звони.
+— Kasada buna para var mı? Biriktiğinde ara.
+
+— Работает. Не балуйся.
+— Çalışıyor. Yaramazlık yapma.
+
+— Опять ты? Работает, говорю. Иди работай.
+— Yine mi sen? Çalışıyor diyorum. Git işine.
+
+— …Ты на часы смотрел? Я сплю.
+— …Saate baktın mı? Uyuyorum.
+
+— Ещё раз позвонишь просто так — я тебе тоже буду звонить. В шесть утра. Каждый день.
+— Bir daha boş yere ararsan ben de seni ararım. Sabah altıda. Her gün.
+
+Трубку берёт женщина.
+Telefonu bir kadın açıyor.
+
+— Алло?.. Из магазина, что ли? Витя спит. Он сказал: если опять позвонишь — передать тебе одно слово.
+— Alo?.. Dükkândan mı? Vitya uyuyor. Yine ararsan sana tek bir kelime söylememi istedi.
+
+«Какое?»
+"Hangi kelime?"
+
+[Положить трубку]
+[Telefonu kapat]
+
+— «Уволю». Спокойной ночи, молодой человек.
+— "Kovulursun." İyi geceler, delikanlı.
+
+Гудки. Долгие. Потом щелчок.
+Çalma sesleri. Uzun uzun. Sonra bir tık.
+
+— Отдел жалоб на продавцов. Ваш продавец звонит начальству по ночам без причины? Нажмите один.
+— Satıcı şikâyet hattı. Satıcınız geceleri sebepsiz yere patronunu mu arıyor? Bire basın.
+
+Пауза.
+Sessizlik.
+
+— Это я, балда. Испугался? Всё, последнее предупреждение.
+— Benim, sersem. Korktun mu? Tamam, son uyarı.
+
+Гудки. Потом автоответчик, голосом Виктора Палыча:
+Çalma sesleri. Sonra telesekreter, Viktor Paliç'in sesiyle:
+
+— Вы позвонили Виктору Палычу. Если ты из магазина и тебе ничего не надо — положи трубку. Если надо — тоже положи и подумай ещё раз.
+— Viktor Paliç'i aradınız. Dükkândansan ve bir şeye ihtiyacın yoksa - telefonu kapat. İhtiyacın varsa - yine kapat ve bir daha düşün.
+
+Гудки. Никто не берёт.
+Çalma sesleri. Kimse açmıyor.
+
+Кажется, телефон у Виктора Палыча теперь стоит на беззвучном.
+Galiba Viktor Paliç'in telefonu artık sessizde.
+
+— Сделал ключ от задней двери. Новый.
+— Arka kapının anahtarını yaptırdım. Yenisini.
+
+— Тебе не дам. Отдал Гене — у водителя целее будет. А то ты и этот потеряешь.
+— Sana vermeyeceğim. Gena'ya verdim - şoförde daha güvende. Yoksa bunu da kaybedersin.
+
+— Сделал ещё один ключ от задней. Отдал Гене — пусть у водителя будет, раз у тебя свой «теряется».
+— Arka kapıya bir anahtar daha yaptırdım. Gena'ya verdim - madem seninki "kayboluyor", şoförde dursun.
+
+Он смотрит на вас. Табличку «НЕ ОТКРЫВАТЬ» он уже снял.
+Sana bakıyor. "AÇMAYIN" tabelasını çoktan indirmiş.
+
+— Гена сегодня с переднего разгружаться не будет: машины у входа, ему не развернуться. Сам откроет заднюю и выгрузит.
+— Gena bugün önden boşaltmayacak: girişte arabalar var, dönemez. Arka kapıyı kendisi açıp boşaltacak.
+
+«Хорошо»
+"Tamam"
+
+[Молча кивнуть]
+[Sessizce başını salla]
+
+— Ну и всё. Не кисни.
+— Hepsi bu. Moralini bozma.
+
+Водитель в жилетке
+Yelekli şoför
+
+Врач со скорой
+Ambulans doktoru
+
+Небритый мужчина
+Tıraşsız adam
+
+Таксист Валера
+Taksici Valera
+
+Мужчина в гражданском
+Sivil giyimli adam
+
+Женщина с папкой
+Dosyalı kadın
+
+Студентка
+Öğrenci kız
+
+Курьер
+Kurye
+
+Рыбак
+Balıkçı
+
+Пожарный
+İtfaiyeci
+
+Бабушка из соседнего дома
+Yan apartmandaki nine
+
+Мужчина в дорогом пальто
+Pahalı paltolu adam
+
+Музыкант с гитарой
+Gitarlı müzisyen
+
+Молодой папа
+Genç baba
+
+Дворник
+Çöpçü
+
+«Нормальная смена. Морковка, помидоры, мистер Хоббс без своей тыквы.
+"Sıradan bir vardiya. Havuç, domates, balkabağısız Bay Hobbs.
+
+Виктор Палыч спрашивал про ключи.
+Viktor Paliç anahtarları sordu.
+
+Гена спрашивал, слышал ли я что-нибудь.
+Gena bir şey duyup duymadığımı sordu.
+
+Я ничего не слышал. Дождь. Музыка.
+Hiçbir şey duymadım. Yağmur. Müzik.
+
+Кот опять сидел у задней двери.
+Kedi yine arka kapının önünde oturuyordu.
+
+Не понимаю, что ему там надо. Там ничего нет. Просто пандус и бетон.
+Orada ne istediğini anlamıyorum. Orada hiçbir şey yok. Sadece rampa ve beton.
+
+Просто бетон».
+Sadece beton."
+
+«Три недели. Она помнит, что было три недели назад.
+"Üç hafta. Üç hafta önce olanı hatırlıyor.
+
+Я не помню, что ел вчера.
+Ben dün ne yediğimi hatırlamıyorum.
+
+Нет. Я помню. Я всё помню. Просто не надо об этом думать.
+Hayır. Hatırlıyorum. Her şeyi hatırlıyorum. Sadece bunu düşünmemek lazım.
+
+Кофе. Полки. Касса. Домой».
+Kahve. Raflar. Kasa. Ev."
+
+«Камеры не работают. Хорошо звучит. Коротко.
+"Kameralar çalışmıyor. Kulağa hoş geliyor. Kısa.
+
+Он даже ни в чём меня не обвинял.
+Beni hiçbir şeyle suçlamadı bile.
+
+Тогда почему у меня до сих пор трясутся руки?»
+O zaman neden ellerim hâlâ titriyor?"
+
+«Кофе без сахара. Михаил тоже всегда брал без сахара.
+"Şekersiz kahve. Mihail de hep şekersiz alırdı.
+
+Откуда я это знаю?
+Bunu nereden biliyorum?
+
+Неважно. Я кассир. Я помню, кто что берёт. Это работа».
+Önemli değil. Ben kasiyerim. Kimin ne aldığını hatırlarım. Bu iş."
+
+«Он смотрел на меня, как будто я должен что-то сказать.
+"Bana bir şey söylemem gerekiyormuş gibi baktı.
+
+Я ничего не должен. Я пробил кофе. Всё».
+Hiçbir şey borçlu değilim. Kahveyi geçirdim. O kadar."
+
+«Сколько хранятся записи? Я сказал — не знаю.
+"Kayıtlar ne kadar saklanıyor? Bilmiyorum dedim.
+
+Это правда. Я правда не знаю.
+Bu doğru. Gerçekten bilmiyorum.
+
+Странно, как легко говорить правду, когда она ничего не стоит».
+Hiçbir bedeli olmayınca doğruyu söylemek ne kadar kolay, tuhaf."
+
+«Четырнадцатое октября. Он сказал дату вслух, и я снова там.
+"On dört ekim. Tarihi yüksek sesle söyledi ve yine oradayım.
+
+Дождь. Пандус. Нет.
+Yağmur. Rampa. Hayır.
+
+Касса. Полки. Касса».
+Kasa. Raflar. Kasa."
+
+«Пломбир.
+"Kaymak.
+
+Его зовут Пломбир.
+Onun adı Kaymak.
+
+Он не меня ждёт у той двери».
+O kapının önünde beklediği ben değilim."
+
+«Я весь вечер чувствую в кармане чужой конверт.
+"Bütün akşam cebimde başkasının zarfını hissediyorum.
+
+Ключи потеряны.
+Anahtarlar kayıp.
+
+Есть вещи, которые не читают на работе».
+Bazı şeyler işte okunmaz."
+
+«Он записывал. Все эти недели он стоял за коробками и помнил.
+"Kayıt yapıyormuş. Bütün bu haftalar kolilerin arkasında durup hatırlamış.
+
+Как и я».
+Tıpkı benim gibi."
+
+«Лужа на складе. Холодильник опять течёт.
+"Depoda su birikintisi. Buzdolabı yine akıtıyor.
+
+Я вытер и не стал заглядывать за стеллаж.
+Sildim ve rafın arkasına bakmadım.
+
+Некоторые вещи лучше не находить».
+Bazı şeyleri bulmamak daha iyi."
+
+«Он больше не спрашивает напрямую. Это хуже.
+"Artık doğrudan sormuyor. Bu daha kötü.
+
+Когда человек спрашивает — понятно, чего он хочет.
+İnsan soru sorunca ne istediği belli olur.
+
+А когда он покупает кофе и смотрит на дверь склада…»
+Ama kahve alıp depo kapısına bakınca…"
+
+«Конверт в марте. Сколько сегодня?
+"Martta bir zarf. Bugün ne kadar?
+
+Интересно, у меня есть цена? Или я её уже назвал, тогда, в марте?»
+Acaba benim bir bedelim var mı? Yoksa onu çoktan söyledim mi, o zaman, martta?"
+
+«Пусть они узнают про март. Про Гаврилова. Про Пашу.
+"Mart'ı öğrensinler. Gavrilov'u. Pavel'i.
+
+А про пандус — не надо.
+Ama rampayı değil.
+
+Это ведь тоже правда. Просто половина».
+Bu da gerçek, değil mi? Sadece yarısı."
+
+«Конверты. Раньше письмо можно было не отправить.
+"Zarflar. Eskiden bir mektubu göndermemek mümkündü.
+
+А я всё ещё ношу с собой то, что так и не отправил».
+Ben ise göndermediğim şeyi hâlâ yanımda taşıyorum."
+
+«Завтра он придёт. Я знаю, что придёт.
+"Yarın gelecek. Geleceğini biliyorum.
+
+Я каждую ночь репетировал, что скажу. Ни один вариант не заканчивается хорошо.
+Her gece ne söyleyeceğimin provasını yaptım. Hiçbiri iyi bitmiyor.
+
+Может быть, это и есть ответ».
+Belki de cevap budur."
+
+«Ещё одна смена. Последняя — или нет, я не знаю.
+"Bir vardiya daha. Son mu - değil mi, bilmiyorum.
+
+Я жду то ли стука в дверь, то ли тишины.
+Ya kapının çalınmasını bekliyorum ya da sessizliği.
+
+Не знаю, что из этого страшнее».
+Hangisi daha korkunç, bilmiyorum."
+
+Заходит мужик в оранжевой жилетке. От него пахнет соляркой и мокрым асфальтом.
+Turuncu yelekli bir adam giriyor. Üstü mazot ve ıslak asfalt kokuyor.
+
+— Кофе. Покрепче. Мне ещё хлеб по точкам развозить.
+— Kahve. Sert olsun. Daha dükkânlara ekmek dağıtacağım.
+
+Он долго греет руки о стаканчик. Смотрит не на вас, а в сторону склада.
+Uzun süre ellerini bardakla ısıtıyor. Sana değil, depoya doğru bakıyor.
+
+— Ты как вообще? Держишься?
+— Sen nasılsın bakalım? Dayanıyor musun?
+
+«А что со мной?»
+"Bana ne olmuş ki?"
+
+«Нормально»
+"İyiyim"
+
+[Молча пробить кофе]
+[Sessizce kahveyi geçir]
+
+— Ну как что… Парень же. У вас за складом, на пандусе. Я его утром нашёл, когда хлеб привёз.
+— Ne demek ne olmuş… Çocuk işte. Deponuzun arkasında, rampada. Sabah ekmeği getirdiğimde onu ben buldum.
+
+— Ну-ну. А я вот не очень. Три недели прошло, а глаза закрою — пандус этот ваш.
+— Öyle mi. Ben pek iyi değilim. Üç hafta geçti, gözlerimi kapattım mı - o rampanız.
+
+Гена пожимает плечами.
+Gena omuz silkiyor.
+
+— Понимаю. Я тоже про это говорить не хочу. А всё равно говорю.
+— Anlıyorum. Ben de bundan konuşmak istemiyorum. Ama yine de konuşuyorum.
+
+— Лежал под дождём. Без шапки. Глаза открыты, а не видит ничего.
+— Yağmurun altında yatıyordu. Başı açık. Gözleri açık ama hiçbir şey görmüyor.
+
+— Я скорую вызвал, держал его за руку. Холодный был, как бетон.
+— Ambulansı aradım, elini tuttum. Beton gibi soğuktu.
+
+— Врачи сказали — упал, головой ударился. Темно, скользко. Бывает.
+— Doktorlar düştü, başını çarptı dedi. Karanlık, kaygan. Olur böyle şeyler.
+
+Он поднимает на вас глаза.
+Gözlerini sana kaldırıyor.
+
+— Ты ж тут всю ночь был. Ничего не слышал?
+— Bütün gece buradaydın ya. Hiçbir şey duymadın mı?
+
+«Нет. Ничего»
+"Hayır. Hiçbir şey"
+
+«Дождь шумел. Музыка играла»
+"Yağmur gürültülüydü. Müzik çalıyordu"
+
+«Я не хочу об этом говорить»
+"Bu konuda konuşmak istemiyorum"
+
+— Ну да. Тут и днём-то за холодильниками ничего не слыхать.
+— Evet ya. Buzdolaplarının arkasından gündüz bile bir şey duyulmaz.
+
+— Во-во. Ливень был — я дворники на полную включал.
+— Aynen. Sağanak vardı - silecekleri sonuna kadar açmıştım.
+
+— Ладно. Извини. Не моё дело.
+— Tamam. Kusura bakma. Beni ilgilendirmez.
+
+Гена допивает кофе в два глотка. В дверях оборачивается.
+Gena kahvesini iki yudumda bitiriyor. Kapıda dönüyor.
+
+— И это… Кота того подкорми, у задней двери. Он с той ночи оттуда не уходит.
+— Bir de… Arka kapıdaki o kediyi besle. O geceden beri oradan ayrılmıyor.
+
+Рита берёт кофе. Сегодня она не торопится к машине.
+Rita kahve alıyor. Bu gece arabasına dönmek için acele etmiyor.
+
+— Слушай, а ты тогда, недели три назад… Ты был мокрый, как мышь. Я ещё подумала — кассир под дождём курил, что ли?
+— Baksana, o zaman, üç hafta kadar önce… Sırılsıklamdın. Kasiyer yağmurda sigara mı içti diye düşünmüştüm.
+
+«Да, курить выходил».
+"Evet, sigara içmeye çıkmıştım."
+
+«Не помню такого».
+"Öyle bir şey hatırlamıyorum."
+
+«Крыша на складе течёт. Чинил».
+"Deponun çatısı akıtıyor. Tamir ediyordum."
+
+— Бросай. Вредно.
+— Bırak onu. Zararlı.
+
+Рита щурится.
+Rita gözlerini kısıyor.
+
+— Ну-ну.
+— Öyle mi.
+
+— Хозяйственный! Ладно, побежала. Счётчик тикает.
+— Ne becerikli! Tamam, kaçtım. Taksimetre işliyor.
+
+Рита пожимает плечами.
+Rita omuz silkiyor.
+
+— Ладно, побежала. Счётчик тикает.
+— Tamam, kaçtım. Taksimetre işliyor.
+
+— Слушай, а ты ж не куришь. Я тебе полгода зажигалку протягиваю — ты всегда отмахиваешься.
+— Baksana, sen sigara içmiyorsun ki. Yarım yıldır sana çakmak uzatıyorum, hep elinle geri çeviriyorsun.
+
+— Ладно. Не моё дело.
+— Peki. Beni ilgilendirmez.
+
+Небритый мужчина берёт кофе без сахара и бутерброд. На кассе он смотрит не на вас, а на камеру над прилавком.
+Tıraşsız bir adam şekersiz kahve ve bir sandviç alıyor. Kasada sana değil, tezgâhın üstündeki kameraya bakıyor.
+
+— Камеры у вас работают?
+— Kameralarınız çalışıyor mu?
+
+«Работают. А что?»
+"Çalışıyor. Neden?"
+
+«Давно не работают».
+"Çoktandır çalışmıyor."
+
+«А кого вы ищете?»
+"Kimi arıyorsunuz?"
+
+[Молча пробить покупки]
+[Sessizce ürünleri geçir]
+
+— А записи долго хранятся?
+— Kayıtlar uzun süre saklanıyor mu?
+
+— Не знаю. Зависит от системы.
+— Bilmiyorum. Sisteme bağlı.
+
+Он кивает и уходит.
+Başını sallayıp gidiyor.
+
+— Совсем?
+— Hiç mi?
+
+— Да.
+— Evet.
+
+— Не повезло.
+— Şanssızlık.
+
+Он уходит.
+Gidiyor.
+
+Он смотрит на вас дольше, чем нужно. Потом уходит.
+Sana gerektiğinden uzun bakıyor. Sonra gidiyor.
+
+— Почему вы решили, что я кого-то ищу?
+— Birini aradığımı nereden çıkardınız?
+
+— Про камеры просто так не спрашивают.
+— Kameraları kimse boş yere sormaz.
+
+Он кладёт на прилавок мятый чек — промокший и высохший.
+Tezgâha buruşuk bir fiş koyuyor - ıslanıp kurumuş.
+
+— Это нашли в кармане у моего брата. Ваш магазин. Два семнадцать. Кофе без сахара.
+— Bunu kardeşimin cebinde bulmuşlar. Sizin dükkânınız. İki on yedi. Şekersiz kahve.
+
+— Это последнее, что он купил в своей жизни.
+— Hayatında aldığı son şey bu.
+
+— Меня Артём зовут. Вы не помните его? Михаил. Высокий, в сером пальто.
+— Benim adım Artyom. Onu hatırlamıyor musunuz? Mihail. Uzun boylu, gri paltolu.
+
+«Не уверен. Много людей».
+"Emin değilim. Çok insan geliyor."
+
+«Кажется, помню. Он заходил иногда».
+"Galiba hatırlıyorum. Arada bir gelirdi."
+
+«Нет. Никогда не видел».
+"Hayır. Hiç görmedim."
+
+Он забирает чек и уходит.
+Fişi alıp gidiyor.
+
+— Если вспомните ещё что-то — я обычно не сплю.
+— Başka bir şey hatırlarsanız - ben genelde uyumam.
+
+Он забирает чек. Медленно, как будто тот может порваться.
+Fişi alıyor. Yavaşça, sanki yırtılabilirmiş gibi.
+
+Мужчина в гражданском берёт бутылку воды. Кладёт на прилавок фотографию. На ней — Михаил.
+Sivil giyimli bir adam bir şişe su alıyor. Tezgâha bir fotoğraf koyuyor. Fotoğrafta Mihail var.
+
+— Детектив Орлов. Вы знаете этого человека?
+— Dedektif Orlov. Bu adamı tanıyor musunuz?
+
+«Возможно, заходил. Не помню точно».
+"Belki gelmiştir. Tam hatırlamıyorum."
+
+«Да. Он приходил в ту ночь».
+"Evet. O gece gelmişti."
+
+«Я уже говорил хозяину, что ничего не слышал».
+"Patrona hiçbir şey duymadığımı zaten söyledim."
+
+— Странно. Его брат говорит, он бывал тут часто.
+— Tuhaf. Kardeşi buraya sık geldiğini söylüyor.
+
+— Вы работали в ночь на четырнадцатое октября?
+— On dört ekim gecesi çalışıyor muydunuz?
+
+«Возможно. График меняется».
+"Olabilir. Program değişiyor."
+
+«Нет, был выходной».
+"Hayır, izinliydim."
+
+«Да, работал».
+"Evet, çalışıyordum."
+
+— Хорошо. Проверим.
+— Peki. Kontrol ederiz.
+
+— Спасибо. Это уже что-то.
+— Teşekkürler. Bu bir şeydir.
+
+— Хорошо. Это важно.
+— Peki. Bu önemli.
+
+— Он выглядел нормально.
+— Normal görünüyordu.
+
+— То есть вы его помните?
+— Yani onu hatırlıyorsunuz?
+
+Вы замолкаете.
+Susuyorsun.
+
+— Не слышали — чего? Я вас ещё ни о чём не спросил.
+— Neyi duymadınız? Size henüz hiçbir şey sormadım.
+
+Орлов кладёт на прилавок визитку.
+Orlov tezgâha bir kartvizit bırakıyor.
+
+— Если что-то вспомните. В любое время.
+— Bir şey hatırlarsanız. Ne zaman olursa.
+
+Визитка теперь лежит в вашем шкафчике справа от кассы. Подойдите к нему — [E].
+Kartvizit artık kasanın sağındaki dolabında. Yanına git - [E].
+
+— Миша мог полчаса спорить из-за ерунды, а потом позвонить в три ночи спросить, как дела.
+— Mişa saçma bir şey için yarım saat tartışır, sonra gece üçte arayıp nasılsın diye sorardı.
+
+— Он боялся темноты. В детстве. Потом пошёл в ночные инженеры. Назло, наверное.
+— Karanlıktan korkardı. Çocukken. Sonra gece mühendisi oldu. İnadına herhalde.
+
+— Кота за вашим магазином знаете? Рыжий. Брат его кормил. Я тоже начал.
+— Dükkânınızın arkasındaki kediyi bilir misiniz? Sarı. Kardeşim onu beslerdi. Ben de başladım.
+
+Он молча берёт кофе без сахара. Деньги кладёт на прилавок, не в руку.
+Sessizce şekersiz bir kahve alıyor. Parayı eline değil, tezgâha bırakıyor.
+
+{0} берёт кофе без сахара.
+{0} şekersiz bir kahve alıyor.
+
+Сегодня он молчит.
+Bu gece hiç konuşmuyor.
+
+Конверт от Алисы всё ещё у вас в кармане.
+Alisa'nın zarfı hâlâ cebinde.
+
+[Пробить кофе]
+[Kahveyi geçir]
+
+[Отдать письмо]
+[Mektubu ver]
+
+Вы кладёте конверт на прилавок.
+Zarfı tezgâha koyuyorsun.
+
+— Это вам. От Алисы. Она просила передать.
+— Bu sizin için. Alisa'dan. Size vermemi rica etti.
+
+Он узнаёт почерк. Долго держит конверт, не открывая.
+El yazısını tanıyor. Zarfı açmadan uzun süre elinde tutuyor.
+
+— Спасибо.
+— Teşekkürler.
+
+Женщина с папкой документов берёт воду и шоколадку. И не торопится уходить.
+Elinde belge dosyası olan bir kadın su ve bir çikolata alıyor. Ve gitmek için acele etmiyor.
+
+Женщина
+Kadın
+
+— Вы знали Михаила Соколова?
+— Mihail Sokolov'u tanır mıydınız?
+
+— Почему все спрашивают меня об одном и том же?
+— Neden herkes bana aynı şeyi soruyor?
+
+— Потому что он часто здесь бывал. Меня зовут Алиса. Я работала с ним.
+— Çünkü buraya sık gelirdi. Benim adım Alisa. Onunla çalıştım.
+
+Она кладёт на прилавок конверт.
+Tezgâha bir zarf koyuyor.
+
+— Это письмо его брату. Артём не хочет со мной говорить. Но он ходит к вам каждую ночь — я видела его машину. Это последнее место, где был Миша. Если он придёт…
+— Bu, kardeşine yazılmış bir mektup. Artyom benimle konuşmak istemiyor. Ama her gece size geliyor - arabasını gördüm. Mişa'nın bulunduğu son yer burası. Eğer gelirse…
+
+«Хорошо. Передам».
+"Tamam. Veririm."
+
+«Почему вы сами не отдадите?»
+"Neden kendiniz vermiyorsunuz?"
+
+«Я не вмешиваюсь в чужие дела».
+"Başkalarının işine karışmam."
+
+— Потому что это я помогла ему достать то, из-за чего…
+— Çünkü o şeyi bulmasına ben yardım ettim. Ve onun yüzünden…
+
+— Неважно. Передайте.
+— Neyse. Verin ona.
+
+Алиса забирает конверт.
+Alisa zarfı geri alıyor.
+
+— Михаил тоже так говорил. Пока чужие дела не стали его.
+— Mihail de böyle derdi. Başkalarının işi onun işi olana kadar.
+
+— Можно шоколадку? Две. Тяжёлая ночь.
+— Bir çikolata alabilir miyim? İki tane. Zor bir gece.
+
+— Знаете, у нас три недели назад был парень. Его нашли утром где-то здесь, на Заводской. Упал, ударился. Мы с ним возились до девяти утра.
+— Biliyor musunuz, üç hafta önce bir çocuk geldi bize. Sabah buralarda bir yerde, Zavodskaya'da bulmuşlar. Düşmüş, başını çarpmış. Sabah dokuza kadar onunla uğraştık.
+
+— Врач потом сказал: если бы привезли на пару часов раньше… Даже на час.
+— Doktor sonra dedi ki: birkaç saat erken getirselerdi… Bir saat bile.
+
+— Простите. Не знаю, зачем я вам это рассказываю.
+— Özür dilerim. Bunu size neden anlattığımı bilmiyorum.
+
+«Вы не виноваты».
+"Sizin suçunuz değil."
+
+«Его кто-то видел? Перед этим?»
+"Onu biri görmüş mü? Ondan önce?"
+
+«Возьмите конфету. За счёт заведения».
+"Bir şeker alın. Dükkândan ikram."
+
+— Я знаю. Но кто-то же виноват.
+— Biliyorum. Ama birinin suçu var.
+
+— Полиция говорит — никто.
+— Polis kimse diyor.
+
+— Вы ангел. Сдачи не надо.
+— Siz bir meleksiniz. Para üstü kalsın.
+
+«Артём.
+"Artyom.
+
+Если ты это читаешь — значит, Алиса всё-таки отдала. Значит, я не вернулся.
+Bunu okuyorsan Alisa sonunda vermiş demektir. Demek ki geri dönmedim.
+
+Я нашёл оригинальные записи. Паша Рябов погиб не из-за меня и не из-за датчиков. Сигнализацию выключили по приказу. В журнале записано, чьему.
+Orijinal kayıtları buldum. Pavel Ryabov benim yüzümden ya da sensörler yüzünden ölmedi. Alarm bir emirle kapatıldı. Kimin emriyle olduğu defterde yazıyor.
+
+Но эти записи могут разрушить жизнь ещё одного человека. Он ничего не сделал — он просто слышал. А потом испугался и взял их деньги. Я тоже испугался.
+Ama bu kayıtlar bir insanın daha hayatını mahvedebilir. O hiçbir şey yapmadı - sadece duydu. Sonra korktu ve onların parasını aldı. Ben de korktum.
+
+Я хочу встретиться с ним и попросить пойти со мной в полицию. Вдвоём нам поверят.
+Onunla buluşup benimle polise gitmesini istemek istiyorum. İkimize birlikte inanırlar.
+
+В ту ночь, когда пойду к нему, я тебе позвоню. Возьми трубку, ладно? Хоть раз.
+Ona gideceğim gece seni arayacağım. Aç telefonu, olur mu? Bir kerecik.
+
+Если я не вернусь — не делай из него чудовище, пока не узнаешь, что произошло.
+Geri dönmezsem - ne olduğunu öğrenene kadar ondan bir canavar yaratma.
+
+Михаил.
+Mihail.
+
+P.S. Алиса ни в чём не виновата. Это я её уговорил. Скажи ей, она не поверит, если скажу я.
+Not: Alisa'nın hiçbir suçu yok. Onu ben ikna ettim. Ona söyle, ben söylersem inanmaz.
+
+P.P.S. Покорми кота за магазином на Заводской. Он рыжий, наглый, его зовут Пломбир».
+Not 2: Zavodskaya'daki dükkânın arkasındaki kediyi besle. Sarı, arsız, adı Kaymak."
+
+Конверт от Алисы. «Артёму». Почерк ровный, инженерный.
+Alisa'dan bir zarf. "Artyom'a". Düzgün, mühendis el yazısı.
+
+[Прочитать]
+[Oku]
+
+[Не читать]
+[Okuma]
+
+Вы убираете конверт в карман. Не сегодня.
+Zarfı cebine koyuyorsun. Bu gece değil.
+
+Вы складываете лист. В углу — круглое пятно от стаканчика. Кофе. Он писал это здесь, у вашей кассы.
+Kâğıdı katlıyorsun. Köşesinde bir bardaktan kalmış yuvarlak bir leke var. Kahve. Bunu burada, senin kasanda yazmış.
+
+Вы достаёте конверт. Бумага помялась на сгибах, уголок размок и высох.
+Zarfı çıkarıyorsun. Kâğıt katlarından buruşmuş, köşesi ıslanıp kurumuş.
+
+Круглое пятно от стаканчика в углу листа. Кофе без сахара.
+Kâğıdın köşesinde bir bardaktan kalmış yuvarlak leke. Şekersiz kahve.
+
+— Добрый вечер, дорогуша! Одну тыкву, как всегда.
+— İyi akşamlar, canım! Bir balkabağı, her zamanki gibi.
+
+Вы смотрите на полки. Тыкв нет. Морковь, помидоры — и всё.
+Raflara bakıyorsun. Balkabağı yok. Havuç, domates - o kadar.
+
+— Как это нет? Моя Марта без тыквы пирог не испечёт. А без пирога она меня домой не пустит.
+— Nasıl yok? Marta'm balkabağı olmadan turta yapamaz. Turta olmadan da beni eve sokmaz.
+
+«Хозяин обещал завезти. Может, завтра»
+"Patron getireceğine söz verdi. Belki yarın"
+
+«Возьмите морковку. Морковный пирог — тоже пирог»
+"Havuç alın. Havuçlu turta da turtadır"
+
+«Нет — значит нет»
+"Yok demek yok demek"
+
+— Завтра так завтра. Передам Марте, пусть пока тесто не ставит.
+— Yarın olsun o zaman. Marta'ya söylerim, hamuru şimdilik açmasın.
+
+— Хо-хо! Морковный… Марта скажет, что я старый дурак. И будет права. Давай морковку.
+— Ho ho! Havuçlu… Marta bana yaşlı bunak diyecek. Ve haklı olacak. Ver havucu.
+
+— Хм. Вечно молодёжь торопится.
+— Hıh. Gençler hep acele eder.
+
+Врач
+Doktor
+
+— Кофе. Самый крепкий, какой есть. Третий вызов за ночь, и все — бабушки с давлением.
+— Kahve. En serti hangisiyse. Gecenin üçüncü çağrısı ve hepsi tansiyonu çıkan nineler.
+
+— Вы тоже по ночам не спите, да? Совет от врача: днём — плотные шторы, а телефон — в другую комнату.
+— Siz de geceleri uyumuyorsunuz, değil mi? Doktordan bir tavsiye: gündüz kalın perdeler, telefon da başka odada.
+
+«Спасибо, доктор. Попробую»
+"Teşekkürler doktor. Deneyeceğim"
+
+«А вы сами так делаете?»
+"Siz de böyle mi yapıyorsunuz?"
+
+[Просто пробить кофе]
+[Sadece kahveyi geçir]
+
+— Никто не пробует. Но сказать я обязан.
+— Kimse denemez. Ama söylemek zorundayım.
+
+Врач смеётся — устало, в кулак.
+Doktor gülüyor - yorgun yorgun, yumruğunun içine.
+
+— Я? Я сплю в машине между вызовами. Не повторяйте за мной.
+— Ben mi? Ben çağrıların arasında arabada uyuyorum. Beni örnek almayın.
+
+— Спасибо. Тихой вам смены.
+— Teşekkürler. Sakin bir vardiya dilerim.
+
+Валера
+Valera
+
+— Здорово! Ритка говорит, у вас тут кофе нормальный и кассир не спит. Проверим.
+— Selam! Rita burada kahvenin fena olmadığını, kasiyerin de uyumadığını söylüyor. Bir bakalım.
+
+— Я днём таксую, а ночью… ночью тоже таксую. Ипотека, брат.
+— Gündüz taksi kullanıyorum, gece de… gece de taksi kullanıyorum. Kredi, kardeşim.
+
+«Держитесь. Кофе за мой счёт»
+"Dayanın. Kahve benden"
+
+«Рита сюда всех возит?»
+"Rita herkesi buraya mı getiriyor?"
+
+«Ваш кофе. Следующий!»
+"Kahveniz. Sıradaki!"
+
+— Вот это сервис! Я тебе клиентов привезу, честное таксистское.
+— İşte hizmet buna derim! Sana müşteri getireceğim, taksici sözü.
+
+— Рита-то? Она тут каждую ночь. Говорит, после октября здесь тихо стало. Как в библиотеке.
+— Rita mı? Her gece burada. Ekimden beri burası sessizleşti diyor. Kütüphane gibi.
+
+— Понял, не дурак. Работаем.
+— Anladım, aptal değilim. İşimize bakalım.
+
+— Здравствуйте… У вас есть что-нибудь, от чего не уснуть? Экзамен в девять, а я на сорок седьмом билете из восьмидесяти.
+— Merhaba… Uykumu kaçıracak bir şeyiniz var mı? Sınavım dokuzda ve seksen sorudan kırk yedincisindeyim.
+
+«Помидор. Витамины, говорят, помогают»
+"Domates. Vitaminlerin işe yaradığını söylüyorlar"
+
+«Задайте мне вопрос из билета»
+"Bana listeden bir soru sorun"
+
+«Идите спать. Утро вечера мудренее»
+"Gidip uyuyun. Sabah ola, hayrola"
+
+— Помидор от сна… Ладно. Хуже уже не будет.
+— Uykuya karşı domates… Peki. Daha kötü olamaz.
+
+— Э-э… «Причины упадка Римской империи»?
+— Ee… "Roma İmparatorluğu'nun çöküşünün nedenleri"?
+
+Вы честно пытаетесь вспомнить. Получается что-то про варваров и налоги.
+Dürüstçe hatırlamaya çalışıyorsun. Barbarlar ve vergiler hakkında bir şeyler çıkıyor.
+
+— Ого. Это лучше, чем у меня в конспекте!
+— Vay. Bu benim notlarımdakinden daha iyi!
+
+— Не могу. Если усну — проснусь к обеду. Но спасибо.
+— Yapamam. Uyursam öğlene kadar uyanmam. Ama teşekkürler.
+
+— Здрасьте! Я на минутку, у меня заказ остывает. Морковку возьму — буду грызть по дороге, как заяц.
+— Merhaba! Bir dakikalığına geldim, siparişim soğuyor. Bir havuç alayım - yolda tavşan gibi kemiririm.
+
+— Сорок второй заказ за смену. Ноги уже не мои.
+— Vardiyadaki kırk ikinci sipariş. Bacaklarımı hissetmiyorum.
+
+«Сорок второй? Да вы герой»
+"Kırk ikinci mi? Siz bir kahramansınız"
+
+«Аккуратнее, там дождь»
+"Dikkat edin, dışarıda yağmur var"
+
+[Молча пробить]
+[Sessizce geçir]
+
+— Скажите это моей коленке.
+— Bunu dizime söyleyin.
+
+— Знаю. Вчера на светофоре чуть не улетел. Спасибо!
+— Biliyorum. Dün ışıklarda az kalsın uçuyordum. Teşekkürler!
+
+— Всё, полетел!
+— Tamam, uçtum!
+
+— Доброй ночи. На рыбалку еду — к пяти утра надо быть на озере. Возьму яблок в дорогу.
+— İyi geceler. Balığa gidiyorum - sabah beşte gölde olmam lazım. Yol için elma alayım.
+
+— Жена говорит: ненормальный. А я говорю: рыба ночью тоже не спит, значит, и мне можно.
+— Karım deli olduğumu söylüyor. Ben de diyorum ki: balık da geceleri uyumuyor, demek ki ben de uyumayabilirim.
+
+«Ни хвоста ни чешуи!»
+"Rastgele!"
+
+«Возьмите меня с собой»
+"Beni de götürün"
+
+«Холодно же сейчас»
+"Ama şimdi hava soğuk"
+
+— К чёрту! Спасибо, сынок.
+— Sağ ol! Teşekkürler, evlat.
+
+Рыбак смеётся.
+Balıkçı gülüyor.
+
+— В шесть сменишься — приезжай. Озеро за мостом. Тишина такая, что слышно, как туман ложится.
+— Altıda vardiyan bitince gel. Göl köprünün ardında. O kadar sessiz ki sisin çöktüğünü duyarsın.
+
+— Холодно. Зато думать ни о чём не надо. Только поплавок и ты.
+— Soğuk. Ama hiçbir şey düşünmek zorunda değilsin. Sadece şamandıra ve sen.
+
+— Вечер добрый. Я из части, что за углом. Ребятам на бутерброды — сыра возьму.
+— İyi akşamlar. Köşedeki itfaiye istasyonundanım. Arkadaşlara sandviç için peynir alayım.
+
+— Ночь сегодня тихая. Тьфу-тьфу. Тихая ночь у нас — самая лучшая.
+— Bu gece sakin. Nazar değmesin. Bizim için sakin gece en iyisidir.
+
+«Пусть так и будет»
+"Öyle kalsın"
+
+«А что у вас было самое страшное?»
+"Başınıza gelen en korkunç şey neydi?"
+
+[Пробить сыр]
+[Peyniri geçir]
+
+— Вот и я говорю.
+— Ben de onu diyorum.
+
+— Самое страшное — не огонь. Самое страшное — когда звонят поздно. Пять минут бы раньше — и всё было бы по-другому.
+— En korkuncu yangın değil. En korkuncu, geç aranmak. Beş dakika erken olsa - her şey başka türlü olurdu.
+
+Он берёт сыр и уходит. Вы ещё долго смотрите на дверь.
+Peyniri alıp gidiyor. Uzun süre kapıya bakıp duruyorsun.
+
+— Спасибо. Не скучай тут.
+— Teşekkürler. Burada sıkılma.
+
+Бабушка
+Nine
+
+— Ой, сынок, не спится мне. Старость. Дай-ка молочка — внуку утром кашу сварю.
+— Ah evladım, uyuyamıyorum. Yaşlılık. Bana biraz süt ver - sabah torunuma lapa yapacağım.
+
+— Ты тут каждую ночь сидишь? Бледный какой. Ешь хоть что-нибудь?
+— Her gece burada mı oturuyorsun? Ne kadar solgunsun. Bir şey yiyor musun bari?
+
+«Ем, бабушка. Иногда»
+"Yiyorum nine. Bazen"
+
+«Не до еды сейчас»
+"Şimdi yemek düşünecek halim yok"
+
+«Спокойной ночи, бабушка»
+"İyi geceler, nine"
+
+Бабушка достаёт из сумки пирожок в салфетке и кладёт на прилавок.
+Nine çantasından peçeteye sarılı bir börek çıkarıp tezgâha koyuyor.
+
+— С капустой. Сама пекла. И не спорь.
+— Lahanalı. Kendim yaptım. Sakın itiraz etme.
+
+— Всем не до еды. А потом — в больницу. Ты смотри мне.
+— Kimsenin yemeğe vakti yok. Sonra da - soluğu hastanede alırlar. Kendine dikkat et.
+
+— И тебе, сынок. Хотя какая у тебя ночь…
+— Sana da evladım. Gerçi senin gecen ne gece…
+
+Музыкант
+Müzisyen
+
+— Привет. Только с концерта. Играли в баре на Заводской: пришло семь человек, трое из них — бармены.
+— Selam. Konserden yeni çıktım. Zavodskaya'daki bir barda çaldık: yedi kişi geldi, üçü barmendi.
+
+— Хочешь, сыграю? Бесплатно. Ну, почти: за яблоко.
+— Çalayım mı? Bedava. Yani, neredeyse: bir elmaya.
+
+«Сыграйте»
+"Çalın"
+
+«Семь человек — это уже публика»
+"Yedi kişi - bu artık bir seyirci kitlesi"
+
+«Здесь нельзя играть»
+"Burada çalamazsınız"
+
+Он садится на ящик у двери и тихо играет что-то медленное. Холодильники гудят в такт.
+Kapının yanındaki bir sandığa oturup sessizce yavaş bir şey çalıyor. Buzdolapları ritme uyup uğulduyor.
+
+— Это про ночь. Названия пока нет. Может, «Касса номер один»?
+— Bu gece hakkında. Henüz adı yok. Belki "Bir Numaralı Kasa"?
+
+— Вот! Вот так и надо думать. Запишу в песню.
+— İşte! Böyle düşünmek lazım. Şarkıya yazacağım.
+
+— Понял. Тишина — тоже музыка. Только скучная.
+— Anladım. Sessizlik de müziktir. Sadece sıkıcı olanı.
+
+Папа
+Baba
+
+— Тсс… Простите. Он только уснул в машине, я на минуту. Молоко — и что-нибудь, чтобы самому не уснуть за рулём.
+— Şşş… Pardon. Arabada daha yeni uyudu, bir dakikalığına geldim. Süt - bir de direksiyonda uyumamam için bir şey.
+
+— Третью ночь катаю его по району. Только в машине и спит.
+— Üçüncü gece onu mahallede gezdiriyorum. Sadece arabada uyuyor.
+
+«Скоро пройдёт. Говорят, к году легче»
+"Yakında geçer. Bir yaşına gelince kolaylaşıyormuş"
+
+[Пробить молоко беззвучно, двумя пальцами]
+[Sütü sessizce, iki parmakla geçir]
+
+«Подождите. Вот, возьмите кофе. За мой счёт»
+"Durun. Alın, bir kahve. Benden"
+
+— Говорят. Я уже никому не верю. Но спасибо.
+— Öyle diyorlar. Artık kimseye inanmıyorum. Ama teşekkürler.
+
+Он благодарно кивает и уходит на цыпочках, хотя ребёнок спит в машине.
+Minnetle başını sallıyor ve parmak uçlarında çıkıyor, bebek arabada uyuyor olsa da.
+
+— Спасибо. Серьёзно, спасибо. Вы не представляете.
+— Teşekkürler. Cidden, teşekkürler. Bilemezsiniz.
+
+— Доброй ночи. Я с улицы, двор мету. Листья, будь они неладны: метёшь, а они опять.
+— İyi geceler. Dışarıdan geliyorum, avluyu süpürüyorum. Şu yapraklar, Allah kahretsin: süpürürsün, yine gelirler.
+
+— Кот ваш рыжий у задней двери — я его не гоняю. Пусть сидит. Каждому нужно место, где ждать.
+— Arka kapınızdaki sarı kediyi kovalamıyorum. Otursun. Herkesin bekleyecek bir yere ihtiyacı var.
+
+«Он ждёт хозяина»
+"Sahibini bekliyor"
+
+«Спасибо, что не гоняете»
+"Kovalamadığınız için teşekkürler"
+
+[Пробить и промолчать]
+[Geçir ve sus]
+
+— Знаю. Все знают. Только никто не говорит.
+— Biliyorum. Herkes biliyor. Ama kimse söylemiyor.
+
+— Да я и сам, бывает, жду. Весну.
+— Ben de bazen beklerim. Baharı.
+
+— Ну, бывай.
+— Eh, hoşça kal.
+
+Мистер Хоббс берёт тыкву. Сегодня он не торопится.
+Bay Hobbs bir balkabağı alıyor. Bu gece acelesi yok.
+
+— Михаила-то нашего жалко. Он мне тыквы до машины носил, у меня спина.
+— Bizim Mihail'e yazık oldu. Balkabaklarımı arabaya kadar taşırdı, belim tutmuyor.
+
+— А до этого — тридцать лет на «Севере». Я, дорогуша, этот завод знаю, когда он ещё «Красной насосной» был. Гаврилова знаю. Тот ещё в девяностые… Ну да ладно.
+— Ondan önce de - otuz yıl Sever'de. Ben o fabrikayı daha Kızıl Pompa Fabrikası'yken bilirim, canım. Gavrilov'u da bilirim. O daha doksanlarda… Neyse, boş ver.
+
+— А кот этот рыжий — Мишкин. Каждую ночь ему сосиску выносил. Вот он и сидит. Ждёт.
+— O sarı kedi de Mişa'nın. Her gece ona bir sosis çıkarırdı. O yüzden orada oturuyor. Bekliyor.
+
+«Что Гаврилов?»
+"Gavrilov ne olmuş?"
+
+«Мне надо работать».
+"Çalışmam lazım."
+
+«Вы когда-нибудь молчали о чём-то, о чём надо было сказать?»
+"Hiç söylemeniz gereken bir şey hakkında sustunuz mu?"
+
+— Гаврилов подписывал все приказы по технике безопасности. Всегда. И в марте тоже, дорогуша. Я-то знаю, кто там что подписывает.
+— Bütün iş güvenliği emirlerini Gavrilov imzalardı. Her zaman. Martta da, canım. Orada kimin neyi imzaladığını ben bilirim.
+
+— Вечно молодёжь…
+— Gençler hep…
+
+Знакомые слова. Только сегодня он не улыбается.
+Tanıdık sözler. Ama bu gece gülümsemiyor.
+
+Хоббс долго молчит.
+Hobbs uzun süre susuyor.
+
+— Марта знает. Больше никто.
+— Marta biliyor. Başka kimse bilmiyor.
+
+Он забирает тыкву и уходит, не попрощавшись.
+Balkabağını alıp vedalaşmadan gidiyor.
+
+{0} берёт кофе. Сегодня он не уходит сразу.
+{0} bir kahve alıyor. Bu gece hemen gitmiyor.
+
+— Мама думает, Миша уехал. В командировку. Я не смог ей сказать.
+— Annem Mişa'nın uzağa gittiğini sanıyor. İş gezisine. Ona söyleyemedim.
+
+— В ту ночь он мне звонил. В два с чем-то. Я видел, что он звонит, — и не взял. Устал. Думал, утром перезвоню.
+— O gece beni aradı. İkiyi geçe. Aradığını gördüm - ve açmadım. Yorgundum. Sabah ararım diye düşündüm.
+
+— Утром мне позвонили из больницы.
+— Sabah beni hastaneden aradılar.
+
+«Вы не могли знать».
+"Bilemezdiniz."
+
+«Он рассчитывал на вас».
+"Size güveniyordu."
+
+«Вы ищете виноватого, чтобы не винить себя».
+"Kendinizi suçlamamak için suçlu arıyorsunuz."
+
+«Той ночью он был не один».
+"O gece yalnız değildi."
+
+— Спасибо. Я никому этого не говорил.
+— Teşekkürler. Bunu kimseye söylememiştim.
+
+Артём долго молчит.
+Artyom uzun süre susuyor.
+
+— Да. Именно на это.
+— Evet. Tam da buna.
+
+Артём уходит, не забрав сдачу.
+Artyom para üstünü almadan gidiyor.
+
+— Что?
+— Ne?
+
+— Так… Хочется думать, что в последнюю ночь рядом кто-то был.
+— Öyle… Son gecesinde yanında birinin olduğunu düşünmek istiyorum.
+
+Артём смотрит на вас. Запоминает.
+Artyom sana bakıyor. Aklında tutuyor.
+
+Лужа натекла за стеллаж. Вы отодвигаете коробки — и видите старый видеорегистратор. На нём мигает зелёная лампочка.
+Su rafın arkasına akmış. Kolileri kenara çekiyorsun - ve eski bir video kaydedici görüyorsun. Üzerinde yeşil bir ışık yanıp sönüyor.
+
+Его забыли отключить, когда ставили новые камеры. Всё это время он писал.
+Yeni kameraları takarken onu kapatmayı unutmuşlar. Bunca zamandır kayıt yapıyormuş.
+
+[Взять]
+[Al]
+
+[Оставить]
+[Bırak]
+
+Регистратор тяжёлый и тёплый. Вы прячете его в свой шкафчик у кассы.
+Kaydedici ağır ve sıcak. Onu kasanın yanındaki dolabına saklıyorsun.
+
+Вы задвигаете коробки обратно.
+Kolileri geri itiyorsun.
+
+— Сосиски для кота берёшь? Правильно. Кто-то же должен.
+— Kedi için sosis mi alıyorsun? Doğru. Birinin alması lazım.
+
+На кассе записка.
+Kasada bir not var.
+
+«Полиция просит старый регистратор за 14 октября. Он где-то на складе. Найди и оставь у кассы — утром заберут. В.П.»
+"Polis 14 Ekim'e ait eski kaydediciyi istiyor. Depoda bir yerde. Bul ve kasanın yanına bırak - sabah alacaklar. V.P."
+
+Регистратор… Тот, что за стеллажом. Утром Виктор Палыч найдёт его сам.
+Kaydedici… Rafın arkasındaki. Sabah Viktor Paliç onu kendisi bulur.
+
+Регистратор у вас, в шкафчике. До утра ещё далеко.
+Kaydedici sende, dolabında. Sabaha daha çok var.
+
+[Подключить к компьютеру в подсобке и посмотреть]
+[Arka odadaki bilgisayara bağla ve izle]
+
+[Не смотреть]
+[İzleme]
+
+Зернистая картинка. Камера над кассой. 14 октября.
+Grenli bir görüntü. Kasanın üstündeki kamera. 14 Ekim.
+
+02:17 — Михаил у кассы. Серое пальто.
+02:17 - Mihail kasada. Gri palto.
+
+02:19 — вы открываете дверь склада. Михаил идёт за вами.
+02:19 - depo kapısını açıyorsun. Mihail peşinden geliyor.
+
+02:39 — вы возвращаетесь. Один. Вытираете лицо рукавом.
+02:39 - geri dönüyorsun. Yalnız. Yüzünü kolunla siliyorsun.
+
+Больше на записи ничего нет.
+Kayıtta başka bir şey yok.
+
+Что делать с регистратором?
+Kaydediciyle ne yapmalı?
+
+[Оставить у кассы как есть]
+[Olduğu gibi kasanın yanına bırak]
+
+[Стереть 14 октября и оставить у кассы]
+[14 Ekim'i sil ve kasanın yanına bırak]
+
+[Сказать, что не нашёл, и спрятать]
+[Bulamadığını söyle ve sakla]
+
+[Разбить и выбросить]
+[Kır ve at]
+
+[Скопировать запись на телефон, а регистратор оставить у кассы]
+[Kaydı telefonuna kopyala, kaydediciyi kasanın yanına bırak]
+
+Регистратор стоит у кассы. Утром его заберут.
+Kaydedici kasanın yanında duruyor. Sabah alacaklar.
+
+Четырнадцатое октября. Удалить? Да. Пустота на месте двадцати минут.
+On dört ekim. Silinsin mi? Evet. Yirmi dakikanın yerinde bir boşluk.
+
+Вы убираете регистратор поглубже в шкафчик.
+Kaydediciyi dolabın en dibine itiyorsun.
+
+Корпус трескается с первого удара. Утром Виктор Палыч будет кричать: «Как это — нет? Он же был!»
+Kasası ilk darbede çatlıyor. Sabah Viktor Paliç bağıracak: "Nasıl yok? Buradaydı!"
+
+Видео копируется на телефон. Сорок секунд. Вы смотрите на полоску загрузки и не дышите.
+Video telefona kopyalanıyor. Kırk saniye. Yükleme çubuğuna bakıyorsun ve nefes almıyorsun.
+
+Белова молча смотрит на дверь склада.
+Belova sessizce depo kapısına bakıyor.
+
+— Вы говорили, что камеры не работают. Брат Соколова нам рассказал. А они работают.
+— Kameraların çalışmadığını söylemiştiniz. Sokolov'un kardeşi bize anlattı. Oysa çalışıyorlar.
+
+— В графике Виктора Павловича вы стоите на ту ночь.
+— Viktor Pavloviç'in programında o gece sizin adınız var.
+
+— Мы заглянули на ваш склад. Крыша сухая.
+— Deponuza bir göz attık. Çatı kupkuru.
+
+Орлов и Белова. Орлов берёт кофе. Белова не берёт ничего.
+Orlov ve Belova. Orlov kahve alıyor. Belova hiçbir şey almıyor.
+
+Белова смотрит на служебную дверь.
+Belova arka kapıya bakıyor.
+
+— Хорошей смены.
+— İyi vardiyalar.
+
+Они ждут ответа.
+Cevap bekliyorlar.
+
+«Я продавец, не техник. Не помню».
+"Ben satıcıyım, teknisyen değil. Hatırlamıyorum."
+
+«Наверное, я перепутал».
+"Galiba karıştırdım."
+
+«Михаил приходил. Он позвал меня выйти. Мы поговорили, и он ушёл».
+"Mihail geldi. Beni dışarı çağırdı. Konuştuk, sonra gitti."
+
+— Надеюсь, в следующий раз ваши ответы будут точнее.
+— Umarım bir dahaki sefere cevaplarınız daha net olur.
+
+— Бывает.
+— Olur böyle şeyler.
+
+Белова смотрит на дверь склада.
+Belova depo kapısına bakıyor.
+
+— Куда ушёл?
+— Nereye gitti?
+
+— …Я не смотрел.
+— …Bakmadım.
+
+— Это первый ответ за сегодня, который похож на правду. Почти.
+— Bu gece duyduğum, gerçeğe benzeyen ilk cevap bu. Neredeyse.
+
+— Миша говорил: самое страшное — не не сказать правду. Самое страшное — сказать её слишком поздно.
+— Mişa derdi ki: en korkuncu gerçeği söylememek değil. En korkuncu, onu çok geç söylemek.
+
+— Мне тоже иногда хочется найти работу, где от меня ничего не зависит.
+— Ben de bazen hiçbir şeyin bana bağlı olmadığı bir iş bulmak istiyorum.
+
+— Люди думают, молчание ничего не меняет. Иногда это самое громкое признание.
+— İnsanlar susmanın hiçbir şeyi değiştirmediğini sanır. Bazen o, en gürültülü itiraftır.
+
+Сигналит грузовик. Но не у входа — у служебной двери.
+Bir kamyon korna çalıyor. Ama girişte değil - arka kapıda.
+
+Скрежет ключа в замке. Гена открывает служебную дверь сам — новым ключом Виктора Палыча.
+Kilitte bir anahtar gıcırdıyor. Gena arka kapıyı kendisi açıyor - Viktor Paliç'in yeni anahtarıyla.
+
+— Там машины, мне не развернуться. Хорошо хоть Палыч ключ дал, а то бы ты опять «потерял».
+— Orada arabalar var, dönemiyorum. İyi ki Paliç anahtar verdi, yoksa sen yine "kaybederdin".
+
+Служебная дверь открыта впервые за три недели. Идёт дождь. Кот сидит на пандусе — на одном и том же месте.
+Arka kapı üç haftadır ilk kez açık. Yağmur yağıyor. Kedi rampada oturuyor - hep aynı yerde.
+
+Гена ставит коробки у ворот склада, хлопает дверью кабины и уезжает.
+Gena kolileri depo kapısının önüne bırakıyor, kabin kapısını çarpıp gidiyor.
+
+Некоторые воспоминания не возвращаются. Они никуда не уходили.
+Bazı anılar geri gelmez. Çünkü hiç gitmemişlerdir.
+
+14 октября. 02:21. Пандус. Дождь.
+14 Ekim. 02:21. Rampa. Yağmur.
+
+— Здесь оригинальные журналы. Всё. Кто приказал, кто выполнил, во сколько.
+— İşte orijinal defterler. Her şey. Kim emir verdi, kim uyguladı, saat kaçta.
+
+— Я же сказал — не хочу в этом участвовать.
+— Sana söyledim - buna karışmak istemiyorum.
+
+— Ты уже участвуешь. С марта.
+— Zaten karıştın. Marttan beri.
+
+— Я просто продал ему сигареты.
+— Ben ona sadece sigara sattım.
+
+— А я просто выключил сигнализацию. По приказу. А потом Пашу хоронили в закрытом гробу.
+— Ben de sadece alarmı kapattım. Emirle. Sonra Pavel'i kapalı tabutla gömdüler.
+
+— Завтра я иду в полицию. Журналов мало — скажут, что я их подделал. Мне нужен свидетель. Ты слышал его звонок. Вдвоём нам поверят.
+— Yarın polise gidiyorum. Defterler yetmez - sahte olduklarını söylerler. Bir tanığa ihtiyacım var. Sen onun telefon konuşmasını duydun. İkimize birlikte inanırlar.
+
+— Я взял у них деньги, Миш. Я отдал им запись с камеры. Ты знаешь, как это будет выглядеть?
+— Onlardan para aldım, Mişa. Onlara kamera kaydını verdim. Bunun nasıl görüneceğini biliyor musun?
+
+— Знаю. Поэтому тебе и надо прийти самому. Пока не поздно.
+— Biliyorum. İşte bu yüzden kendin gelmen lazım. Çok geç olmadan.
+
+Прошлое не изменится. Но что вы признаёте себе — решаете вы.
+Geçmiş değişmeyecek. Ama kendine neyi itiraf edeceğine sen karar verirsin.
+
+«Я пойду с тобой».
+"Seninle geleceğim."
+
+«Меня посадят. Ты этого не понимаешь».
+"Beni hapse atarlar. Sen bunu anlamıyorsun."
+
+«Отдай мне. Я сам решу».
+"Onu bana ver. Kendim karar veririm."
+
+Михаил улыбается и протягивает флешку. Вы тянетесь за ней — и хватаете его за руку.
+Mihail gülümseyip flaş belleği uzatıyor. Ona uzanıyorsun - ve elini yakalıyorsun.
+
+— А если я передумаю?
+— Ya fikrimi değiştirirsem?
+
+— Я понимаю. Я тоже рискую.
+— Anlıyorum. Ben de risk alıyorum.
+
+Михаил прячет флешку в карман. Вы хватаете его за руку.
+Mihail flaş belleği cebine koyuyor. Elini yakalıyorsun.
+
+— Ты в марте уже решил сам. Я думал, ты передумал.
+— Sen martta kararını kendin verdin. Fikrini değiştirdin sanmıştım.
+
+Михаил разворачивается к двери. Вы хватаете его за плечо.
+Mihail kapıya dönüyor. Omzundan yakalıyorsun.
+
+Борьба. Толчок. Михаил падает и ударяется головой о край пандуса. Флешка скользит по мокрому бетону.
+Boğuşma. Bir itiş. Mihail düşüyor ve başını rampanın kenarına çarpıyor. Flaş bellek ıslak betonun üstünde kayıyor.
+
+— Миш?
+— Mişa?
+
+Ответа нет. Вы садитесь рядом и достаёте телефон.
+Cevap yok. Yanına oturup telefonunu çıkarıyorsun.
+
+На экране набрано: 112.
+Ekranda tuşlanmış: 112.
+
+[Вызов]
+[Ara]
+
+Гудок… 1… 2… 3… 4…
+Çalıyor… 1… 2… 3… 4…
+
+Палец сам нажимает «Сбросить».
+Parmağın kendiliğinden "Kapat"a basıyor.
+
+В памяти ты всегда нажимаешь. И всегда сбрасываешь.
+Hafızanda hep arıyorsun. Ve hep kapatıyorsun.
+
+Вы поднимаете флешку. Уходите внутрь. Закрываете дверь. В 02:50 пробиваете кофе Рите.
+Flaş belleği alıyorsun. İçeri giriyorsun. Kapıyı kapatıyorsun. Saat 02:50'de Rita'nın kahvesini geçiriyorsun.
+
+Пандус. Сейчас. Вы стоите с коробкой в руках. Машина Гены давно уехала.
+Rampa. Şimdi. Elinde bir koliyle duruyorsun. Gena'nın kamyonu çoktan gitti.
+
+Кот сидит у двери и смотрит на вас.
+Kedi kapının önünde oturup sana bakıyor.
+
+(тихо) — Я мог позвонить. Я просто мог позвонить.
+(sessizce) — Arayabilirdim. Sadece arayabilirdim.
+
+Смена закончилась. Вы сидите на ящике у кассы. Магазин тихий.
+Vardiya bitti. Kasanın yanındaki bir sandığın üstünde oturuyorsun. Dükkân sessiz.
+
+«Я виноват».
+"Suçlu benim."
+
+«Я не хотел, чтобы он умер».
+"Ölmesini istemedim."
+
+«Он сам поставил меня в это положение».
+"Beni bu duruma kendisi soktu."
+
+«Я толкнул его. Я набрал и сбросил. Он прожил до утра. Сэм сказала — на час раньше, и…
+"Onu ittim. Aradım ve kapattım. Sabaha kadar yaşadı. Sam dedi ki - bir saat erken olsa…
+
+А теперь его брат каждую ночь покупает у меня кофе».
+Şimdi de kardeşi her gece benden kahve alıyor."
+
+«Я не хотел. Но я ушёл. И это уже было моё решение».
+"İstemedim. Ama çekip gittim. Ve bu artık benim kararımdı."
+
+«Он мог не приходить. Мог дать мне время…
+"Gelmeyebilirdi. Bana zaman tanıyabilirdi…
+
+Тогда почему я не сплю?»
+O zaman neden uyuyamıyorum?"
+
+На складе, среди коробок из-под тыкв, стоит одна. Вы знаете, что в ней.
+Depoda, balkabağı kolilerinin arasında bir tanesi duruyor. İçinde ne olduğunu biliyorsun.
+
+(Решить, что с ней делать, можно у шкафчика справа от кассы: [E].)
+(Onunla ne yapacağına kasanın sağındaki dolapta karar verebilirsin: [E].)
+
+Звонит телефон на кассе.
+Kasadaki telefon çalıyor.
+
+— Регистратор кто-то чистил. Ровно за четырнадцатое. Мы поговорим.
+— Biri kaydediciyi temizlemiş. Tam da on dördünü. Konuşacağız.
+
+Гудки.
+Meşgul sesi.
+
+Дорогое пальто. На Заводской стоит его машина. Он ничего не покупает.
+Pahalı bir palto. Arabası Zavodskaya'da duruyor. Hiçbir şey almıyor.
+
+— А, кассир. Давно не виделись. Хорошо устроились. Тихо.
+— Ah, kasiyer. Görüşmeyeli uzun zaman oldu. İyi yerleşmişsiniz. Sessiz.
+
+— Я знаю, что Соколов перед смертью кое-что нашёл. И знаю, что шёл он в ту ночь сюда. Не к брату. Сюда.
+— Sokolov'un ölmeden önce bir şey bulduğunu biliyorum. O gece buraya geldiğini de biliyorum. Kardeşine değil. Buraya.
+
+— Если эта вещь у вас — я хотел бы её получить. На тех же условиях, что в марте. Даже лучше.
+— O şey sizdeyse - almak isterim. Martta olduğu gibi aynı şartlarla. Hatta daha iyisi.
+
+— А если нет — подумайте, как будет выглядеть кассир, который взял деньги и отдал запись. Вы ведь тоже в этом деле. С марта.
+— Değilse - para alıp kaydı teslim eden bir kasiyerin nasıl görüneceğini bir düşünün. Siz de bu işin içindesiniz. Marttan beri.
+
+Он ждёт.
+Bekliyor.
+
+[Незаметно включить запись на телефоне]
+[Telefonda gizlice kaydı başlat]
+
+«У меня ничего нет».
+"Bende hiçbir şey yok."
+
+«Сколько?»
+"Ne kadar?"
+
+«Она у меня. Вы её не получите».
+"O bende. Onu alamayacaksınız."
+
+«Хоббс говорил, вы и в девяностые…»
+"Hobbs, doksanlarda da sizin…"
+
+[Отдать флешку]
+[Flaş belleği ver]
+
+— Конечно.
+— Elbette.
+
+Он оставляет на прилавке карточку с номером.
+Tezgâha numarasının yazılı olduğu bir kart bırakıyor.
+
+— Предложение в силе. До конца недели.
+— Teklif geçerli. Hafta sonuna kadar.
+
+— Пятьсот. Наличными. Сегодня, завтра — когда скажете.
+— Beş yüz. Nakit. Bugün, yarın - ne zaman isterseniz.
+
+Номер он оставляет на прилавке. Вы кладёте её в шкафчик у кассы — оттуда и позвонить можно.
+Numarasını tezgâha bırakıyor. Kartı kasanın yanındaki dolabına koyuyorsun - oradan arayabilirsin de.
+
+— Вы не понимаете, во что лезете.
+— Neye bulaştığınızın farkında değilsiniz.
+
+Он уходит. Машина на Заводской стоит ещё долго.
+Gidiyor. Arabası Zavodskaya'da daha uzun süre duruyor.
+
+Гаврилов впервые теряет самообладание.
+Gavrilov ilk kez soğukkanlılığını kaybediyor.
+
+— Хоббс? Старый… Что он вам наплёл? Я в марте сделал то, что делал всегда: чтобы завод работал. Соколов выключил — Соколов и ответил.
+— Hobbs mu? O yaşlı… Size ne saçmaladı? Ben martta hep yaptığım şeyi yaptım: fabrika çalışsın diye. Sokolov kapattı - Sokolov da hesabını verdi.
+
+— …Забудьте.
+— …Unutun.
+
+Гаврилов кладёт на прилавок конверт. Толстый.
+Gavrilov tezgâha bir zarf koyuyor. Kalın bir zarf.
+
+Дверь закрывается. Тишина.
+Kapı kapanıyor. Sessizlik.
+
+— Брат пишет про человека, который испугался. Кто-то с «Севера». Я найду его.
+— Kardeşim korkan bir adamdan bahsediyor. Sever'den biri. Onu bulacağım.
+
+«Артём… подожди».
+"Artyom… bekle."
+
+Алиса покупает конверты.
+Alisa zarf alıyor.
+
+— Раньше письмо можно было не отправить. Теперь сообщение уходит, даже если передумал.
+— Eskiden bir mektubu göndermemek mümkündü. Şimdi fikrini değiştirsen bile mesaj gidiyor.
+
+Она ждёт сдачу.
+Para üstünü bekliyor.
+
+[Пробить конверты]
+[Zarfları geçir]
+
+[Положить флешку в конверт и отдать: «Кто-то оставил на складе. Похоже, Михаила»]
+[Flaş belleği bir zarfa koyup ver: "Biri depoda bırakmış. Mihail'in gibi duruyor"]
+
+— Михаил говорил, что у него есть свидетель. Кто-то слышал, как Гаврилов той ночью отдавал приказ. Имени он не называл: человек и так напуган. Михаил его жалел. Говорил — он не злой, он просто боится.
+— Mihail bir tanığı olduğunu söylüyordu. Biri o gece Gavrilov'un emir verdiğini duymuş. Adını hiç söylemedi: adam zaten korkmuş. Mihail ona acıyordu. Kötü biri değil, sadece korkuyor derdi.
+
+— В ту ночь Миша шёл к нему. Мне кажется, этот человек знает, что случилось. Я хочу его найти.
+— O gece Mişa ona gidiyordu. Bence o adam ne olduğunu biliyor. Onu bulmak istiyorum.
+
+Она говорит это, глядя на витрину, а не на вас.
+Bunu sana değil, vitrine bakarak söylüyor.
+
+«Я помогу вам его найти».
+"Onu bulmanıza yardım edeceğim."
+
+«Не ищите. Это опасно».
+"Aramayın. Tehlikeli."
+
+«Это был я».
+"O bendim."
+
+«Знаете, мне кажется, вы сами что-то скрываете».
+"Biliyor musunuz, bence asıl siz bir şey saklıyorsunuz."
+
+— Правда? Спасибо. Я зайду ещё.
+— Gerçekten mi? Teşekkürler. Yine uğrarım.
+
+— Для кого?
+— Kimin için?
+
+Алиса садится на ящик у кассы. Долго молчит.
+Alisa kasanın yanındaki bir sandığa oturuyor. Uzun süre susuyor.
+
+— Он шёл к вам. С тем, что я ему дала.
+— Size geliyordu. Ona verdiğim şeyle.
+
+— Я не буду звонить в полицию.
+— Polisi aramayacağım.
+
+— Скажите Артёму. Сами. Я дам вам два дня.
+— Artyom'a söyleyin. Kendiniz. Size iki gün veriyorum.
+
+Алиса смотрит на вас очень долго.
+Alisa sana çok uzun süre bakıyor.
+
+Она понимает. И ничего не говорит.
+Anlıyor. Ve hiçbir şey söylemiyor.
+
+— Господи… Спасибо. Я знаю, что с этим делать.
+— Tanrım… Teşekkürler. Bununla ne yapacağımı biliyorum.
+
+— Что?..
+— Ne?..
+
+Она уходит, не попрощавшись.
+Vedalaşmadan gidiyor.
+
+— Алиса говорит, она отдавала тебе письмо. Для меня. Где оно?
+— Alisa sana bir mektup verdiğini söylüyor. Benim için. Nerede o?
+
+«Я его выбросил».
+"Attım."
+
+«Не было никакого письма».
+"Hiç mektup falan yoktu."
+
+— Выбросил.
+— Attın demek.
+
+Больше он ничего не говорит.
+Başka hiçbir şey söylemiyor.
+
+— У Алисы есть копия. Она мне показала. Не ври мне.
+— Alisa'da bir kopyası var. Bana gösterdi. Bana yalan söyleme.
+
+— В восемьдесят шестом на «Насосной» погиб парень. Мой сменщик. Я знал, кто виноват, — я и мастер. Мастер сказал — промолчим. Я промолчал.
+— Seksen altıda Pompa Fabrikası'nda bir genç öldü. Benden vardiyayı devralan çocuk. Kimin suçlu olduğunu biliyordum - ben ve ustabaşı. Ustabaşı susalım dedi. Ben de sustum.
+
+— Сорок лет, дорогуша. Марта знает. Пирог печёт. А я всё равно каждую ночь на ту смену возвращаюсь.
+— Kırk yıl, canım. Marta biliyor. Turtasını yapıyor. Ama ben yine de her gece o vardiyaya dönüyorum.
+
+— Не будь мной, сынок.
+— Benim gibi olma, evlat.
+
+«Спасибо, мистер Хоббс».
+"Teşekkürler, Bay Hobbs."
+
+[Рассказать ему правду]
+[Ona gerçeği anlat]
+
+Он кивает и уходит со своей тыквой.
+Başını sallayıp balkabağıyla gidiyor.
+
+Хоббс слушает, не перебивая. Потом кладёт руку вам на плечо.
+Hobbs sözünü kesmeden dinliyor. Sonra elini omzuna koyuyor.
+
+— Значит, ещё не поздно, сынок. Мне тогда этого никто не сказал.
+— Demek ki henüz geç değil, evlat. O zaman bana bunu kimse söylememişti.
+
+— Две шоколадки. Как обычно.
+— İki çikolata. Her zamanki gibi.
+
+«Тот парень, про которого вы рассказывали… Если бы вы знали, кто его оставил — что бы вы сделали?»
+"Bahsettiğiniz o çocuk… Onu kimin bıraktığını bilseydiniz - ne yapardınız?"
+
+[Рассказать Сэм правду]
+[Sam'e gerçeği anlat]
+
+«Хорошей ночи, Сэм».
+"İyi geceler, Sam."
+
+— Не знаю. Наверное, спросила бы — почему.
+— Bilmiyorum. Herhalde nedenini sorardım.
+
+— А потом сказала бы ему пойти и рассказать. Пока он ещё может сам.
+— Sonra da ona gidip anlatmasını söylerdim. Henüz kendisi yapabilirken.
+
+Вы говорите. Коротко. Пандус, флешка, звонок.
+Anlatıyorsun. Kısaca. Rampa, flaş bellek, arama.
+
+Сэм отходит от кассы.
+Sam kasadan uzaklaşıyor.
+
+— Я держала его за руку в шесть утра.
+— Sabah altıda onun elini tutuyordum.
+
+Она уходит, не взяв шоколадку.
+Çikolatayı almadan gidiyor.
+
+— И вам.
+— Size de.
+
+Рита серьёзна. Сегодня её счётчик не тикает.
+Rita ciddi. Bu gece taksimetresi işlemiyor.
+
+— Ко мне полиция приходила. Спрашивали про ту ночь. Я сказала, что приду завтра. Подумать хотела.
+— Bana polis geldi. O geceyi sordular. Yarın geleceğimi söyledim. Düşünmek istedim.
+
+— Ты был мокрый. Ты стоял за кассой и трясся. Я тогда решила, что ты болеешь.
+— Islaktın. Kasanın arkasında durmuş titriyordun. O zaman hasta olduğunu sanmıştım.
+
+«Скажи им, как было».
+"Onlara nasıl olduysa öyle anlat."
+
+«Не говори им ничего. Пожалуйста».
+"Onlara hiçbir şey söyleme. Lütfen."
+
+«Мне нечего скрывать».
+"Saklayacak bir şeyim yok."
+
+— Ты понимаешь, что ты сейчас сказал?
+— Az önce ne söylediğinin farkında mısın?
+
+— Ради тебя. Не ради них.
+— Senin için. Onlar için değil.
+
+— Тогда расскажу как есть.
+— O zaman olduğu gibi anlatırım.
+
+Рита долго смотрит на вас. Потом уходит.
+Rita sana uzun süre bakıyor. Sonra gidiyor.
+
+Кот запрыгивает на прилавок. В магазине пусто. Только гудят холодильники.
+Kedi tezgâha zıplıyor. Dükkân boş. Sadece buzdolapları uğulduyor.
+
+[Рассказать коту]
+[Kediye anlat]
+
+[Погладить кота]
+[Kediyi sev]
+
+— Я толкнул его, Пломбир. А потом пошёл продавать кофе.
+— Onu ittim, Kaymak. Sonra da gidip kahve sattım.
+
+— Я толкнул его. А потом пошёл продавать кофе.
+— Onu ittim. Sonra da gidip kahve sattım.
+
+Кот не уходит.
+Kedi gitmiyor.
+
+Мур-р-р. Тёплый, тяжёлый, живой.
+Mırrr. Sıcak, ağır, canlı.
+
+— Я сказала им как было. Не обижайся. Я двенадцать часов за рулём — мне нельзя ещё и это везти.
+— Onlara nasıl olduysa anlattım. Kızma. On iki saattir direksiyondayım - bunu da taşıyamam.
+
+Артём заходит. Кофе он не берёт. Кладёт на прилавок то, что у него есть.
+Artyom içeri giriyor. Kahve almıyor. Elinde ne varsa tezgâha koyuyor.
+
+Чек. Мятый, промокший и высохший.
+Fiş. Buruşuk, ıslanıp kurumuş.
+
+Письмо Михаила.
+Mihail'in mektubu.
+
+Телефон. На экране — кадры с камеры над кассой. Полиция показала ему запись.
+Bir telefon. Ekranda kasanın üstündeki kameranın görüntüleri. Polis ona kaydı göstermiş.
+
+— Рита сказала, ты был мокрый.
+— Rita ıslak olduğunu söyledi.
+
+— Знаешь, кто звонил в 112 в ту ночь? Не брат. Звонили с твоего номера. В 02:34. Четыре секунды.
+— O gece 112'yi kim aradı, biliyor musun? Kardeşim değil. Arama senin numarandan yapılmış. 02:34'te. Dört saniye.
+
+— Я не могу ничего доказать. Я просто спрашиваю. Как человек человека.
+— Hiçbir şey kanıtlayamam. Sadece soruyorum. İnsan insana.
+
+— Ты был здесь той ночью. Он вышел с тобой. И не вернулся.
+— O gece buradaydın. Seninle dışarı çıktı. Ve geri dönmedi.
+
+— Я не пришёл драться. Я хочу знать, что было.
+— Kavga etmeye gelmedim. Ne olduğunu bilmek istiyorum.
+
+«Да. Я расскажу всё».
+"Evet. Her şeyi anlatacağım."
+
+«Мы спорили. Он упал. Я ушёл».
+"Tartıştık. Düştü. Ben gittim."
+
+«Ты ошибаешься».
+"Yanılıyorsun."
+
+«Спроси Алису. Она что-то знает».
+"Alisa'ya sor. O bir şey biliyor."
+
+[Молча показать запись с камеры на телефоне]
+[Telefondaki kamera kaydını sessizce göster]
+
+«Я говорил тебе: той ночью он был не один. Он был со мной».
+"Sana söylemiştim: o gece yalnız değildi. Benimleydi."
+
+[Молча выйти через служебную дверь]
+[Sessizce arka kapıdan çık]
+
+Вы молча разворачиваете телефон экраном к Артёму. На видео вы открываете дверь склада. Михаил идёт за вами.
+Telefonun ekranını sessizce Artyom'a çeviriyorsun. Videoda depo kapısını açıyorsun. Mihail peşinden geliyor.
+
+— Почему ты мне это показываешь?
+— Bunu bana neden gösteriyorsun?
+
+— Потому что вслух я не могу.
+— Çünkü yüksek sesle söyleyemiyorum.
+
+— Мы поспорили. Он упал. Я испугался и ушёл.
+— Tartıştık. Düştü. Korktum ve gittim.
+
+— Люди не умирают от того, что падают.
+— İnsanlar sadece düştükleri için ölmez.
+
+— Я сказал всё, что могу.
+— Söyleyebileceğim her şeyi söyledim.
+
+— Я хочу тебе верить. Но каждый раз, когда ты говоришь «всё», я вспоминаю, что Мише кто-то тоже сказал «всё» — и ушёл.
+— Sana inanmak istiyorum. Ama her "her şey" dediğinde, birinin Mişa'ya da "bu kadar" deyip gittiğini hatırlıyorum.
+
+— Тогда дальше — с полицией.
+— O zaman bundan sonrası polisle.
+
+— Ты ошибаешься.
+— Yanılıyorsun.
+
+— Я надеялся, что ошибаюсь.
+— Yanıldığımı umuyordum.
+
+— Знаешь, зачем я сюда ходил? Не убийцу искать. Хотел найти того, кто видел его последним. Узнать, каким он был в тот вечер.
+— Buraya neden geldiğimi biliyor musun? Katil aramak için değil. Onu son gören kişiyi bulmak istiyordum. O akşam nasıl biri olduğunu öğrenmek.
+
+— Теперь я знаю достаточно.
+— Artık yeterince biliyorum.
+
+— Спроси Алису. Она что-то знает. Это она дала ему журналы — и знала, куда он идёт.
+— Alisa'ya sor. O bir şey biliyor. Ona defterleri o verdi - ve nereye gittiğini biliyordu.
+
+— Ты только что сказал, что ничего не знаешь о той ночи. А теперь знаешь, чего хотела Алиса?
+— Az önce o gece hakkında hiçbir şey bilmediğini söyledin. Şimdi de Alisa'nın ne istediğini mi biliyorsun?
+
+Он уходит. Медленно.
+Gidiyor. Yavaşça.
+
+Вы выходите из-за кассы. Артём смотрит вам в спину.
+Kasanın arkasından çıkıyorsun. Artyom sırtına bakıyor.
+
+[Оставить флешку на кассе и уйти]
+[Flaş belleği kasada bırak ve git]
+
+[Уйти]
+[Git]
+
+Служебная дверь. Пандус. Дождь.
+Arka kapı. Rampa. Yağmur.
+
+— Он пришёл ко мне. С флешкой. Он хотел, чтобы мы вместе пошли в полицию — рассказать про март. Про «Север». Я испугался.
+— Bana geldi. Flaş bellekle. Birlikte polise gidip martı anlatmamızı istedi. Sever'i. Ben korktum.
+
+— Мы дрались за флешку. Я толкнул его. Он ударился. Я набрал скорую и сбросил.
+— Flaş bellek için kavga ettik. Onu ittim. Başını çarptı. Ambulansı aradım ve kapattım.
+
+— Потом я вернулся сюда. И продавал кофе до шести утра.
+— Sonra buraya döndüm. Ve sabah altıya kadar kahve sattım.
+
+Артём отступает от кассы.
+Artyom kasadan geri çekiliyor.
+
+— Я каждую ночь приходил и рассказывал тебе о нём.
+— Her gece gelip sana ondan bahsettim.
+
+— Я знаю.
+— Biliyorum.
+
+— Нет. Ты не знаешь.
+— Hayır. Bilmiyorsun.
+
+Флешка. Она всё ещё у вас.
+Flaş bellek. Hâlâ sende.
+
+[Положить флешку на прилавок]
+[Flaş belleği tezgâha koy]
+
+[Промолчать о ней]
+[Onun hakkında sus]
+
+— Здесь то, что он нёс. Это надо отдать. Его имя должно быть чистым.
+— Taşıdığı şey bu. Teslim edilmesi lazım. Adı temize çıkmalı.
+
+Артём долго смотрит на флешку. Потом на письмо.
+Artyom uzun süre flaş belleğe bakıyor. Sonra mektuba.
+
+«Не делай из него чудовище, пока не узнаешь».
+"Öğrenene kadar ondan bir canavar yaratma."
+
+— Он хотел, чтобы вы пошли вместе.
+— İkinizin birlikte gitmenizi istemişti.
+
+— Закрывай кассу. Пойдём.
+— Kasayı kapat. Gidelim.
+
+Артём достаёт телефон и набирает номер.
+Artyom telefonunu çıkarıp bir numara arıyor.
+
+— Журналы в полицию отправил я. Без имени.
+— Defterleri polise ben gönderdim. İsimsiz.
+
+— …Зачем? Чтобы мы тебя благодарили?
+— …Neden? Sana teşekkür edelim diye mi?
+
+Журналов больше нет. Есть только то, что вы сказали.
+Defterler artık yok. Sadece söylediklerin var.
+
+Белова с ордером. С ней двое в форме.
+Elinde arama kararıyla Belova. Yanında iki üniformalı polis.
+
+— Обыск склада. Отойдите от кассы, пожалуйста.
+— Depoda arama yapılacak. Lütfen kasadan uzaklaşın.
+
+Через сорок минут Белова выходит со склада. В пакете для улик — то, что вы прятали.
+Kırk dakika sonra Belova depodan çıkıyor. Delil torbasında - sakladığın şeyler.
+
+— Не уезжайте из города.
+— Şehirden ayrılmayın.
+
+Через сорок минут Белова выходит со склада. Пакет для улик пустой.
+Kırk dakika sonra Belova depodan çıkıyor. Delil torbası boş.
+
+— Пока всё.
+— Şimdilik bu kadar.
+
+Колокольчик. Это Орлов. За ним — Белова.
+Zil. Gelen Orlov. Arkasında Belova.
+
+Колокольчик. Никого. Ветер.
+Zil. Kimse yok. Rüzgâr.
+
+Артём больше не придёт.
+Artyom bir daha gelmeyecek.
+
+Звонит телефон на кассе. Номер вы знаете.
+Kasadaki telefon çalıyor. Numarayı biliyorsun.
+
+Вы набираете номер с карточки Гаврилова.
+Gavrilov'un kartındaki numarayı arıyorsun.
+
+— Последнее предложение. Шестьсот. Завтра будет поздно.
+— Son teklif. Altı yüz. Yarın çok geç olacak.
+
+— Слушаю. Надумали?
+— Dinliyorum. Karar verdiniz mi?
+
+«Да. Приезжайте».
+"Evet. Gelin."
+
+Через пятнадцать минут у входа останавливается его машина. Конверт. Флешка.
+On beş dakika sonra girişte arabası duruyor. Bir zarf. Flaş bellek.
+
+Визитка: «Орлов. Следственный отдел». Номер от руки на обороте.
+Kartvizit: "Orlov. Soruşturma Bürosu". Arkasında elle yazılmış bir numara.
+
+[Набрать номер]
+[Numarayı ara]
+
+[Положить визитку обратно]
+[Kartviziti geri koy]
+
+(сонный голос) — Орлов.
+(uykulu bir ses) — Orlov.
+
+— Это кассир. С Заводской. Я… хочу рассказать про четырнадцатое.
+— Ben kasiyer. Zavodskaya'daki dükkândan. Ben… on dördünü anlatmak istiyorum.
+
+(пауза) — Я буду через двадцать минут. Не закрывайтесь.
+(sessizlik) — Yirmi dakikaya oradayım. Kapatmayın.
+
+Визитка ложится обратно под прилавок.
+Kartvizit tezgâhın altına geri dönüyor.
+
+Ваш шкафчик у кассы: сменная футболка, визитки, мобильный телефон.
+Kasanın yanındaki dolabın: yedek tişört, kartvizitler, cep telefonu.
+
+[Прочитать письмо]
+[Mektubu oku]
+
+[Перечитать письмо]
+[Mektubu yeniden oku]
+
+[Спрятать письмо в шкафчик]
+[Mektubu dolaba sakla]
+
+[Достать письмо из шкафчика и прочитать]
+[Mektubu dolaptan çıkar ve oku]
+
+[Уничтожить письмо]
+[Mektubu yok et]
+
+[Сходить на склад за флешкой из коробки с тыквами]
+[Balkabağı kolisindeki flaş bellek için depoya git]
+
+[Отнести флешку обратно на склад, в коробку]
+[Flaş belleği depoya, koliye geri götür]
+
+[Бросить флешку в мусорный пресс]
+[Flaş belleği çöp presine at]
+
+[Отправить флешку Орлову по почте, без имени]
+[Flaş belleği postayla Orlov'a gönder, isimsiz]
+
+[Позвонить Гаврилову]
+[Gavrilov'u ara]
+
+[Позвонить Орлову]
+[Orlov'u ara]
+
+[Закрыть]
+[Kapat]
+
+Письмо лежит в шкафчике, под сменной футболкой.
+Mektup dolapta, yedek tişörtün altında duruyor.
+
+Коробка из-под тыкв. На дне, под картонной прокладкой, — флешка.
+Bir balkabağı kolisi. Dibinde, karton altlığın altında - flaş bellek.
+
+Она лёгкая. Почти ничего не весит.
+Hafif. Neredeyse hiçbir ağırlığı yok.
+
+Флешка снова на дне коробки, среди сотни таких же коробок.
+Flaş bellek yine kolinin dibinde, aynı yüzlerce kolinin arasında.
+
+Бумага рвётся легко. Обрывки — в мусорный контейнер. Обратно уже не собрать.
+Kâğıt kolayca yırtılıyor. Parçalar çöp konteynerine. Artık geri birleştirilemez.
+
+Пресс опускается со скрипом. Внутри что-то тихо хрустит.
+Pres gıcırdayarak iniyor. İçeride bir şey sessizce çatırdıyor.
+
+Правда о «Севере» больше не всплывёт.
+Sever hakkındaki gerçek artık asla ortaya çıkmayacak.
+
+Конверт, адрес с визитки, марка. Утром почтальон заберёт его из ящика у входа.
+Bir zarf, kartvizitteki adres, bir pul. Sabah postacı onu girişteki kutudan alacak.
+
+Служебная дверь. На ней табличка, написанная от руки: «НЕ ОТКРЫВАТЬ. ГРУЗИМ С ПЕРЕДНЕГО ВХОДА».
+Arka kapı. Üstünde elle yazılmış bir tabela: "AÇMAYIN. YÜKLEME ÖN GİRİŞTEN".
+
+Служебная дверь. За ней пандус.
+Arka kapı. Arkasında rampa var.
+
+Снаружи у двери сидит рыжий кот. Смотрит на дверь.
+Kapının dışında sarı bir kedi oturuyor. Kapıya bakıyor.
+
+[Открыть]
+[Aç]
+
+[Покормить кота] ($3)
+[Kediyi besle] ($3)
+
+[Прогнать кота]
+[Kediyi kovala]
+
+[Позвать: «Пломбир!»]
+[Seslen: "Kaymak!"]
+
+[Выйти через служебную дверь и не вернуться]
+[Arka kapıdan çık ve bir daha dönme]
+
+[Отойти]
+[Uzaklaş]
+
+Кот ест. Но смотрит на дверь, а не на вас.
+Kedi yiyor. Ama sana değil, kapıya bakıyor.
+
+В кассе нет даже трёх долларов на корм.
+Kasada mama için üç dolar bile yok.
+
+Кот уходит. Завтра он снова будет здесь.
+Kedi gidiyor. Yarın yine burada olacak.
+
+Кот поднимает голову. Впервые смотрит не на дверь, а на вас.
+Kedi başını kaldırıyor. İlk kez kapıya değil, sana bakıyor.
+
+Потом трётся о ваши ноги. Становится немного теплее.
+Sonra bacaklarına sürtünüyor. Biraz daha ısınıyorsun.
+
+Пандус. Дождь. За спиной — касса и гул холодильников.
+Rampa. Yağmur. Arkanda - kasa ve buzdolaplarının uğultusu.
+
+[Вернуться к кассе]
+[Kasaya dön]
+
+Письмо Михаила
+Mihail'in mektubu
+
+[E] Служебная дверь (заперта)
+[E] Arka kapı (kilitli)
+
+[E] Служебная дверь
+[E] Arka kapı
+
+[E] Открыть шкафчик: письмо, визитки, телефон
+[E] Dolabı aç: mektup, kartvizitler, telefon
+
+Ночь {0} · {1} ноября
+{0}. Gece · {1} Kasım
+
+Акт I. Обычные ночи
+I. Perde. Sıradan Geceler
+
+Акт II. Трещины
+II. Perde. Çatlaklar
+
+Акт III. Решения
+III. Perde. Kararlar
+

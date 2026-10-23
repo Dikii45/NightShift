@@ -123,9 +123,10 @@ public class NightShiftGame extends ApplicationAdapter {
         savePrefs = Gdx.app.getPreferences("nightshift-save");
         storyPrefs = Gdx.app.getPreferences("nightshift-story");
         sounds = new Sounds(settings.getBoolean("sound", true));
-        // язык: выбранный раньше в меню; при первом запуске — язык игрока на Яндексе, а если его нет — язык системы
+        // язык: выбранный раньше в меню; при первом запуске — язык игрока на Яндексе, а если его нет — язык системы.
+        // Языка игрока нет в игре — как на Яндексе: Беларусь, Казахстан, Украина, Узбекистан — русский, остальные — английский
         Lang.Language language = Lang.Language.byCode(settings.getString("language", ""));
-        if (language == null && platform.language() != null) language = Lang.Language.byCode(platform.language());
+        if (language == null && platform.language() != null) language = Lang.Language.forPlayer(platform.language());
         Lang.use(language != null ? language : Lang.fromSystem());
         backdrop = new Shop(art, sounds, controls, savePrefs);
         worldView = new FitViewport(Room.COLS * T, Room.ROWS * T);
@@ -536,7 +537,7 @@ public class NightShiftGame extends ApplicationAdapter {
             batch.draw(art.pixel, 0, 0, w, h);
             batch.setColor(Color.WHITE);
             // письмо Михаила — не строчками на тёмном экране, а белым листом с чернилами
-            if (Story.LETTER_FROM.equals(speaker) && choices.size == 0) {
+            if (Lang.story(Story.LETTER_FROM).equals(speaker) && choices.size == 0) {
                 drawLetter(text, hint);
                 return;
             }
@@ -886,8 +887,8 @@ public class NightShiftGame extends ApplicationAdapter {
             else if (shop.closing()) text(Lang.t("hud.closing"), w / 2, h - pad, Shop.BAD, Align.center);
             // машина уже уехала, коробки лежат и ждут: сколько их осталось. Времени больше нет — никто не торопит
             if (shop.truckAtFront()) {
-                // сюжет, ночи 1-7: служебная дверь заперта, коробки стоят у входа (сюжет пока только на русском)
-                text("Коробки у входа: " + shop.getCargo().size, w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
+                // сюжет, ночи 1-7: служебная дверь заперта, коробки стоят у входа
+                text(Lang.story("Коробки у входа: {0}", shop.getCargo().size), w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
             } else if (shop.isTruckHere()) {
                 text(Lang.t("hud.truck", shop.getCargo().size), w / 2, h - 26 * ui - pad, Shop.GOOD, Align.center);
             }
@@ -898,9 +899,9 @@ public class NightShiftGame extends ApplicationAdapter {
                 text(Lang.t("hud.carrying", player.getCarrying().getTitle(), player.getCarryCount()),
                     w / 2, y + 22 * ui, Color.LIGHT_GRAY, Align.center);
             } else if (player.hasMop()) {
-                text("В руках: швабра", w / 2, y + 22 * ui, Color.LIGHT_GRAY, Align.center);
+                text(Lang.story("В руках: швабра"), w / 2, y + 22 * ui, Color.LIGHT_GRAY, Align.center);
             }
-            String prompt = shop.getPrompt();
+            String prompt = Lang.story(shop.getPrompt());          // подсказки сюжета написаны по-русски
             if (!prompt.isEmpty()) {
                 // длинная подсказка (в некоторых языках) переносится на вторую строку, а не уходит за край экрана
                 float maxWidth = w - 260 * ui;
@@ -920,7 +921,7 @@ public class NightShiftGame extends ApplicationAdapter {
             worldView.project(tmp.set(f.getX(), f.getY()));
             Color color = f.getColor().cpy();
             color.a = 1f - f.getAge() / Shop.Floater.LIFE;
-            text(f.getText(), tmp.x, tmp.y, color, Align.center);
+            text(Lang.story(f.getText()), tmp.x, tmp.y, color, Align.center);
         }
 
         if (talk != null) drawDialogue(talk);
@@ -965,8 +966,8 @@ public class NightShiftGame extends ApplicationAdapter {
 
     /** The shop is closed after the shift: what can be done now, and the button that ends the night. */
     private void drawClosed(float w, float h, float pad) {
-        text("Смена окончена. Магазин закрыт", w / 2, h - pad, Shop.GOOD, Align.center);
-        text("Можно вытереть лужи, разложить товар и заказать на завтра", w / 2, h - 92 * ui, Color.LIGHT_GRAY, Align.center);
+        text(Lang.story("Смена окончена. Магазин закрыт"), w / 2, h - pad, Shop.GOOD, Align.center);
+        text(Lang.story("Можно вытереть лужи, разложить товар и заказать на завтра"), w / 2, h - 92 * ui, Color.LIGHT_GRAY, Align.center);
         Rectangle b = controls.getFinishButton();
         batch.setColor(0.1f, 0.07f, 0.06f, 0.9f);
         batch.draw(art.pixel, b.x, b.y, b.width, b.height);
@@ -976,12 +977,12 @@ public class NightShiftGame extends ApplicationAdapter {
         batch.draw(art.pixel, b.x, b.y, ui, b.height);
         batch.draw(art.pixel, b.x + b.width - ui, b.y, ui, b.height);
         batch.setColor(Color.WHITE);
-        String label = controls.touchScreen ? "Закончить смену" : "[Enter] Закончить смену";
+        String label = Lang.story(controls.touchScreen ? "Закончить смену" : "[Enter] Закончить смену");
         text(label, b.x + b.width / 2, middle(b.y, b.height), Color.WHITE, Align.center);
     }
 
     private void drawMainMenu() {
-        drawMenu("NIGHT SHIFT", Lang.t("menu.subtitle"));          // название игры — на всех языках одно
+        drawMenu(Lang.t("menu.title"), Lang.t("menu.subtitle"));          // название игры — как в каталоге Яндекса на этом языке
         float w = hudView.getWorldWidth();
         text(Lang.t("menu.saved"), w / 2, 20 * ui, Color.GRAY, Align.center);
     }
@@ -1126,7 +1127,7 @@ public class NightShiftGame extends ApplicationAdapter {
     private void drawPortrait(Customer guest, float bx, float top) {
         float scale = 3 * ui, portraitY = top - 20 * scale - 14 * ui;
         batch.draw(guest.frame(), bx + 14 * ui, portraitY, Art.CHAR_W * scale, Art.CHAR_H * scale);
-        String name = guest.getDisplayName();
+        String name = Lang.story(guest.getDisplayName());
         if (name == null) return;
         float fontScale = font.getScaleX();
         font.getData().setScale(Math.max(0.6f, fontScale * 0.7f));
@@ -1252,7 +1253,7 @@ public class NightShiftGame extends ApplicationAdapter {
 
         font.setColor(INK);
         for (String line : before) {
-            font.draw(batch, line, textX, y);
+            font.draw(batch, Lang.story(line), textX, y);
             y -= lh;
         }
         float iconSize = capH + 6 * ui;
@@ -1265,12 +1266,13 @@ public class NightShiftGame extends ApplicationAdapter {
             y -= lh;
         }
         for (String line : after) {
-            font.draw(batch, line, textX, y);
+            font.draw(batch, Lang.story(line), textX, y);
             y -= lh;
         }
-        layout.setText(font, "В. П.");                                     // подпись справа, с росчерком
+        String sign = Lang.story("В. П.");
+        layout.setText(font, sign);                                     // подпись справа, с росчерком
         float signX = px + pw - 30 * ui - layout.width;
-        font.draw(batch, "В. П.", signX, y - 0.3f * lh);
+        font.draw(batch, sign, signX, y - 0.3f * lh);
         batch.setColor(INK);
         batch.draw(art.pixel, signX - 6 * ui, y - 0.3f * lh - capH - 4 * ui, layout.width + 14 * ui, ui);
         batch.setColor(Color.WHITE);

@@ -1,0 +1,2730 @@
+# The story in English. Each Russian line from the code (story/Nights.java, Endings.java...) is followed by its translation.
+# If a Russian line in the code changes, change it here too, or the game shows it in Russian. Tests check this (StoryLanguageTest).
+
+Коробки у входа: {0}
+Boxes at the entrance: {0}
+
+В руках: швабра
+Carrying: the mop
+
+Смена окончена. Магазин закрыт
+The shift is over. The shop is closed
+
+Можно вытереть лужи, разложить товар и заказать на завтра
+You can mop the floor, restock the shelves and order for tomorrow
+
+Закончить смену
+End the shift
+
+[Enter] Закончить смену
+[Enter] End the shift
+
+Привет!
+Hi!
+
+Привёз полки, поставил в зал:
+Brought some shelves, put them in the hall:
+
+Товар на них разложи сам.
+Stock them yourself.
+
+Удачной смены!
+Have a good shift!
+
+Если что — звони.
+Call me if anything comes up.
+
+В. П.
+V. P.
+
+Смена окончена. Можно прибраться
+The shift is over. Time to tidy up
+
+Гена выгрузил коробки у входа и уехал
+Gena dropped the boxes at the entrance and drove off
+
+Служебная дверь. Руки заняты
+The back door. Your hands are full
+
+Руки заняты шваброй — поставьте её в ведро
+Your hands are busy with the mop - put it back in the bucket
+
+Виктор Палыч идёт к кассе. Подождите его.
+Viktor Palych is coming to the register. Wait for him.
+
+Шкафчик. Сменная футболка, зонт. Больше ничего
+Your locker. A spare T-shirt, an umbrella. Nothing else
+
+[E] Поставить швабру в ведро
+[E] Put the mop in the bucket
+
+Швабра. Сначала освободите руки
+The mop. Free your hands first
+
+[E] Взять швабру
+[E] Take the mop
+
+Швабра в руках. [E] у лужи — вытереть
+Mop in hand. [E] at a puddle to wipe it
+
+Телефон
+The phone
+
+[E] Позвонить Виктору Палычу
+[E] Call Viktor Palych
+
+Идите за Виктором Палычем
+Follow Viktor Palych
+
+{0} — руки заняты шваброй
+{0} - your hands are busy with the mop
+
+Лужа. Нужна швабра — она в подсобке
+A puddle. You need the mop - it's in the back room
+
+Как он хотел
+As He Wanted
+
+Правда
+The Truth
+
+Явка
+Turning Himself In
+
+Половина правды
+Half the Truth
+
+Аноним
+Anonymous
+
+Доказательства
+The Evidence
+
+Пустая смена
+An Empty Shift
+
+Чужая вина
+Someone Else's Guilt
+
+Тьма
+Darkness
+
+Цена
+The Price
+
+Бегство
+Running Away
+
+Касса закрыта. На двери табличка: «Перерыв 15 минут».
+The register is closed. A sign on the door: "Back in 15 minutes".
+
+Вы с Артёмом идёте по Заводской к отделению. Идёт дождь — как тогда. Вы идёте рядом и молчите.
+You and Artyom walk down Zavodskaya Street to the police station. It's raining - just like that night. You walk side by side in silence.
+
+У дверей отделения Артём останавливается.
+At the station doors Artyom stops.
+
+Артём
+Artyom
+
+— Он писал, что вдвоём вам поверят.
+— He wrote that the two of you would be believed.
+
+— Я не могу тебя простить. Не сейчас. Может, никогда.
+— I can't forgive you. Not now. Maybe never.
+
+— Но я не хочу, чтобы то, ради чего он пришёл к тебе, пропало.
+— But I don't want what he came to you for to be lost.
+
+Вы заходите вместе.
+You go in together.
+
+Магазин. Табличка «Перерыв 15 минут» висит до утра. У служебной двери пусто: кот ушёл за вами.
+The shop. The "Back in 15 minutes" sign hangs there until morning. The back door is empty: the cat went after you.
+
+Он так и не смог произнести это вслух. Вместо него говорила запись.
+He never managed to say it out loud. The recording spoke for him.
+
+«Он хотел, чтобы вы пошли вдвоём. Вы пошли. Слишком поздно — но вдвоём».
+"He wanted the two of you to go together. You went. Too late - but together."
+
+Артём звонит в полицию. Журналы у Орлова уже есть — вы отправили их без имени. Теперь у них есть и имя.
+Artyom calls the police. Orlov already has the logs - you sent them without a name. Now they have the name too.
+
+Артём звонит в полицию. Орлов приезжает через двадцать минут. Вы сами кладёте флешку ему в руку.
+Artyom calls the police. Orlov arrives twenty minutes later. You put the flash drive in his hand yourself.
+
+Потом — пустой магазин. Артём у кассы. Нетронутый стакан кофе.
+Then - an empty shop. Artyom at the register. A cup of coffee, untouched.
+
+— Я хотел узнать, кто его убил. Не думал, что услышу это от тебя.
+— I wanted to find out who killed him. I never thought I'd hear it from you.
+
+— Ты дал им журналы — и оставил себе пандус. Ты всё время выбирал, какую половину правды отдать.
+— You gave them the logs and kept the ramp for yourself. All this time you were choosing which half of the truth to give away.
+
+«Некоторые поступки нельзя исправить. Но правду всё ещё можно рассказать».
+"Some things can't be undone. But the truth can still be told."
+
+Вы так и не сказали Артёму. Через два дня Алиса сказала сама.
+You never told Artyom. Two days later Alisa told him herself.
+
+Утром у магазина останавливается машина Орлова.
+In the morning Orlov's car pulls up outside the shop.
+
+Последняя ночь. До рассвета несколько часов. Вы всё-таки набрали номер с визитки.
+The last night. A few hours until dawn. In the end you dial the number on the card.
+
+Орлов слушает признание прямо в магазине, на ящике у кассы. Белова записывает.
+Orlov hears your confession right there in the shop, sitting on a crate by the register. Belova takes notes.
+
+Вы отдаёте флешку.
+You hand over the flash drive.
+
+Следующая ночь. 02:17. Колокольчик. Артём заходит.
+The next night. 02:17. The bell. Artyom comes in.
+
+За кассой — новый кассир. Молодой парень в наушниках.
+There's a new cashier behind the register. A young guy in headphones.
+
+— Кофе. Без сахара.
+— Coffee. No sugar.
+
+Новый кассир
+New cashier
+
+— Пакет нужен?
+— Need a bag?
+
+— …Нет.
+— …No.
+
+Артём стоит у кассы, смотрит на служебную дверь и уходит.
+Artyom stands at the register, looks at the back door and leaves.
+
+«Он дал себе два дня. Правда не стала ждать».
+"He gave himself two days. The truth didn't wait."
+
+«Он сказал правду. Только не тому, кто приходил её услышать».
+"He told the truth. Just not to the one who came to hear it."
+
+Вы признаётесь. Вас задерживают.
+You confess. You are arrested.
+
+Но журналов нет. Дело об аварии на «Север-12» остаётся закрытым. По документам виноват Михаил.
+But there are no logs. The case of the accident at Sever-12 stays closed. On paper, Mikhail is to blame.
+
+Алиса у здания суда. В руках у неё распечатка письма Михаила.
+Alisa outside the courthouse. She holds a printout of Mikhail's letter.
+
+— Ты признался, что убил его. Хорошо. А то, ради чего он умер, — ты тоже убил.
+— You confessed that you killed him. Good. But what he died for - you killed that too.
+
+Из машины выходит Гаврилов. Кивает Алисе. Она не кивает в ответ.
+Gavrilov gets out of a car. He nods to Alisa. She doesn't nod back.
+
+«Он рассказал, как Михаил умер. Но не дал узнать, за что Михаил жил».
+"He told how Mikhail died. But he never let anyone learn what Mikhail lived for."
+
+Радио в магазине: «…задержан заместитель директора „Север-12“… дело о гибели слесаря Рябова пересмотрено… инженер Михаил Соколов, ранее обвинявшийся в халатности, посмертно оправдан…»
+The radio in the shop: "…the deputy director of Sever-12 has been detained… the case of the death of fitter Ryabov has been reopened… engineer Mikhail Sokolov, previously accused of negligence, has been cleared posthumously…"
+
+02:17. Артём заходит. Впервые за много ночей он улыбается.
+02:17. Artyom comes in. For the first time in many nights he is smiling.
+
+— Слышал? Кто-то прислал журналы. Мишино имя чистое.
+— Did you hear? Somebody sent in the logs. Misha's name is clear.
+
+— Хотел бы я знать, кто это был. Обнял бы.
+— I wish I knew who it was. I'd hug them.
+
+— Кофе. Без сахара. Как обычно.
+— Coffee. No sugar. The usual.
+
+Вы пробиваете кофе.
+You ring up the coffee.
+
+[Сказать: «Это был я»]
+[Say: "It was me"]
+
+[Промолчать]
+[Say nothing]
+
+— Это был я. Журналы. И пандус. Тоже я.
+— It was me. The logs. And the ramp. That was me too.
+
+Артём ставит стакан на прилавок.
+Artyom puts the cup down on the counter.
+
+— Нет, спасибо.
+— No, thanks.
+
+«Он вернул Михаилу честное имя. Своё оставил себе».
+"He gave Mikhail back his good name. He kept his own to himself."
+
+чек на 02:17
+the receipt from 02:17
+
+кадры с камеры
+the camera footage
+
+распечатку звонка: «02:34. Сто двенадцать. Четыре секунды»
+the phone records: "02:34. One-one-two. Four seconds"
+
+показания Риты
+Rita's statement
+
+флешку из коробки из-под тыкв
+the flash drive from the pumpkin box
+
+письмо Михаила
+Mikhail's letter
+
+Орлов и Белова в магазине. Орлов выкладывает на прилавок всё, что у них есть: {0}.
+Orlov and Belova are in the shop. Orlov lays out on the counter everything they have: {0}.
+
+— Брату вы рассказали половину. Мы знаем вторую.
+— You told his brother half. We know the other half.
+
+— Вы набрали скорую. И сбросили. Я двадцать лет на этой работе, и вот это — самое страшное, что я видел в деле. Не толчок. Вот эти четыре секунды.
+— You called the ambulance. And hung up. Twenty years in this job, and that is the worst thing I've seen in a case. Not the push. Those four seconds.
+
+— Вы ушли внутрь и оставили его на пандусе. До утра.
+— You went inside and left him on the ramp. Until morning.
+
+— У вас есть возможность рассказать всё самому.
+— You have a chance to tell everything yourself.
+
+«Я хочу дать показания».
+"I want to make a statement."
+
+«Мне нечего добавить».
+"I have nothing to add."
+
+Вы рассказываете. Всё, по порядку. Орлов не перебивает.
+You tell them. Everything, in order. Orlov doesn't interrupt.
+
+Белова защёлкивает наручники. Аккуратно, почти бережно.
+Belova snaps the handcuffs shut. Carefully, almost gently.
+
+Пустая касса. Выключенные холодильники. На двери табличка «Закрыто». Кот сидит у служебной двери.
+An empty register. The fridges switched off. A "Closed" sign on the door. The cat sits by the back door.
+
+«Можно скрывать правду. Но нельзя выбирать, какие следы она оставит».
+"You can hide the truth. But you can't choose what traces it leaves."
+
+Артём знает. Но доказать ничего не может.
+Artyom knows. But he can't prove anything.
+
+Артём перестаёт приходить. Сначала один пропущенный день. Потом неделя. Потом месяц.
+Artyom stops coming. First one missed day. Then a week. Then a month.
+
+Магазин работает. Касса считает. Холодильники гудят.
+The shop is open. The register counts. The fridges hum.
+
+02:17. Дверь не открывается.
+02:17. The door doesn't open.
+
+Вы снимаете с верхнего стеллажа коробку из-под тыкв. Смотрите в неё. Ставите обратно.
+You take the pumpkin box down from the top rack. You look inside. You put it back.
+
+«Я думал, если он перестанет приходить, станет легче.
+"I thought it would get easier once he stopped coming.
+
+Я сохранил работу. Полиция больше не спрашивает.
+I kept my job. The police don't ask anymore.
+
+И всё равно каждую ночь в 02:17 я смотрю на дверь.
+And still, every night at 02:17, I look at the door.
+
+Наверное, я жду, что он вернётся. Чтобы я наконец смог ответить».
+I guess I'm waiting for him to come back. So I can finally answer."
+
+«Он больше никогда не приходил».
+"He never came again."
+
+Через три дня Алиса приходит в магазин. С распечаткой письма Михаила.
+Three days later Alisa comes to the shop. With a printout of Mikhail's letter.
+
+— Михаил просил не делать из тебя чудовище. А ты решил сделать чудовищем меня.
+— Mikhail asked not to make a monster out of you. And you decided to make a monster out of me.
+
+— Ты боишься не того, что узнают про Михаила. Ты боишься, что узнают, каким ты стал после.
+— You're not afraid that people will find out about Mikhail. You're afraid they'll find out what you became afterwards.
+
+Вечером приходит Орлов.
+In the evening Orlov comes.
+
+— Нам нужно поговорить. Не о госпоже Лавровой.
+— We need to talk. Not about Ms. Lavrova.
+
+«Чужая вина не делает тебя невиновным».
+"Someone else's guilt doesn't make you innocent."
+
+Алису вызывают на допрос. Потом ещё раз. Её отстраняют от работы. По Заводской ходят слухи.
+Alisa is called in for questioning. Then again. She is suspended from work. Rumours spread along Zavodskaya Street.
+
+Через месяц. 02:17. Артём заходит и берёт кофе без сахара.
+A month later. 02:17. Artyom comes in and takes a coffee with no sugar.
+
+— Алису задержали. Говорят, она скрывала, что Миша шёл к кому-то с документами. Я бы сам не догадался.
+— They detained Alisa. They say she hid that Misha was going to someone with documents. I'd never have guessed it myself.
+
+— Спасибо тебе. Правда. Ты единственный, кто мне тогда помог.
+— Thank you. Really. You're the only one who helped me back then.
+
+Он протягивает руку через прилавок.
+He holds out his hand across the counter.
+
+[Пожать руку]
+[Shake his hand]
+
+Артём уходит. Кот у служебной двери встаёт и уходит в темноту. Больше он не возвращается.
+Artyom leaves. The cat by the back door gets up and walks off into the dark. It never comes back.
+
+«Ему поверили. Это и было наказанием».
+"They believed him. That was the punishment."
+
+Деньги в кассе. Вы покупаете всё: новые полки, холодильники, грузчика. Магазин становится лучшим на Заводской.
+Money in the register. You buy everything: new shelves, fridges, a stock boy. The shop becomes the best on Zavodskaya Street.
+
+Радио: «…заместитель директора „Север-12“ Олег Гаврилов назначен директором предприятия…»
+The radio: "…the deputy director of Sever-12, Oleg Gavrilov, has been appointed director of the plant…"
+
+02:17. Колокольчик. Никого. Ветер.
+02:17. The bell. Nobody. The wind.
+
+«Конверт в марте. В ноябре — толще.
+"An envelope in March. In November - a thicker one.
+
+Михаил хотел, чтобы я перестал помогать им лгать.
+Mikhail wanted me to stop helping them lie.
+
+Я не перестал. Я просто стал дороже».
+I didn't stop. I just got more expensive."
+
+«У каждого есть цена. Он узнал свою дважды».
+"Everyone has a price. He found out his twice."
+
+Вы стоите на пандусе под дождём. Снимаете жилет.
+You stand on the ramp in the rain. You take off your vest.
+
+Уходите в темноту по той же дороге, по которой в ту ночь ушёл Михаил. Только в другую сторону.
+You walk off into the dark along the same road Mikhail took that night. Only in the other direction.
+
+Кот идёт за вами до конца пандуса. И останавливается на краю, как будто дальше нельзя.
+The cat follows you to the end of the ramp. And stops at the edge, as if it can't go any further.
+
+02:17. Колокольчик. Артём заходит в пустой магазин. Касса открыта. Тихо играет музыка.
+02:17. The bell. Artyom walks into an empty shop. The register is open. Music plays quietly.
+
+На прилавке лежит флешка. На ней маркером: «Михаил». Артём берёт её.
+A flash drive lies on the counter. Written on it in marker: "Mikhail". Artyom takes it.
+
+«Он оставил правду. Себя он забрал».
+"He left the truth behind. He took himself away."
+
+Артём стоит у пустой кассы. Берёт кофе, кладёт деньги на прилавок и садится ждать.
+Artyom stands at the empty register. He takes a coffee, leaves the money on the counter and sits down to wait.
+
+«Он ждал до утра. Никто не пришёл».
+"He waited until morning. Nobody came."
+
+«Север-12»: Гаврилов арестован. Дело Павла Рябова пересмотрено. Михаил Соколов посмертно оправдан.
+Sever-12: Gavrilov is arrested. The case of Pavel Ryabov is reopened. Mikhail Sokolov is cleared posthumously.
+
+Запись разговора в магазине стала ключевой уликой.
+The recording of the talk in the shop became key evidence.
+
+«Север-12»: дело Павла Рябова закрыто. Виновным признан инженер М. Соколов.
+Sever-12: the case of Pavel Ryabov is closed. Engineer M. Sokolov is found guilty.
+
+Пломбир
+Sundae
+
+Рыжий кот
+The ginger cat
+
+{0} ушёл в темноту и больше не вернулся.
+{0} walked off into the dark and never came back.
+
+{0} остаётся сидеть у служебной двери. Новый кассир его не кормит.
+{0} still sits by the back door. The new cashier doesn't feed him.
+
+{0} теперь живёт у Артёма. Спит на подоконнике и смотрит на улицу.
+{0} lives with Artyom now. He sleeps on the windowsill and watches the street.
+
+{0} теперь ездит с Ритой. Сидит на переднем сиденье и не любит пассажиров.
+{0} rides with Rita now. He sits in the front seat and doesn't like passengers.
+
+Рита получила штраф за ложные показания. Она больше не останавливается на Заводской.
+Rita was fined for giving false testimony. She doesn't stop on Zavodskaya Street anymore.
+
+Мистер Хоббс купил тыкву в последний раз в декабре. Марта сказала, что в ту ночь он наконец уснул спокойно.
+Mr. Hobbs bought his last pumpkin in December. Martha said that night he finally slept peacefully.
+
+Сэм пришла на суд. Села в последний ряд и ушла до приговора.
+Sam came to the trial. She sat in the back row and left before the verdict.
+
+Артём рассказал матери. Не всё. Только то, что Михаил хотел поступить правильно.
+Artyom told his mother. Not everything. Only that Mikhail wanted to do the right thing.
+
+{0} (поздно)
+{0} (too late)
+
+Конец
+The End
+
+Концовка «{0}».
+Ending: "{0}".
+
+Смена окончена. Спасибо, что отработали «Ночную смену» до конца.
+The shift is over. Thank you for working the "Night Shift" to the very end.
+
+Вы
+You
+
+Орлов
+Orlov
+
+Белова
+Belova
+
+Алиса
+Alisa
+
+Гаврилов
+Gavrilov
+
+Мистер Хоббс
+Mr. Hobbs
+
+Рита
+Rita
+
+Сэм
+Sam
+
+Виктор Палыч
+Viktor Palych
+
+Гена
+Gena
+
+Михаил
+Mikhail
+
+Кот
+The cat
+
+Жена Виктора Палыча
+Viktor Palych's wife
+
+Мужчина
+A man
+
+кот
+the cat
+
+— Тыквы привёз. Полка в зале — четвёртая сверху, стеллаж на складе. Табличку я повесил.
+— Brought pumpkins. The shelf in the hall is the fourth from the top, and there's a rack in the warehouse. I put up the sign.
+
+— Хоббс без них ко мне неделю ходил, спрашивал. Его Марта печёт пироги на весь подъезд.
+— Hobbs kept coming to me for a week asking about them. His Martha bakes pies for the whole building.
+
+— Самая большая тыква в мире весила больше тонны. Наши поменьше, не надорвёшься.
+— The biggest pumpkin in the world weighed more than a ton. Ours are smaller, you won't break your back.
+
+— Не забывай заказывать: квадратики с грузовиком на складе. Что не закажешь — того завтра не будет.
+— Don't forget to order: the truck squares in the warehouse. Whatever you don't order won't be here tomorrow.
+
+— Яблоки. Антоновка, кислая, самое то. Полка в самом низу.
+— Apples. Antonovka, sour, just right. The bottom shelf.
+
+— Их держат отдельно: от яблок соседние овощи быстрее портятся.
+— They're kept apart: apples make the vegetables next to them spoil faster.
+
+— Медсестра из больницы спрашивала. Говорит, после смены хочется сладкого, а конфеты — это уже совсем грустно.
+— The nurse from the hospital was asking. She says after a shift she wants something sweet, and candy is just too sad.
+
+— Видал, народ возвращается? Каждую ночь всё больше. Один не управишься — звони, Серёгу пришлю.
+— Seen that? People are coming back. More every night. If you can't cope alone, call me, I'll send Seryoga.
+
+— Капусту привёз. Третья полка сверху.
+— Brought cabbage. Third shelf from the top.
+
+— Из одного кочана выходит кастрюля щей на неделю. Мать нас так всю зиму кормила.
+— One head makes a pot of cabbage soup for a whole week. Our mother fed us like that all winter.
+
+— И ещё… Может зайти человек из полиции. Про октябрь. Отвечай, что знаешь. Нам проблемы не нужны.
+— And one more thing… A man from the police might come by. About October. Tell him what you know. We don't need trouble.
+
+«А что я знаю? Ничего»
+"What do I know? Nothing"
+
+— Вот так и отвечай.
+— That's how you answer.
+
+Виктор Палыч смотрит на вас дольше обычного. Потом застёгивает куртку.
+Viktor Palych looks at you longer than usual. Then he zips up his jacket.
+
+— Холодильную комнату открыл. Дверь справа, за кассой. Компрессор гудит — значит, живой.
+— I've opened the cold room. The door on the right, behind the register. The compressor hums - so it's alive.
+
+— Пока только молоко. Холодильник с сыром завтра включу, посмотрим сначала, как пойдёт.
+— Only milk for now. I'll switch on the cheese fridge tomorrow, let's see how it goes first.
+
+— Коробки с молоком — на складе, на своём стеллаже. Заказывать — там же, квадратик с грузовиком.
+— The milk boxes are in the warehouse, on their own rack. You order it there too, on a truck square.
+
+— Молоко ночью, кстати, берут чаще, чем днём. Таксисты, медсёстры. И те, у кого дома младенец не спит.
+— People buy milk more often at night than during the day, by the way. Cab drivers, nurses. And those whose baby won't sleep.
+
+— Сыр. Холодильник в холодной комнате включил, второй слева.
+— Cheese. I switched on the fridge in the cold room, second from the left.
+
+— Российский, обычный. Ночью его берут на бутерброды: сторожа, пожарные, водители.
+— Plain, ordinary cheese. At night people buy it for sandwiches: watchmen, firefighters, drivers.
+
+— Всё, я поехал. Не мёрзни там.
+— That's it, I'm off. Don't freeze in there.
+
+— Пришёл? Хорошо. Первая смена — покажу, что тут где.
+— You're here? Good. First shift - I'll show you where everything is.
+
+— Это касса. Встал покупатель в очередь — стоишь здесь, снизу, и пробиваешь: [E]. Долго ждать не будут, развернутся и уйдут.
+— This is the register. A customer gets in line - you stand here, below it, and ring them up: [E]. They won't wait long - they'll turn around and leave.
+
+— Справа от кассы — твой шкафчик. Свои вещи держи там, а не под прилавком. Будет там что-то — подойдёшь, [E].
+— To the right of the register is your locker. Keep your things in there, not under the counter. If something's in there - come up and press [E].
+
+— Пошли, покажу товар. Иди за мной.
+— Come on, I'll show you the goods. Follow me.
+
+— После октября ночью народу — кот наплакал. Я почти весь товар вернул поставщику. Пока торгуем морковкой и помидорами.
+— Since October there's hardly a soul here at night. I sent almost all the stock back to the supplier. For now we sell carrots and tomatoes.
+
+— Слева от каждого ряда табличка: что где лежит. Полка пустеет — неси со склада коробку, у полки [E] — раскладываешь.
+— To the left of every row there's a sign: what goes where. A shelf runs empty - bring a box from the warehouse and press [E] at the shelf to stock it.
+
+— Пойдёт торговля — буду завозить обратно. Теперь подсобка, справа.
+— If business picks up, I'll bring the rest back. Now the back room, on the right.
+
+— Кофемашина. Спать захочешь — подходишь, [E]. Чашка — три доллара из кассы.
+— The coffee machine. Feeling sleepy - come up and press [E]. A cup is three dollars from the register.
+
+— Сонный ходишь как муха осенью, а люди в очереди ждать не любят.
+— Sleepy, you crawl around like a fly in autumn, and people in line don't like waiting.
+
+— И ещё одна вещь, тут рядом.
+— And one more thing, right here.
+
+— Швабра. Покупатели иногда роняют — то сок, то помидор.
+— The mop. Customers drop things sometimes - juice, a tomato.
+
+— Подходишь к ведру, [E] — берёшь швабру. У лужи [E] — вытираешь. Пока на полу грязно, люди в очереди злятся быстрее.
+— Go up to the bucket, [E] - you take the mop. [E] at a puddle - you wipe it. While the floor is dirty, people in line get angry faster.
+
+— Со шваброй в руках коробку не возьмёшь, так что ставь её обратно в ведро. Пошли на склад — проход наверху.
+— You can't carry a box with a mop in your hands, so put it back in the bucket. Let's go to the warehouse - the way through is at the top.
+
+— Склад. На стеллажах коробки. Подходишь, [E] — берёшь, несёшь в зал.
+— The warehouse. Boxes on the racks. Go up, [E] - take one and carry it to the hall.
+
+— Внизу квадратики с грузовиком — это заказ. Встал на квадратик, [E] — коробка на завтра. Деньги сразу из кассы.
+— Down below, the squares with a truck - that's ordering. Step on a square, [E] - a box for tomorrow. The money comes out of the register right away.
+
+— Машина приходит в два ночи. Гена выгрузит коробки и уедет, дальше таскаешь сам. Что не закажешь — того завтра не будет.
+— The truck comes at two at night. Gena unloads the boxes and drives off, then you carry them yourself. Whatever you don't order won't be here tomorrow.
+
+— Что уже заказал — написано на бумажке над табличкой с грузовиком.
+— What you've already ordered is written on the note above the truck sign.
+
+— Теперь задняя дверь.
+— Now the back door.
+
+— Задняя дверь. Машина обычно встаёт здесь: Гена подаёт коробки, ты носишь на стеллажи.
+— The back door. The truck usually parks here: Gena hands over the boxes, you carry them to the racks.
+
+Виктор Палыч дёргает ручку. Заперто.
+Viktor Palych tugs at the handle. Locked.
+
+— А ключи где? Связка на гвоздике у двери висела.
+— And where are the keys? There was a bunch on a nail by the door.
+
+«Потерял. Простите»
+"I lost them. Sorry"
+
+«Они у меня. Просто… пусть дверь побудет закрытой»
+"I have them. It's just… let the door stay shut for a while"
+
+— Потерял он… Ладно. Пока не сделаю дубликат, машина встаёт у главного входа. Коробки таскаешь через весь зал.
+— Lost them, he says… Fine. Until I get a copy made, the truck parks at the main entrance. You'll carry the boxes across the whole hall.
+
+— Это ещё что за новости?
+— What's that supposed to mean?
+
+Он смотрит на вас. Вы смотрите в пол.
+He looks at you. You look at the floor.
+
+— …Ладно. Мне без разницы, как ты таскаешь. Хочешь через зал — таскай через зал. Только чтоб к шести всё стояло на полках.
+— …Fine. I don't care how you carry them. Want to go through the hall - go through the hall. Just have everything on the shelves by six.
+
+Виктор Палыч пишет маркером на картонке «НЕ ОТКРЫВАТЬ. ГРУЗИМ С ПЕРЕДНЕГО ВХОДА» и вешает её на дверь.
+Viktor Palych writes on a piece of cardboard in marker: "DO NOT OPEN. LOADING AT THE FRONT ENTRANCE" and hangs it on the door.
+
+— Да, кстати. Как мне звонить — покажу.
+— Oh, by the way. I'll show you how to call me.
+
+— Телефон. Подходишь, [E] — и ты звонишь мне. Номер там один, не перепутаешь.
+— The phone. Go up, [E] - and you're calling me. There's only one number, you can't get it wrong.
+
+— Полок мало станет — звони. Привезу к следующей ночи и сам поставлю, тебе только разложить. Полка — ${0}, из кассы.
+— Not enough shelves - call me. I'll bring one by the next night and put it up myself, you just stock it. A shelf is ${0}, from the register.
+
+— Народу пока мало. Потом, глядишь, разойдётся — перестанешь успевать, тоже звони. Пришлю помощника, будет коробки таскать.
+— Not many people yet. Later, who knows, it'll pick up - if you can't keep up, call me too. I'll send a helper to carry boxes.
+
+— А просто так не звони. Я ночью сплю.
+— But don't call just for nothing. I sleep at night.
+
+— Всё, я домой. Будет что — звони.
+— That's it, I'm going home. If anything happens - call.
+
+Длинные гудки. Потом щелчок.
+Long beeps. Then a click.
+
+— Да. Слушаю.
+— Yeah. Listening.
+
+«Нужна ещё полка: {0}» (${1})
+"I need another shelf: {0}" (${1})
+
+«Не успеваю. Нужен помощник» (${0}, потом ${1} за ночь)
+"I can't keep up. I need a helper" (${0}, then ${1} a night)
+
+«Ничего. Проверял, работает ли»
+"Nothing. Just checking it works"
+
+— Понял. Завтра привезу и поставлю. Ты только товар разложи.
+— Got it. I'll bring it tomorrow and put it up. You just stock it.
+
+— Ладно. Серёгу пришлю, племянника. Он тут рядом живёт — через пять минут будет на складе.
+— Fine. I'll send Seryoga, my nephew. He lives nearby - he'll be in the warehouse in five minutes.
+
+— Сам носит коробки со склада на пустые полки. В конце смены платишь ему ${0} из кассы. Не обижай парня.
+— He carries boxes from the warehouse to the empty shelves himself. At the end of the shift you pay him ${0} from the register. Don't treat the kid badly.
+
+— А в кассе на это есть? Наберётся — звони.
+— And is there money for that in the register? When there is - call.
+
+— Работает. Не балуйся.
+— It works. Stop fooling around.
+
+— Опять ты? Работает, говорю. Иди работай.
+— You again? It works, I said. Go and work.
+
+— …Ты на часы смотрел? Я сплю.
+— …Have you looked at the clock? I'm sleeping.
+
+— Ещё раз позвонишь просто так — я тебе тоже буду звонить. В шесть утра. Каждый день.
+— Call me for nothing one more time and I'll start calling you too. At six in the morning. Every day.
+
+Трубку берёт женщина.
+A woman picks up.
+
+— Алло?.. Из магазина, что ли? Витя спит. Он сказал: если опять позвонишь — передать тебе одно слово.
+— Hello?.. From the shop, is it? Vitya's asleep. He said if you call again, I should give you one word.
+
+«Какое?»
+"What word?"
+
+[Положить трубку]
+[Hang up]
+
+— «Уволю». Спокойной ночи, молодой человек.
+— "Fired." Good night, young man.
+
+Гудки. Долгие. Потом щелчок.
+Beeps. Long ones. Then a click.
+
+— Отдел жалоб на продавцов. Ваш продавец звонит начальству по ночам без причины? Нажмите один.
+— Complaints about shop assistants. Is your shop assistant calling the boss at night for no reason? Press one.
+
+Пауза.
+A pause.
+
+— Это я, балда. Испугался? Всё, последнее предупреждение.
+— It's me, you dummy. Scared? That's it, final warning.
+
+Гудки. Потом автоответчик, голосом Виктора Палыча:
+Beeps. Then an answering machine, in Viktor Palych's voice:
+
+— Вы позвонили Виктору Палычу. Если ты из магазина и тебе ничего не надо — положи трубку. Если надо — тоже положи и подумай ещё раз.
+— You've called Viktor Palych. If you're from the shop and you don't need anything - hang up. If you do need something - hang up anyway and think again.
+
+Гудки. Никто не берёт.
+Beeps. Nobody picks up.
+
+Кажется, телефон у Виктора Палыча теперь стоит на беззвучном.
+Looks like Viktor Palych's phone is on silent now.
+
+— Сделал ключ от задней двери. Новый.
+— I had a key made for the back door. A new one.
+
+— Тебе не дам. Отдал Гене — у водителя целее будет. А то ты и этот потеряешь.
+— I'm not giving it to you. I gave it to Gena - it's safer with the driver. Otherwise you'd lose this one too.
+
+— Сделал ещё один ключ от задней. Отдал Гене — пусть у водителя будет, раз у тебя свой «теряется».
+— I had another key made for the back door. Gave it to Gena - let the driver keep it, since yours keeps "getting lost".
+
+Он смотрит на вас. Табличку «НЕ ОТКРЫВАТЬ» он уже снял.
+He looks at you. He has already taken down the "DO NOT OPEN" sign.
+
+— Гена сегодня с переднего разгружаться не будет: машины у входа, ему не развернуться. Сам откроет заднюю и выгрузит.
+— Gena won't unload at the front today: there are cars at the entrance, he can't turn around. He'll open the back door himself and unload.
+
+«Хорошо»
+"All right"
+
+[Молча кивнуть]
+[Nod silently]
+
+— Ну и всё. Не кисни.
+— That's all, then. Chin up.
+
+Водитель в жилетке
+Driver in a vest
+
+Врач со скорой
+Ambulance doctor
+
+Небритый мужчина
+Unshaven man
+
+Таксист Валера
+Valera the cab driver
+
+Мужчина в гражданском
+Man in plain clothes
+
+Женщина с папкой
+Woman with a folder
+
+Студентка
+Student
+
+Курьер
+Courier
+
+Рыбак
+Fisherman
+
+Пожарный
+Firefighter
+
+Бабушка из соседнего дома
+Granny from next door
+
+Мужчина в дорогом пальто
+Man in an expensive coat
+
+Музыкант с гитарой
+Musician with a guitar
+
+Молодой папа
+Young dad
+
+Дворник
+Street sweeper
+
+«Нормальная смена. Морковка, помидоры, мистер Хоббс без своей тыквы.
+"An ordinary shift. Carrots, tomatoes, Mr. Hobbs without his pumpkin.
+
+Виктор Палыч спрашивал про ключи.
+Viktor Palych asked about the keys.
+
+Гена спрашивал, слышал ли я что-нибудь.
+Gena asked if I'd heard anything.
+
+Я ничего не слышал. Дождь. Музыка.
+I didn't hear anything. The rain. The music.
+
+Кот опять сидел у задней двери.
+The cat was sitting by the back door again.
+
+Не понимаю, что ему там надо. Там ничего нет. Просто пандус и бетон.
+I don't get what he wants there. There's nothing there. Just the ramp and concrete.
+
+Просто бетон».
+Just concrete."
+
+«Три недели. Она помнит, что было три недели назад.
+"Three weeks. She remembers what happened three weeks ago.
+
+Я не помню, что ел вчера.
+I don't remember what I ate yesterday.
+
+Нет. Я помню. Я всё помню. Просто не надо об этом думать.
+No. I remember. I remember everything. I just shouldn't think about it.
+
+Кофе. Полки. Касса. Домой».
+Coffee. Shelves. Register. Home."
+
+«Камеры не работают. Хорошо звучит. Коротко.
+"The cameras don't work. Sounds good. Short.
+
+Он даже ни в чём меня не обвинял.
+He didn't even accuse me of anything.
+
+Тогда почему у меня до сих пор трясутся руки?»
+So why are my hands still shaking?"
+
+«Кофе без сахара. Михаил тоже всегда брал без сахара.
+"Coffee with no sugar. Mikhail always took it without sugar too.
+
+Откуда я это знаю?
+How do I know that?
+
+Неважно. Я кассир. Я помню, кто что берёт. Это работа».
+Doesn't matter. I'm a cashier. I remember who buys what. It's the job."
+
+«Он смотрел на меня, как будто я должен что-то сказать.
+"He looked at me as if I owed him something to say.
+
+Я ничего не должен. Я пробил кофе. Всё».
+I don't owe anything. I rang up the coffee. That's all."
+
+«Сколько хранятся записи? Я сказал — не знаю.
+"How long are the recordings kept? I said I don't know.
+
+Это правда. Я правда не знаю.
+That's true. I really don't know.
+
+Странно, как легко говорить правду, когда она ничего не стоит».
+Strange how easy it is to tell the truth when it costs nothing."
+
+«Четырнадцатое октября. Он сказал дату вслух, и я снова там.
+"The fourteenth of October. He said the date out loud, and I'm back there again.
+
+Дождь. Пандус. Нет.
+Rain. The ramp. No.
+
+Касса. Полки. Касса».
+Register. Shelves. Register."
+
+«Пломбир.
+"Sundae.
+
+Его зовут Пломбир.
+His name is Sundae.
+
+Он не меня ждёт у той двери».
+It's not me he's waiting for at that door."
+
+«Я весь вечер чувствую в кармане чужой конверт.
+"All evening I've felt someone else's envelope in my pocket.
+
+Ключи потеряны.
+The keys are lost.
+
+Есть вещи, которые не читают на работе».
+Some things you don't read at work."
+
+«Он записывал. Все эти недели он стоял за коробками и помнил.
+"It was recording. All these weeks it stood behind the boxes and remembered.
+
+Как и я».
+Just like me."
+
+«Лужа на складе. Холодильник опять течёт.
+"A puddle in the warehouse. The fridge is leaking again.
+
+Я вытер и не стал заглядывать за стеллаж.
+I wiped it up and didn't look behind the rack.
+
+Некоторые вещи лучше не находить».
+Some things are better left unfound."
+
+«Он больше не спрашивает напрямую. Это хуже.
+"He doesn't ask directly anymore. That's worse.
+
+Когда человек спрашивает — понятно, чего он хочет.
+When a man asks, you know what he wants.
+
+А когда он покупает кофе и смотрит на дверь склада…»
+But when he buys coffee and looks at the warehouse door…"
+
+«Конверт в марте. Сколько сегодня?
+"An envelope in March. How much today?
+
+Интересно, у меня есть цена? Или я её уже назвал, тогда, в марте?»
+I wonder, do I have a price? Or did I already name it, back then, in March?"
+
+«Пусть они узнают про март. Про Гаврилова. Про Пашу.
+"Let them find out about March. About Gavrilov. About Pasha.
+
+А про пандус — не надо.
+But not about the ramp.
+
+Это ведь тоже правда. Просто половина».
+That's the truth too, isn't it. Just half of it."
+
+«Конверты. Раньше письмо можно было не отправить.
+"Envelopes. You used to be able to not send a letter.
+
+А я всё ещё ношу с собой то, что так и не отправил».
+And I still carry around what I never sent."
+
+«Завтра он придёт. Я знаю, что придёт.
+"Tomorrow he'll come. I know he will.
+
+Я каждую ночь репетировал, что скажу. Ни один вариант не заканчивается хорошо.
+Every night I've rehearsed what I'll say. Not one version ends well.
+
+Может быть, это и есть ответ».
+Maybe that's the answer."
+
+«Ещё одна смена. Последняя — или нет, я не знаю.
+"One more shift. The last one - or not, I don't know.
+
+Я жду то ли стука в дверь, то ли тишины.
+I'm waiting either for a knock on the door or for silence.
+
+Не знаю, что из этого страшнее».
+I don't know which is scarier."
+
+Заходит мужик в оранжевой жилетке. От него пахнет соляркой и мокрым асфальтом.
+A guy in an orange vest comes in. He smells of diesel and wet asphalt.
+
+— Кофе. Покрепче. Мне ещё хлеб по точкам развозить.
+— Coffee. Strong. I've still got bread to deliver to the shops.
+
+Он долго греет руки о стаканчик. Смотрит не на вас, а в сторону склада.
+He warms his hands on the cup for a long time. He isn't looking at you but towards the warehouse.
+
+— Ты как вообще? Держишься?
+— How are you, anyway? Holding up?
+
+«А что со мной?»
+"What's wrong with me?"
+
+«Нормально»
+"I'm fine"
+
+[Молча пробить кофе]
+[Ring up the coffee silently]
+
+— Ну как что… Парень же. У вас за складом, на пандусе. Я его утром нашёл, когда хлеб привёз.
+— What do you mean what… The guy. Behind your warehouse, on the ramp. I found him in the morning when I brought the bread.
+
+— Ну-ну. А я вот не очень. Три недели прошло, а глаза закрою — пандус этот ваш.
+— Right, right. Well, I'm not fine. Three weeks have passed, and when I close my eyes - that ramp of yours.
+
+Гена пожимает плечами.
+Gena shrugs.
+
+— Понимаю. Я тоже про это говорить не хочу. А всё равно говорю.
+— I get it. I don't want to talk about it either. And still I do.
+
+— Лежал под дождём. Без шапки. Глаза открыты, а не видит ничего.
+— Lying in the rain. No hat. Eyes open, but seeing nothing.
+
+— Я скорую вызвал, держал его за руку. Холодный был, как бетон.
+— I called the ambulance, held his hand. He was cold as concrete.
+
+— Врачи сказали — упал, головой ударился. Темно, скользко. Бывает.
+— The doctors said he fell and hit his head. Dark, slippery. It happens.
+
+Он поднимает на вас глаза.
+He raises his eyes to you.
+
+— Ты ж тут всю ночь был. Ничего не слышал?
+— You were here all night, right? Didn't hear anything?
+
+«Нет. Ничего»
+"No. Nothing"
+
+«Дождь шумел. Музыка играла»
+"The rain was loud. Music was playing"
+
+«Я не хочу об этом говорить»
+"I don't want to talk about it"
+
+— Ну да. Тут и днём-то за холодильниками ничего не слыхать.
+— Yeah. Behind those fridges you can't hear a thing even in the daytime.
+
+— Во-во. Ливень был — я дворники на полную включал.
+— Right. It was pouring - I had the wipers on full.
+
+— Ладно. Извини. Не моё дело.
+— All right. Sorry. None of my business.
+
+Гена допивает кофе в два глотка. В дверях оборачивается.
+Gena finishes his coffee in two gulps. At the door he turns around.
+
+— И это… Кота того подкорми, у задней двери. Он с той ночи оттуда не уходит.
+— And, uh… Feed that cat by the back door. He hasn't left that spot since that night.
+
+Рита берёт кофе. Сегодня она не торопится к машине.
+Rita takes a coffee. Tonight she's in no hurry to get back to her car.
+
+— Слушай, а ты тогда, недели три назад… Ты был мокрый, как мышь. Я ещё подумала — кассир под дождём курил, что ли?
+— Listen, that time, about three weeks ago… You were soaking wet. I thought - what, the cashier was smoking out in the rain?
+
+«Да, курить выходил».
+"Yes, I went out for a smoke."
+
+«Не помню такого».
+"I don't remember that."
+
+«Крыша на складе течёт. Чинил».
+"The warehouse roof leaks. I was fixing it."
+
+— Бросай. Вредно.
+— Quit. It's bad for you.
+
+Рита щурится.
+Rita narrows her eyes.
+
+— Ну-ну.
+— Right, right.
+
+— Хозяйственный! Ладно, побежала. Счётчик тикает.
+— Handy, aren't you! OK, I'm off. The meter's running.
+
+Рита пожимает плечами.
+Rita shrugs.
+
+— Ладно, побежала. Счётчик тикает.
+— OK, I'm off. The meter's running.
+
+— Слушай, а ты ж не куришь. Я тебе полгода зажигалку протягиваю — ты всегда отмахиваешься.
+— Listen, you don't even smoke. I've been offering you my lighter for half a year - you always wave it away.
+
+— Ладно. Не моё дело.
+— Fine. None of my business.
+
+Небритый мужчина берёт кофе без сахара и бутерброд. На кассе он смотрит не на вас, а на камеру над прилавком.
+An unshaven man takes a coffee with no sugar and a sandwich. At the register he looks not at you but at the camera above the counter.
+
+— Камеры у вас работают?
+— Do your cameras work?
+
+«Работают. А что?»
+"They work. Why?"
+
+«Давно не работают».
+"They haven't worked for ages."
+
+«А кого вы ищете?»
+"Who are you looking for?"
+
+[Молча пробить покупки]
+[Ring up the purchase silently]
+
+— А записи долго хранятся?
+— And how long are the recordings kept?
+
+— Не знаю. Зависит от системы.
+— I don't know. Depends on the system.
+
+Он кивает и уходит.
+He nods and leaves.
+
+— Совсем?
+— Not at all?
+
+— Да.
+— No.
+
+— Не повезло.
+— Bad luck.
+
+Он уходит.
+He leaves.
+
+Он смотрит на вас дольше, чем нужно. Потом уходит.
+He looks at you longer than he should. Then he leaves.
+
+— Почему вы решили, что я кого-то ищу?
+— What makes you think I'm looking for someone?
+
+— Про камеры просто так не спрашивают.
+— People don't ask about cameras for no reason.
+
+Он кладёт на прилавок мятый чек — промокший и высохший.
+He puts a crumpled receipt on the counter - soaked and dried.
+
+— Это нашли в кармане у моего брата. Ваш магазин. Два семнадцать. Кофе без сахара.
+— They found this in my brother's pocket. Your shop. Two seventeen. Coffee with no sugar.
+
+— Это последнее, что он купил в своей жизни.
+— It's the last thing he ever bought.
+
+— Меня Артём зовут. Вы не помните его? Михаил. Высокий, в сером пальто.
+— My name is Artyom. Don't you remember him? Mikhail. Tall, in a grey coat.
+
+«Не уверен. Много людей».
+"I'm not sure. Lots of people."
+
+«Кажется, помню. Он заходил иногда».
+"I think I remember. He came in sometimes."
+
+«Нет. Никогда не видел».
+"No. Never seen him."
+
+Он забирает чек и уходит.
+He takes the receipt and leaves.
+
+— Если вспомните ещё что-то — я обычно не сплю.
+— If you remember anything else - I don't usually sleep.
+
+Он забирает чек. Медленно, как будто тот может порваться.
+He takes the receipt. Slowly, as if it might tear.
+
+Мужчина в гражданском берёт бутылку воды. Кладёт на прилавок фотографию. На ней — Михаил.
+A man in plain clothes takes a bottle of water. He puts a photo on the counter. It's Mikhail.
+
+— Детектив Орлов. Вы знаете этого человека?
+— Detective Orlov. Do you know this man?
+
+«Возможно, заходил. Не помню точно».
+"Maybe he came in. I don't remember exactly."
+
+«Да. Он приходил в ту ночь».
+"Yes. He came that night."
+
+«Я уже говорил хозяину, что ничего не слышал».
+"I already told the owner I didn't hear anything."
+
+— Странно. Его брат говорит, он бывал тут часто.
+— Strange. His brother says he came here often.
+
+— Вы работали в ночь на четырнадцатое октября?
+— Were you working on the night of the fourteenth of October?
+
+«Возможно. График меняется».
+"Maybe. The schedule changes."
+
+«Нет, был выходной».
+"No, it was my day off."
+
+«Да, работал».
+"Yes, I was working."
+
+— Хорошо. Проверим.
+— All right. We'll check.
+
+— Спасибо. Это уже что-то.
+— Thank you. That's something.
+
+— Хорошо. Это важно.
+— All right. That's important.
+
+— Он выглядел нормально.
+— He looked normal.
+
+— То есть вы его помните?
+— So you do remember him?
+
+Вы замолкаете.
+You fall silent.
+
+— Не слышали — чего? Я вас ещё ни о чём не спросил.
+— Didn't hear what? I haven't asked you anything yet.
+
+Орлов кладёт на прилавок визитку.
+Orlov puts a business card on the counter.
+
+— Если что-то вспомните. В любое время.
+— If you remember anything. Any time.
+
+Визитка теперь лежит в вашем шкафчике справа от кассы. Подойдите к нему — [E].
+The card is now in your locker to the right of the register. Go up to it - [E].
+
+— Миша мог полчаса спорить из-за ерунды, а потом позвонить в три ночи спросить, как дела.
+— Misha could argue about nonsense for half an hour, and then call at three in the morning to ask how you were doing.
+
+— Он боялся темноты. В детстве. Потом пошёл в ночные инженеры. Назло, наверное.
+— He was afraid of the dark. As a kid. Then he became a night-shift engineer. Out of spite, probably.
+
+— Кота за вашим магазином знаете? Рыжий. Брат его кормил. Я тоже начал.
+— Do you know the cat behind your shop? Ginger. My brother used to feed him. I've started too.
+
+Он молча берёт кофе без сахара. Деньги кладёт на прилавок, не в руку.
+He silently takes a coffee with no sugar. He puts the money on the counter, not in your hand.
+
+{0} берёт кофе без сахара.
+{0} takes a coffee with no sugar.
+
+Сегодня он молчит.
+Tonight he says nothing.
+
+Конверт от Алисы всё ещё у вас в кармане.
+The envelope from Alisa is still in your pocket.
+
+[Пробить кофе]
+[Ring up the coffee]
+
+[Отдать письмо]
+[Give him the letter]
+
+Вы кладёте конверт на прилавок.
+You put the envelope on the counter.
+
+— Это вам. От Алисы. Она просила передать.
+— This is for you. From Alisa. She asked me to pass it on.
+
+Он узнаёт почерк. Долго держит конверт, не открывая.
+He recognizes the handwriting. He holds the envelope for a long time without opening it.
+
+— Спасибо.
+— Thank you.
+
+Женщина с папкой документов берёт воду и шоколадку. И не торопится уходить.
+A woman with a folder of documents takes water and a chocolate bar. And she's in no hurry to leave.
+
+Женщина
+A woman
+
+— Вы знали Михаила Соколова?
+— Did you know Mikhail Sokolov?
+
+— Почему все спрашивают меня об одном и том же?
+— Why does everyone ask me the same thing?
+
+— Потому что он часто здесь бывал. Меня зовут Алиса. Я работала с ним.
+— Because he came here often. My name is Alisa. I worked with him.
+
+Она кладёт на прилавок конверт.
+She puts an envelope on the counter.
+
+— Это письмо его брату. Артём не хочет со мной говорить. Но он ходит к вам каждую ночь — я видела его машину. Это последнее место, где был Миша. Если он придёт…
+— This is a letter to his brother. Artyom won't talk to me. But he comes to you every night - I've seen his car. This is the last place Misha was. If he comes…
+
+«Хорошо. Передам».
+"All right. I'll pass it on."
+
+«Почему вы сами не отдадите?»
+"Why don't you give it to him yourself?"
+
+«Я не вмешиваюсь в чужие дела».
+"I don't get involved in other people's business."
+
+— Потому что это я помогла ему достать то, из-за чего…
+— Because I'm the one who helped him get the thing that…
+
+— Неважно. Передайте.
+— Never mind. Pass it on.
+
+Алиса забирает конверт.
+Alisa takes the envelope back.
+
+— Михаил тоже так говорил. Пока чужие дела не стали его.
+— Mikhail used to say that too. Until other people's business became his.
+
+— Можно шоколадку? Две. Тяжёлая ночь.
+— Can I have a chocolate bar? Two. Rough night.
+
+— Знаете, у нас три недели назад был парень. Его нашли утром где-то здесь, на Заводской. Упал, ударился. Мы с ним возились до девяти утра.
+— You know, three weeks ago we had a guy. They found him in the morning somewhere around here, on Zavodskaya. He fell and hit his head. We worked on him until nine in the morning.
+
+— Врач потом сказал: если бы привезли на пару часов раньше… Даже на час.
+— The doctor said afterwards: if they'd brought him in a couple of hours earlier… Even an hour.
+
+— Простите. Не знаю, зачем я вам это рассказываю.
+— I'm sorry. I don't know why I'm telling you this.
+
+«Вы не виноваты».
+"It's not your fault."
+
+«Его кто-то видел? Перед этим?»
+"Did anyone see him? Before that?"
+
+«Возьмите конфету. За счёт заведения».
+"Have a candy. On the house."
+
+— Я знаю. Но кто-то же виноват.
+— I know. But someone is to blame.
+
+— Полиция говорит — никто.
+— The police say no one.
+
+— Вы ангел. Сдачи не надо.
+— You're an angel. Keep the change.
+
+«Артём.
+"Artyom.
+
+Если ты это читаешь — значит, Алиса всё-таки отдала. Значит, я не вернулся.
+If you're reading this, Alisa gave it to you after all. That means I didn't come back.
+
+Я нашёл оригинальные записи. Паша Рябов погиб не из-за меня и не из-за датчиков. Сигнализацию выключили по приказу. В журнале записано, чьему.
+I found the original records. Pasha Ryabov didn't die because of me or because of the sensors. The alarm was switched off by order. The log says whose.
+
+Но эти записи могут разрушить жизнь ещё одного человека. Он ничего не сделал — он просто слышал. А потом испугался и взял их деньги. Я тоже испугался.
+But these records could ruin the life of one more person. He didn't do anything - he just heard. And then he got scared and took their money. I got scared too.
+
+Я хочу встретиться с ним и попросить пойти со мной в полицию. Вдвоём нам поверят.
+I want to meet him and ask him to go to the police with me. Together they'll believe us.
+
+В ту ночь, когда пойду к нему, я тебе позвоню. Возьми трубку, ладно? Хоть раз.
+On the night I go to see him, I'll call you. Pick up, will you? Just this once.
+
+Если я не вернусь — не делай из него чудовище, пока не узнаешь, что произошло.
+If I don't come back - don't make a monster out of him until you find out what happened.
+
+Михаил.
+Mikhail.
+
+P.S. Алиса ни в чём не виновата. Это я её уговорил. Скажи ей, она не поверит, если скажу я.
+P.S. Alisa isn't to blame for anything. I talked her into it. Tell her - she won't believe it if I say it.
+
+P.P.S. Покорми кота за магазином на Заводской. Он рыжий, наглый, его зовут Пломбир».
+P.P.S. Feed the cat behind the shop on Zavodskaya. He's ginger, cheeky, and his name is Sundae."
+
+Конверт от Алисы. «Артёму». Почерк ровный, инженерный.
+The envelope from Alisa. "To Artyom". Neat, engineer's handwriting.
+
+[Прочитать]
+[Read it]
+
+[Не читать]
+[Don't read it]
+
+Вы убираете конверт в карман. Не сегодня.
+You put the envelope in your pocket. Not tonight.
+
+Вы складываете лист. В углу — круглое пятно от стаканчика. Кофе. Он писал это здесь, у вашей кассы.
+You fold the sheet. In the corner there's a round stain from a cup. Coffee. He wrote this here, at your register.
+
+Вы достаёте конверт. Бумага помялась на сгибах, уголок размок и высох.
+You take out the envelope. The paper is creased at the folds, the corner got wet and dried.
+
+Круглое пятно от стаканчика в углу листа. Кофе без сахара.
+A round stain from a cup in the corner of the sheet. Coffee with no sugar.
+
+— Добрый вечер, дорогуша! Одну тыкву, как всегда.
+— Good evening, dear! One pumpkin, as always.
+
+Вы смотрите на полки. Тыкв нет. Морковь, помидоры — и всё.
+You look at the shelves. No pumpkins. Carrots, tomatoes - and that's it.
+
+— Как это нет? Моя Марта без тыквы пирог не испечёт. А без пирога она меня домой не пустит.
+— What do you mean, none? My Martha can't bake a pie without a pumpkin. And without a pie she won't let me in the house.
+
+«Хозяин обещал завезти. Может, завтра»
+"The owner promised to bring some. Maybe tomorrow"
+
+«Возьмите морковку. Морковный пирог — тоже пирог»
+"Take some carrots. A carrot pie is still a pie"
+
+«Нет — значит нет»
+"None means none"
+
+— Завтра так завтра. Передам Марте, пусть пока тесто не ставит.
+— Tomorrow it is, then. I'll tell Martha not to make the dough yet.
+
+— Хо-хо! Морковный… Марта скажет, что я старый дурак. И будет права. Давай морковку.
+— Ho ho! A carrot one… Martha will say I'm an old fool. And she'll be right. Give me the carrots.
+
+— Хм. Вечно молодёжь торопится.
+— Hmph. Young people, always in a hurry.
+
+Врач
+The doctor
+
+— Кофе. Самый крепкий, какой есть. Третий вызов за ночь, и все — бабушки с давлением.
+— Coffee. The strongest you've got. Third call of the night, and all of them grannies with blood pressure.
+
+— Вы тоже по ночам не спите, да? Совет от врача: днём — плотные шторы, а телефон — в другую комнату.
+— You don't sleep at night either, do you? A doctor's advice: in the daytime - thick curtains, and the phone in another room.
+
+«Спасибо, доктор. Попробую»
+"Thanks, doctor. I'll try"
+
+«А вы сами так делаете?»
+"Do you do that yourself?"
+
+[Просто пробить кофе]
+[Just ring up the coffee]
+
+— Никто не пробует. Но сказать я обязан.
+— Nobody tries. But I have to say it.
+
+Врач смеётся — устало, в кулак.
+The doctor laughs - tiredly, into a fist.
+
+— Я? Я сплю в машине между вызовами. Не повторяйте за мной.
+— Me? I sleep in the car between calls. Don't copy me.
+
+— Спасибо. Тихой вам смены.
+— Thank you. Have a quiet shift.
+
+Валера
+Valera
+
+— Здорово! Ритка говорит, у вас тут кофе нормальный и кассир не спит. Проверим.
+— Hey there! Rita says you've got decent coffee and a cashier who doesn't sleep. Let's check.
+
+— Я днём таксую, а ночью… ночью тоже таксую. Ипотека, брат.
+— I drive a cab in the daytime, and at night… at night I drive a cab too. Mortgage, mate.
+
+«Держитесь. Кофе за мой счёт»
+"Hang in there. The coffee's on me"
+
+«Рита сюда всех возит?»
+"Does Rita bring everyone here?"
+
+«Ваш кофе. Следующий!»
+"Your coffee. Next!"
+
+— Вот это сервис! Я тебе клиентов привезу, честное таксистское.
+— Now that's service! I'll bring you customers, cabbie's honour.
+
+— Рита-то? Она тут каждую ночь. Говорит, после октября здесь тихо стало. Как в библиотеке.
+— Rita? She's here every night. Says it's gone quiet here since October. Like a library.
+
+— Понял, не дурак. Работаем.
+— Got it, I'm not stupid. Back to work.
+
+— Здравствуйте… У вас есть что-нибудь, от чего не уснуть? Экзамен в девять, а я на сорок седьмом билете из восьмидесяти.
+— Hello… Do you have anything that keeps you awake? My exam is at nine, and I'm on question forty-seven out of eighty.
+
+«Помидор. Витамины, говорят, помогают»
+"A tomato. Vitamins help, they say"
+
+«Задайте мне вопрос из билета»
+"Ask me a question from your list"
+
+«Идите спать. Утро вечера мудренее»
+"Go to bed. Things look better in the morning"
+
+— Помидор от сна… Ладно. Хуже уже не будет.
+— A tomato against sleep… Fine. It can't get any worse.
+
+— Э-э… «Причины упадка Римской империи»?
+— Uh… "The causes of the fall of the Roman Empire"?
+
+Вы честно пытаетесь вспомнить. Получается что-то про варваров и налоги.
+You honestly try to remember. You come up with something about barbarians and taxes.
+
+— Ого. Это лучше, чем у меня в конспекте!
+— Wow. That's better than what's in my notes!
+
+— Не могу. Если усну — проснусь к обеду. Но спасибо.
+— I can't. If I fall asleep, I'll wake up at lunchtime. But thanks.
+
+— Здрасьте! Я на минутку, у меня заказ остывает. Морковку возьму — буду грызть по дороге, как заяц.
+— Hi! Just a minute, my order's getting cold. I'll take a carrot - I'll munch it on the way, like a rabbit.
+
+— Сорок второй заказ за смену. Ноги уже не мои.
+— Forty-second order this shift. My legs aren't mine anymore.
+
+«Сорок второй? Да вы герой»
+"Forty-second? You're a hero"
+
+«Аккуратнее, там дождь»
+"Careful, it's raining out there"
+
+[Молча пробить]
+[Ring it up silently]
+
+— Скажите это моей коленке.
+— Tell that to my knee.
+
+— Знаю. Вчера на светофоре чуть не улетел. Спасибо!
+— I know. Yesterday I nearly went flying at a traffic light. Thanks!
+
+— Всё, полетел!
+— That's it, I'm off!
+
+— Доброй ночи. На рыбалку еду — к пяти утра надо быть на озере. Возьму яблок в дорогу.
+— Good night. I'm going fishing - I need to be at the lake by five. I'll take some apples for the road.
+
+— Жена говорит: ненормальный. А я говорю: рыба ночью тоже не спит, значит, и мне можно.
+— My wife says I'm crazy. And I say: fish don't sleep at night either, so why should I.
+
+«Ни хвоста ни чешуи!»
+"Tight lines!"
+
+«Возьмите меня с собой»
+"Take me with you"
+
+«Холодно же сейчас»
+"It's cold out now, though"
+
+— К чёрту! Спасибо, сынок.
+— Thanks! Thank you, son.
+
+Рыбак смеётся.
+The fisherman laughs.
+
+— В шесть сменишься — приезжай. Озеро за мостом. Тишина такая, что слышно, как туман ложится.
+— Come over when your shift ends at six. The lake is past the bridge. It's so quiet you can hear the fog settling.
+
+— Холодно. Зато думать ни о чём не надо. Только поплавок и ты.
+— It's cold. But you don't have to think about anything. Just the float and you.
+
+— Вечер добрый. Я из части, что за углом. Ребятам на бутерброды — сыра возьму.
+— Good evening. I'm from the fire station round the corner. I'll take some cheese for the guys' sandwiches.
+
+— Ночь сегодня тихая. Тьфу-тьфу. Тихая ночь у нас — самая лучшая.
+— A quiet night tonight. Knock on wood. For us a quiet night is the best kind.
+
+«Пусть так и будет»
+"Let's keep it that way"
+
+«А что у вас было самое страшное?»
+"What was the scariest thing you've seen?"
+
+[Пробить сыр]
+[Ring up the cheese]
+
+— Вот и я говорю.
+— That's what I say.
+
+— Самое страшное — не огонь. Самое страшное — когда звонят поздно. Пять минут бы раньше — и всё было бы по-другому.
+— The scariest thing isn't fire. The scariest thing is when people call too late. Five minutes earlier - and everything would have been different.
+
+Он берёт сыр и уходит. Вы ещё долго смотрите на дверь.
+He takes the cheese and leaves. You keep looking at the door for a long time.
+
+— Спасибо. Не скучай тут.
+— Thanks. Don't get bored here.
+
+Бабушка
+Granny
+
+— Ой, сынок, не спится мне. Старость. Дай-ка молочка — внуку утром кашу сварю.
+— Oh, sonny, I can't sleep. Old age. Give me some milk - I'll make porridge for my grandson in the morning.
+
+— Ты тут каждую ночь сидишь? Бледный какой. Ешь хоть что-нибудь?
+— Do you sit here every night? So pale. Do you eat anything at all?
+
+«Ем, бабушка. Иногда»
+"I do, granny. Sometimes"
+
+«Не до еды сейчас»
+"No time to eat right now"
+
+«Спокойной ночи, бабушка»
+"Good night, granny"
+
+Бабушка достаёт из сумки пирожок в салфетке и кладёт на прилавок.
+Granny takes a pie wrapped in a napkin out of her bag and puts it on the counter.
+
+— С капустой. Сама пекла. И не спорь.
+— Cabbage pie. Baked it myself. And don't argue.
+
+— Всем не до еды. А потом — в больницу. Ты смотри мне.
+— Everyone's too busy to eat. And then - off to hospital. You watch yourself.
+
+— И тебе, сынок. Хотя какая у тебя ночь…
+— And to you, sonny. Though what kind of night do you get…
+
+Музыкант
+The musician
+
+— Привет. Только с концерта. Играли в баре на Заводской: пришло семь человек, трое из них — бармены.
+— Hi. Just back from a gig. We played at a bar on Zavodskaya: seven people came, and three of them were bartenders.
+
+— Хочешь, сыграю? Бесплатно. Ну, почти: за яблоко.
+— Want me to play? For free. Well, almost: for an apple.
+
+«Сыграйте»
+"Play"
+
+«Семь человек — это уже публика»
+"Seven people - that's already an audience"
+
+«Здесь нельзя играть»
+"You can't play here"
+
+Он садится на ящик у двери и тихо играет что-то медленное. Холодильники гудят в такт.
+He sits on a crate by the door and quietly plays something slow. The fridges hum along.
+
+— Это про ночь. Названия пока нет. Может, «Касса номер один»?
+— It's about the night. No title yet. Maybe "Register Number One"?
+
+— Вот! Вот так и надо думать. Запишу в песню.
+— There! That's the way to think. I'll put it in a song.
+
+— Понял. Тишина — тоже музыка. Только скучная.
+— Got it. Silence is music too. Just a boring one.
+
+Папа
+The dad
+
+— Тсс… Простите. Он только уснул в машине, я на минуту. Молоко — и что-нибудь, чтобы самому не уснуть за рулём.
+— Shh… Sorry. He's just fallen asleep in the car, I'll only be a minute. Milk - and something so I don't fall asleep at the wheel myself.
+
+— Третью ночь катаю его по району. Только в машине и спит.
+— Third night I've been driving him around the neighbourhood. The car is the only place he sleeps.
+
+«Скоро пройдёт. Говорят, к году легче»
+"It'll pass soon. They say it gets easier by one year old"
+
+[Пробить молоко беззвучно, двумя пальцами]
+[Ring up the milk without a sound, with two fingers]
+
+«Подождите. Вот, возьмите кофе. За мой счёт»
+"Wait. Here, have a coffee. On me"
+
+— Говорят. Я уже никому не верю. Но спасибо.
+— So they say. I don't believe anyone anymore. But thanks.
+
+Он благодарно кивает и уходит на цыпочках, хотя ребёнок спит в машине.
+He nods gratefully and leaves on tiptoe, even though the baby is asleep in the car.
+
+— Спасибо. Серьёзно, спасибо. Вы не представляете.
+— Thank you. Really, thank you. You have no idea.
+
+— Доброй ночи. Я с улицы, двор мету. Листья, будь они неладны: метёшь, а они опять.
+— Good night. I'm from outside, sweeping the yard. Those leaves, curse them: you sweep, and there they are again.
+
+— Кот ваш рыжий у задней двери — я его не гоняю. Пусть сидит. Каждому нужно место, где ждать.
+— Your ginger cat by the back door - I don't chase him off. Let him sit. Everyone needs a place to wait.
+
+«Он ждёт хозяина»
+"He's waiting for his owner"
+
+«Спасибо, что не гоняете»
+"Thanks for not chasing him off"
+
+[Пробить и промолчать]
+[Ring it up and say nothing]
+
+— Знаю. Все знают. Только никто не говорит.
+— I know. Everyone knows. Only nobody says it.
+
+— Да я и сам, бывает, жду. Весну.
+— Well, I wait sometimes too. For spring.
+
+— Ну, бывай.
+— Well, take care.
+
+Мистер Хоббс берёт тыкву. Сегодня он не торопится.
+Mr. Hobbs takes a pumpkin. Tonight he's in no hurry.
+
+— Михаила-то нашего жалко. Он мне тыквы до машины носил, у меня спина.
+— I feel sorry for our Mikhail. He used to carry pumpkins to my car for me, my back's no good.
+
+— А до этого — тридцать лет на «Севере». Я, дорогуша, этот завод знаю, когда он ещё «Красной насосной» был. Гаврилова знаю. Тот ещё в девяностые… Ну да ладно.
+— And before that - thirty years at Sever. I've known that plant, dear, since it was still the Red Pump Works. I know Gavrilov. Back in the nineties he… Oh, never mind.
+
+— А кот этот рыжий — Мишкин. Каждую ночь ему сосиску выносил. Вот он и сидит. Ждёт.
+— And that ginger cat is Misha's. Every night he brought him a sausage. That's why he sits there. Waiting.
+
+«Что Гаврилов?»
+"What about Gavrilov?"
+
+«Мне надо работать».
+"I need to work."
+
+«Вы когда-нибудь молчали о чём-то, о чём надо было сказать?»
+"Have you ever kept quiet about something you should have told?"
+
+— Гаврилов подписывал все приказы по технике безопасности. Всегда. И в марте тоже, дорогуша. Я-то знаю, кто там что подписывает.
+— Gavrilov signed all the safety orders. Always. In March too, dear. I know who signs what over there.
+
+— Вечно молодёжь…
+— Young people, always…
+
+Знакомые слова. Только сегодня он не улыбается.
+Familiar words. Only tonight he isn't smiling.
+
+Хоббс долго молчит.
+Hobbs is silent for a long time.
+
+— Марта знает. Больше никто.
+— Martha knows. No one else.
+
+Он забирает тыкву и уходит, не попрощавшись.
+He takes his pumpkin and leaves without saying goodbye.
+
+{0} берёт кофе. Сегодня он не уходит сразу.
+{0} takes a coffee. Tonight he doesn't leave right away.
+
+— Мама думает, Миша уехал. В командировку. Я не смог ей сказать.
+— Mum thinks Misha went away. On a business trip. I couldn't tell her.
+
+— В ту ночь он мне звонил. В два с чем-то. Я видел, что он звонит, — и не взял. Устал. Думал, утром перезвоню.
+— That night he called me. Sometime after two. I saw he was calling - and didn't pick up. I was tired. I thought I'd call him back in the morning.
+
+— Утром мне позвонили из больницы.
+— In the morning the hospital called me.
+
+«Вы не могли знать».
+"You couldn't have known."
+
+«Он рассчитывал на вас».
+"He was counting on you."
+
+«Вы ищете виноватого, чтобы не винить себя».
+"You're looking for someone to blame so you don't blame yourself."
+
+«Той ночью он был не один».
+"That night he wasn't alone."
+
+— Спасибо. Я никому этого не говорил.
+— Thank you. I've never told anyone that.
+
+Артём долго молчит.
+Artyom is silent for a long time.
+
+— Да. Именно на это.
+— Yes. Exactly that.
+
+Артём уходит, не забрав сдачу.
+Artyom leaves without taking his change.
+
+— Что?
+— What?
+
+— Так… Хочется думать, что в последнюю ночь рядом кто-то был.
+— Just… I'd like to think someone was with him on his last night.
+
+Артём смотрит на вас. Запоминает.
+Artyom looks at you. He remembers it.
+
+Лужа натекла за стеллаж. Вы отодвигаете коробки — и видите старый видеорегистратор. На нём мигает зелёная лампочка.
+The puddle has run behind the rack. You move the boxes aside - and see an old video recorder. A green light is blinking on it.
+
+Его забыли отключить, когда ставили новые камеры. Всё это время он писал.
+They forgot to disconnect it when they put in the new cameras. All this time it was recording.
+
+[Взять]
+[Take it]
+
+[Оставить]
+[Leave it]
+
+Регистратор тяжёлый и тёплый. Вы прячете его в свой шкафчик у кассы.
+The recorder is heavy and warm. You hide it in your locker by the register.
+
+Вы задвигаете коробки обратно.
+You push the boxes back.
+
+— Сосиски для кота берёшь? Правильно. Кто-то же должен.
+— Buying sausages for the cat? Good. Somebody has to.
+
+На кассе записка.
+There's a note on the register.
+
+«Полиция просит старый регистратор за 14 октября. Он где-то на складе. Найди и оставь у кассы — утром заберут. В.П.»
+"The police want the old recorder for October 14. It's somewhere in the warehouse. Find it and leave it at the register - they'll pick it up in the morning. V.P."
+
+Регистратор… Тот, что за стеллажом. Утром Виктор Палыч найдёт его сам.
+The recorder… The one behind the rack. In the morning Viktor Palych will find it himself.
+
+Регистратор у вас, в шкафчике. До утра ещё далеко.
+The recorder is in your locker. Morning is still a long way off.
+
+[Подключить к компьютеру в подсобке и посмотреть]
+[Plug it into the computer in the back room and watch]
+
+[Не смотреть]
+[Don't watch]
+
+Зернистая картинка. Камера над кассой. 14 октября.
+A grainy picture. The camera above the register. October 14.
+
+02:17 — Михаил у кассы. Серое пальто.
+02:17 - Mikhail at the register. A grey coat.
+
+02:19 — вы открываете дверь склада. Михаил идёт за вами.
+02:19 - you open the warehouse door. Mikhail follows you.
+
+02:39 — вы возвращаетесь. Один. Вытираете лицо рукавом.
+02:39 - you come back. Alone. You wipe your face with your sleeve.
+
+Больше на записи ничего нет.
+There's nothing else on the recording.
+
+Что делать с регистратором?
+What to do with the recorder?
+
+[Оставить у кассы как есть]
+[Leave it at the register as it is]
+
+[Стереть 14 октября и оставить у кассы]
+[Erase October 14 and leave it at the register]
+
+[Сказать, что не нашёл, и спрятать]
+[Say you didn't find it, and hide it]
+
+[Разбить и выбросить]
+[Smash it and throw it away]
+
+[Скопировать запись на телефон, а регистратор оставить у кассы]
+[Copy the recording to your phone and leave the recorder at the register]
+
+Регистратор стоит у кассы. Утром его заберут.
+The recorder is at the register. They'll pick it up in the morning.
+
+Четырнадцатое октября. Удалить? Да. Пустота на месте двадцати минут.
+The fourteenth of October. Delete? Yes. Emptiness where twenty minutes used to be.
+
+Вы убираете регистратор поглубже в шкафчик.
+You push the recorder deeper into your locker.
+
+Корпус трескается с первого удара. Утром Виктор Палыч будет кричать: «Как это — нет? Он же был!»
+The case cracks at the first blow. In the morning Viktor Palych will shout: "What do you mean, it's not there? It was there!"
+
+Видео копируется на телефон. Сорок секунд. Вы смотрите на полоску загрузки и не дышите.
+The video copies to your phone. Forty seconds. You watch the progress bar and don't breathe.
+
+Белова молча смотрит на дверь склада.
+Belova silently looks at the warehouse door.
+
+— Вы говорили, что камеры не работают. Брат Соколова нам рассказал. А они работают.
+— You said the cameras didn't work. Sokolov's brother told us. And they do work.
+
+— В графике Виктора Павловича вы стоите на ту ночь.
+— Viktor Pavlovich's schedule has you on shift that night.
+
+— Мы заглянули на ваш склад. Крыша сухая.
+— We had a look at your warehouse. The roof is dry.
+
+Орлов и Белова. Орлов берёт кофе. Белова не берёт ничего.
+Orlov and Belova. Orlov takes a coffee. Belova takes nothing.
+
+Белова смотрит на служебную дверь.
+Belova looks at the back door.
+
+— Хорошей смены.
+— Have a good shift.
+
+Они ждут ответа.
+They're waiting for an answer.
+
+«Я продавец, не техник. Не помню».
+"I'm a shop assistant, not a technician. I don't remember."
+
+«Наверное, я перепутал».
+"I must have mixed it up."
+
+«Михаил приходил. Он позвал меня выйти. Мы поговорили, и он ушёл».
+"Mikhail came. He asked me to step outside. We talked, and he left."
+
+— Надеюсь, в следующий раз ваши ответы будут точнее.
+— I hope your answers will be more accurate next time.
+
+— Бывает.
+— It happens.
+
+Белова смотрит на дверь склада.
+Belova looks at the warehouse door.
+
+— Куда ушёл?
+— Left for where?
+
+— …Я не смотрел.
+— …I didn't look.
+
+— Это первый ответ за сегодня, который похож на правду. Почти.
+— That's the first answer tonight that sounds like the truth. Almost.
+
+— Миша говорил: самое страшное — не не сказать правду. Самое страшное — сказать её слишком поздно.
+— Misha used to say: the scariest thing isn't not telling the truth. The scariest thing is telling it too late.
+
+— Мне тоже иногда хочется найти работу, где от меня ничего не зависит.
+— Sometimes I'd like to find a job where nothing depends on me, too.
+
+— Люди думают, молчание ничего не меняет. Иногда это самое громкое признание.
+— People think silence changes nothing. Sometimes it's the loudest confession.
+
+Сигналит грузовик. Но не у входа — у служебной двери.
+A truck honks. But not at the entrance - at the back door.
+
+Скрежет ключа в замке. Гена открывает служебную дверь сам — новым ключом Виктора Палыча.
+A key grinds in the lock. Gena opens the back door himself - with Viktor Palych's new key.
+
+— Там машины, мне не развернуться. Хорошо хоть Палыч ключ дал, а то бы ты опять «потерял».
+— There are cars out there, I can't turn around. Good thing Palych gave me a key, or you'd have "lost" it again.
+
+Служебная дверь открыта впервые за три недели. Идёт дождь. Кот сидит на пандусе — на одном и том же месте.
+The back door is open for the first time in three weeks. It's raining. The cat sits on the ramp - in the very same spot.
+
+Гена ставит коробки у ворот склада, хлопает дверью кабины и уезжает.
+Gena leaves the boxes by the warehouse gate, slams the cab door and drives off.
+
+Некоторые воспоминания не возвращаются. Они никуда не уходили.
+Some memories don't come back. They never went away.
+
+14 октября. 02:21. Пандус. Дождь.
+October 14. 02:21. The ramp. Rain.
+
+— Здесь оригинальные журналы. Всё. Кто приказал, кто выполнил, во сколько.
+— These are the original logs. Everything. Who gave the order, who carried it out, at what time.
+
+— Я же сказал — не хочу в этом участвовать.
+— I told you - I don't want any part in this.
+
+— Ты уже участвуешь. С марта.
+— You're already part of it. Since March.
+
+— Я просто продал ему сигареты.
+— I just sold him cigarettes.
+
+— А я просто выключил сигнализацию. По приказу. А потом Пашу хоронили в закрытом гробу.
+— And I just switched off the alarm. On orders. And then they buried Pasha in a closed coffin.
+
+— Завтра я иду в полицию. Журналов мало — скажут, что я их подделал. Мне нужен свидетель. Ты слышал его звонок. Вдвоём нам поверят.
+— Tomorrow I'm going to the police. The logs aren't enough - they'll say I forged them. I need a witness. You heard his call. Together they'll believe us.
+
+— Я взял у них деньги, Миш. Я отдал им запись с камеры. Ты знаешь, как это будет выглядеть?
+— I took their money, Mish. I gave them the camera recording. Do you know how that's going to look?
+
+— Знаю. Поэтому тебе и надо прийти самому. Пока не поздно.
+— I know. That's exactly why you have to come yourself. Before it's too late.
+
+Прошлое не изменится. Но что вы признаёте себе — решаете вы.
+The past won't change. But what you admit to yourself is up to you.
+
+«Я пойду с тобой».
+"I'll go with you."
+
+«Меня посадят. Ты этого не понимаешь».
+"They'll put me away. You don't understand that."
+
+«Отдай мне. Я сам решу».
+"Give it to me. I'll decide myself."
+
+Михаил улыбается и протягивает флешку. Вы тянетесь за ней — и хватаете его за руку.
+Mikhail smiles and holds out the flash drive. You reach for it - and grab his hand.
+
+— А если я передумаю?
+— And what if I change my mind?
+
+— Я понимаю. Я тоже рискую.
+— I understand. I'm taking a risk too.
+
+Михаил прячет флешку в карман. Вы хватаете его за руку.
+Mikhail puts the flash drive in his pocket. You grab his hand.
+
+— Ты в марте уже решил сам. Я думал, ты передумал.
+— You already decided for yourself in March. I thought you'd changed your mind.
+
+Михаил разворачивается к двери. Вы хватаете его за плечо.
+Mikhail turns towards the door. You grab his shoulder.
+
+Борьба. Толчок. Михаил падает и ударяется головой о край пандуса. Флешка скользит по мокрому бетону.
+A struggle. A push. Mikhail falls and hits his head on the edge of the ramp. The flash drive slides across the wet concrete.
+
+— Миш?
+— Mish?
+
+Ответа нет. Вы садитесь рядом и достаёте телефон.
+No answer. You sit down next to him and take out your phone.
+
+На экране набрано: 112.
+On the screen: 112.
+
+[Вызов]
+[Call]
+
+Гудок… 1… 2… 3… 4…
+Ringing… 1… 2… 3… 4…
+
+Палец сам нажимает «Сбросить».
+Your finger presses "Hang up" by itself.
+
+В памяти ты всегда нажимаешь. И всегда сбрасываешь.
+In your memory you always press call. And you always hang up.
+
+Вы поднимаете флешку. Уходите внутрь. Закрываете дверь. В 02:50 пробиваете кофе Рите.
+You pick up the flash drive. You go inside. You close the door. At 02:50 you ring up Rita's coffee.
+
+Пандус. Сейчас. Вы стоите с коробкой в руках. Машина Гены давно уехала.
+The ramp. Now. You stand with a box in your hands. Gena's truck left long ago.
+
+Кот сидит у двери и смотрит на вас.
+The cat sits by the door and looks at you.
+
+(тихо) — Я мог позвонить. Я просто мог позвонить.
+(quietly) — I could have called. I could have just called.
+
+Смена закончилась. Вы сидите на ящике у кассы. Магазин тихий.
+The shift is over. You sit on a crate by the register. The shop is quiet.
+
+«Я виноват».
+"It's my fault."
+
+«Я не хотел, чтобы он умер».
+"I didn't want him to die."
+
+«Он сам поставил меня в это положение».
+"He put me in this position himself."
+
+«Я толкнул его. Я набрал и сбросил. Он прожил до утра. Сэм сказала — на час раньше, и…
+"I pushed him. I dialled and hung up. He lived until morning. Sam said - an hour earlier, and…
+
+А теперь его брат каждую ночь покупает у меня кофе».
+And now his brother buys coffee from me every night."
+
+«Я не хотел. Но я ушёл. И это уже было моё решение».
+"I didn't mean to. But I walked away. And that was already my decision."
+
+«Он мог не приходить. Мог дать мне время…
+"He didn't have to come. He could have given me time…
+
+Тогда почему я не сплю?»
+Then why can't I sleep?"
+
+На складе, среди коробок из-под тыкв, стоит одна. Вы знаете, что в ней.
+In the warehouse, among the pumpkin boxes, there's one. You know what's inside.
+
+(Решить, что с ней делать, можно у шкафчика справа от кассы: [E].)
+(You can decide what to do with it at the locker to the right of the register: [E].)
+
+Звонит телефон на кассе.
+The phone at the register rings.
+
+— Регистратор кто-то чистил. Ровно за четырнадцатое. Мы поговорим.
+— Someone has wiped the recorder. Exactly the fourteenth. We'll talk.
+
+Гудки.
+Beeps.
+
+Дорогое пальто. На Заводской стоит его машина. Он ничего не покупает.
+An expensive coat. His car is parked on Zavodskaya. He doesn't buy anything.
+
+— А, кассир. Давно не виделись. Хорошо устроились. Тихо.
+— Ah, the cashier. Long time no see. Nicely settled in. Quiet.
+
+— Я знаю, что Соколов перед смертью кое-что нашёл. И знаю, что шёл он в ту ночь сюда. Не к брату. Сюда.
+— I know Sokolov found something before he died. And I know that night he was coming here. Not to his brother. Here.
+
+— Если эта вещь у вас — я хотел бы её получить. На тех же условиях, что в марте. Даже лучше.
+— If that thing is with you, I'd like to have it. On the same terms as in March. Even better.
+
+— А если нет — подумайте, как будет выглядеть кассир, который взял деньги и отдал запись. Вы ведь тоже в этом деле. С марта.
+— And if not - think about how it will look: a cashier who took the money and handed over the recording. You're in this too, you know. Since March.
+
+Он ждёт.
+He waits.
+
+[Незаметно включить запись на телефоне]
+[Quietly start recording on your phone]
+
+«У меня ничего нет».
+"I don't have anything."
+
+«Сколько?»
+"How much?"
+
+«Она у меня. Вы её не получите».
+"I have it. You won't get it."
+
+«Хоббс говорил, вы и в девяностые…»
+"Hobbs said that back in the nineties you…"
+
+[Отдать флешку]
+[Hand over the flash drive]
+
+— Конечно.
+— Of course.
+
+Он оставляет на прилавке карточку с номером.
+He leaves a card with a number on the counter.
+
+— Предложение в силе. До конца недели.
+— The offer stands. Until the end of the week.
+
+— Пятьсот. Наличными. Сегодня, завтра — когда скажете.
+— Five hundred. In cash. Today, tomorrow - whenever you say.
+
+Номер он оставляет на прилавке. Вы кладёте её в шкафчик у кассы — оттуда и позвонить можно.
+He leaves his number on the counter. You put the card in your locker by the register - you can call from there.
+
+— Вы не понимаете, во что лезете.
+— You don't understand what you're getting into.
+
+Он уходит. Машина на Заводской стоит ещё долго.
+He leaves. His car stays on Zavodskaya for a long time.
+
+Гаврилов впервые теряет самообладание.
+For the first time Gavrilov loses his composure.
+
+— Хоббс? Старый… Что он вам наплёл? Я в марте сделал то, что делал всегда: чтобы завод работал. Соколов выключил — Соколов и ответил.
+— Hobbs? That old… What has he been telling you? In March I did what I always did: kept the plant running. Sokolov switched it off - Sokolov paid for it.
+
+— …Забудьте.
+— …Forget it.
+
+Гаврилов кладёт на прилавок конверт. Толстый.
+Gavrilov puts an envelope on the counter. A thick one.
+
+Дверь закрывается. Тишина.
+The door closes. Silence.
+
+— Брат пишет про человека, который испугался. Кто-то с «Севера». Я найду его.
+— My brother writes about a man who got scared. Someone from Sever. I'll find him.
+
+«Артём… подожди».
+"Artyom… wait."
+
+Алиса покупает конверты.
+Alisa buys envelopes.
+
+— Раньше письмо можно было не отправить. Теперь сообщение уходит, даже если передумал.
+— You used to be able to not send a letter. Now a message goes out even if you've changed your mind.
+
+Она ждёт сдачу.
+She waits for her change.
+
+[Пробить конверты]
+[Ring up the envelopes]
+
+[Положить флешку в конверт и отдать: «Кто-то оставил на складе. Похоже, Михаила»]
+[Put the flash drive in an envelope and give it to her: "Someone left this in the warehouse. Looks like Mikhail's"]
+
+— Михаил говорил, что у него есть свидетель. Кто-то слышал, как Гаврилов той ночью отдавал приказ. Имени он не называл: человек и так напуган. Михаил его жалел. Говорил — он не злой, он просто боится.
+— Mikhail said he had a witness. Someone heard Gavrilov give the order that night. He never said the name: the man is scared enough as it is. Mikhail felt sorry for him. He said he's not bad, he's just afraid.
+
+— В ту ночь Миша шёл к нему. Мне кажется, этот человек знает, что случилось. Я хочу его найти.
+— That night Misha was going to see him. I think that man knows what happened. I want to find him.
+
+Она говорит это, глядя на витрину, а не на вас.
+She says it looking at the shop window, not at you.
+
+«Я помогу вам его найти».
+"I'll help you find him."
+
+«Не ищите. Это опасно».
+"Don't look for him. It's dangerous."
+
+«Это был я».
+"It was me."
+
+«Знаете, мне кажется, вы сами что-то скрываете».
+"You know, I think you're hiding something yourself."
+
+— Правда? Спасибо. Я зайду ещё.
+— Really? Thank you. I'll come by again.
+
+— Для кого?
+— For whom?
+
+Алиса садится на ящик у кассы. Долго молчит.
+Alisa sits down on a crate by the register. She is silent for a long time.
+
+— Он шёл к вам. С тем, что я ему дала.
+— He was going to you. With what I gave him.
+
+— Я не буду звонить в полицию.
+— I won't call the police.
+
+— Скажите Артёму. Сами. Я дам вам два дня.
+— Tell Artyom. Yourself. I'll give you two days.
+
+Алиса смотрит на вас очень долго.
+Alisa looks at you for a very long time.
+
+Она понимает. И ничего не говорит.
+She understands. And says nothing.
+
+— Господи… Спасибо. Я знаю, что с этим делать.
+— God… Thank you. I know what to do with this.
+
+— Что?..
+— What?..
+
+Она уходит, не попрощавшись.
+She leaves without saying goodbye.
+
+— Алиса говорит, она отдавала тебе письмо. Для меня. Где оно?
+— Alisa says she gave you a letter. For me. Where is it?
+
+«Я его выбросил».
+"I threw it away."
+
+«Не было никакого письма».
+"There was no letter."
+
+— Выбросил.
+— Threw it away.
+
+Больше он ничего не говорит.
+He says nothing more.
+
+— У Алисы есть копия. Она мне показала. Не ври мне.
+— Alisa has a copy. She showed me. Don't lie to me.
+
+— В восемьдесят шестом на «Насосной» погиб парень. Мой сменщик. Я знал, кто виноват, — я и мастер. Мастер сказал — промолчим. Я промолчал.
+— In eighty-six a young man died at the Pump Works. My relief on the shift. I knew who was to blame - me and the foreman. The foreman said: we keep quiet. I kept quiet.
+
+— Сорок лет, дорогуша. Марта знает. Пирог печёт. А я всё равно каждую ночь на ту смену возвращаюсь.
+— Forty years, dear. Martha knows. She bakes her pies. And still every night I go back to that shift.
+
+— Не будь мной, сынок.
+— Don't be me, son.
+
+«Спасибо, мистер Хоббс».
+"Thank you, Mr. Hobbs."
+
+[Рассказать ему правду]
+[Tell him the truth]
+
+Он кивает и уходит со своей тыквой.
+He nods and leaves with his pumpkin.
+
+Хоббс слушает, не перебивая. Потом кладёт руку вам на плечо.
+Hobbs listens without interrupting. Then he puts his hand on your shoulder.
+
+— Значит, ещё не поздно, сынок. Мне тогда этого никто не сказал.
+— Then it's not too late yet, son. Nobody told me that back then.
+
+— Две шоколадки. Как обычно.
+— Two chocolate bars. As usual.
+
+«Тот парень, про которого вы рассказывали… Если бы вы знали, кто его оставил — что бы вы сделали?»
+"That guy you told me about… If you knew who left him there - what would you do?"
+
+[Рассказать Сэм правду]
+[Tell Sam the truth]
+
+«Хорошей ночи, Сэм».
+"Have a good night, Sam."
+
+— Не знаю. Наверное, спросила бы — почему.
+— I don't know. I guess I'd ask - why.
+
+— А потом сказала бы ему пойти и рассказать. Пока он ещё может сам.
+— And then I'd tell him to go and tell them. While he can still do it himself.
+
+Вы говорите. Коротко. Пандус, флешка, звонок.
+You talk. Briefly. The ramp, the flash drive, the call.
+
+Сэм отходит от кассы.
+Sam steps away from the register.
+
+— Я держала его за руку в шесть утра.
+— I was holding his hand at six in the morning.
+
+Она уходит, не взяв шоколадку.
+She leaves without taking the chocolate.
+
+— И вам.
+— You too.
+
+Рита серьёзна. Сегодня её счётчик не тикает.
+Rita is serious. Tonight her meter isn't running.
+
+— Ко мне полиция приходила. Спрашивали про ту ночь. Я сказала, что приду завтра. Подумать хотела.
+— The police came to see me. They asked about that night. I said I'd come in tomorrow. I wanted to think.
+
+— Ты был мокрый. Ты стоял за кассой и трясся. Я тогда решила, что ты болеешь.
+— You were wet. You stood behind the register shaking. Back then I thought you were sick.
+
+«Скажи им, как было».
+"Tell them how it was."
+
+«Не говори им ничего. Пожалуйста».
+"Don't tell them anything. Please."
+
+«Мне нечего скрывать».
+"I have nothing to hide."
+
+— Ты понимаешь, что ты сейчас сказал?
+— Do you understand what you just said?
+
+— Ради тебя. Не ради них.
+— For you. Not for them.
+
+— Тогда расскажу как есть.
+— Then I'll tell it as it is.
+
+Рита долго смотрит на вас. Потом уходит.
+Rita looks at you for a long time. Then she leaves.
+
+Кот запрыгивает на прилавок. В магазине пусто. Только гудят холодильники.
+The cat jumps onto the counter. The shop is empty. Only the fridges hum.
+
+[Рассказать коту]
+[Tell the cat]
+
+[Погладить кота]
+[Pet the cat]
+
+— Я толкнул его, Пломбир. А потом пошёл продавать кофе.
+— I pushed him, Sundae. And then I went to sell coffee.
+
+— Я толкнул его. А потом пошёл продавать кофе.
+— I pushed him. And then I went to sell coffee.
+
+Кот не уходит.
+The cat doesn't leave.
+
+Мур-р-р. Тёплый, тяжёлый, живой.
+Purrr. Warm, heavy, alive.
+
+— Я сказала им как было. Не обижайся. Я двенадцать часов за рулём — мне нельзя ещё и это везти.
+— I told them how it was. Don't be angry. I'm twelve hours behind the wheel - I can't carry this around too.
+
+Артём заходит. Кофе он не берёт. Кладёт на прилавок то, что у него есть.
+Artyom comes in. He doesn't take a coffee. He puts on the counter what he has.
+
+Чек. Мятый, промокший и высохший.
+The receipt. Crumpled, soaked and dried.
+
+Письмо Михаила.
+Mikhail's letter.
+
+Телефон. На экране — кадры с камеры над кассой. Полиция показала ему запись.
+A phone. On the screen - footage from the camera above the register. The police showed him the recording.
+
+— Рита сказала, ты был мокрый.
+— Rita said you were wet.
+
+— Знаешь, кто звонил в 112 в ту ночь? Не брат. Звонили с твоего номера. В 02:34. Четыре секунды.
+— Do you know who called 112 that night? Not my brother. The call came from your number. At 02:34. Four seconds.
+
+— Я не могу ничего доказать. Я просто спрашиваю. Как человек человека.
+— I can't prove anything. I'm just asking. As one person to another.
+
+— Ты был здесь той ночью. Он вышел с тобой. И не вернулся.
+— You were here that night. He went out with you. And didn't come back.
+
+— Я не пришёл драться. Я хочу знать, что было.
+— I didn't come to fight. I want to know what happened.
+
+«Да. Я расскажу всё».
+"Yes. I'll tell you everything."
+
+«Мы спорили. Он упал. Я ушёл».
+"We argued. He fell. I left."
+
+«Ты ошибаешься».
+"You're wrong."
+
+«Спроси Алису. Она что-то знает».
+"Ask Alisa. She knows something."
+
+[Молча показать запись с камеры на телефоне]
+[Silently show the camera recording on your phone]
+
+«Я говорил тебе: той ночью он был не один. Он был со мной».
+"I told you: that night he wasn't alone. He was with me."
+
+[Молча выйти через служебную дверь]
+[Silently walk out through the back door]
+
+Вы молча разворачиваете телефон экраном к Артёму. На видео вы открываете дверь склада. Михаил идёт за вами.
+You silently turn the phone screen towards Artyom. On the video you open the warehouse door. Mikhail follows you.
+
+— Почему ты мне это показываешь?
+— Why are you showing me this?
+
+— Потому что вслух я не могу.
+— Because I can't say it out loud.
+
+— Мы поспорили. Он упал. Я испугался и ушёл.
+— We argued. He fell. I got scared and left.
+
+— Люди не умирают от того, что падают.
+— People don't die just from falling.
+
+— Я сказал всё, что могу.
+— I've told you all I can.
+
+— Я хочу тебе верить. Но каждый раз, когда ты говоришь «всё», я вспоминаю, что Мише кто-то тоже сказал «всё» — и ушёл.
+— I want to believe you. But every time you say "all", I remember that someone said "that's all" to Misha too - and walked away.
+
+— Тогда дальше — с полицией.
+— Then from here on - with the police.
+
+— Ты ошибаешься.
+— You're wrong.
+
+— Я надеялся, что ошибаюсь.
+— I was hoping I was wrong.
+
+— Знаешь, зачем я сюда ходил? Не убийцу искать. Хотел найти того, кто видел его последним. Узнать, каким он был в тот вечер.
+— Do you know why I kept coming here? Not to find a killer. I wanted to find the one who saw him last. To find out what he was like that evening.
+
+— Теперь я знаю достаточно.
+— Now I know enough.
+
+— Спроси Алису. Она что-то знает. Это она дала ему журналы — и знала, куда он идёт.
+— Ask Alisa. She knows something. She's the one who gave him the logs - and she knew where he was going.
+
+— Ты только что сказал, что ничего не знаешь о той ночи. А теперь знаешь, чего хотела Алиса?
+— You just said you know nothing about that night. And now you know what Alisa wanted?
+
+Он уходит. Медленно.
+He leaves. Slowly.
+
+Вы выходите из-за кассы. Артём смотрит вам в спину.
+You step out from behind the register. Artyom watches your back.
+
+[Оставить флешку на кассе и уйти]
+[Leave the flash drive on the register and go]
+
+[Уйти]
+[Leave]
+
+Служебная дверь. Пандус. Дождь.
+The back door. The ramp. Rain.
+
+— Он пришёл ко мне. С флешкой. Он хотел, чтобы мы вместе пошли в полицию — рассказать про март. Про «Север». Я испугался.
+— He came to me. With the flash drive. He wanted us to go to the police together - to tell them about March. About Sever. I got scared.
+
+— Мы дрались за флешку. Я толкнул его. Он ударился. Я набрал скорую и сбросил.
+— We fought over the flash drive. I pushed him. He hit his head. I dialled the ambulance and hung up.
+
+— Потом я вернулся сюда. И продавал кофе до шести утра.
+— Then I came back here. And sold coffee until six in the morning.
+
+Артём отступает от кассы.
+Artyom steps back from the register.
+
+— Я каждую ночь приходил и рассказывал тебе о нём.
+— Every night I came here and told you about him.
+
+— Я знаю.
+— I know.
+
+— Нет. Ты не знаешь.
+— No. You don't.
+
+Флешка. Она всё ещё у вас.
+The flash drive. It's still with you.
+
+[Положить флешку на прилавок]
+[Put the flash drive on the counter]
+
+[Промолчать о ней]
+[Say nothing about it]
+
+— Здесь то, что он нёс. Это надо отдать. Его имя должно быть чистым.
+— This is what he was carrying. It has to be handed over. His name must be cleared.
+
+Артём долго смотрит на флешку. Потом на письмо.
+Artyom looks at the flash drive for a long time. Then at the letter.
+
+«Не делай из него чудовище, пока не узнаешь».
+"Don't make a monster out of him until you find out."
+
+— Он хотел, чтобы вы пошли вместе.
+— He wanted the two of you to go together.
+
+— Закрывай кассу. Пойдём.
+— Close the register. Let's go.
+
+Артём достаёт телефон и набирает номер.
+Artyom takes out his phone and dials a number.
+
+— Журналы в полицию отправил я. Без имени.
+— I sent the logs to the police. Without a name.
+
+— …Зачем? Чтобы мы тебя благодарили?
+— …Why? So we'd thank you?
+
+Журналов больше нет. Есть только то, что вы сказали.
+The logs are gone. There's only what you said.
+
+Белова с ордером. С ней двое в форме.
+Belova with a warrant. Two uniformed officers with her.
+
+— Обыск склада. Отойдите от кассы, пожалуйста.
+— A search of the warehouse. Step away from the register, please.
+
+Через сорок минут Белова выходит со склада. В пакете для улик — то, что вы прятали.
+Forty minutes later Belova comes out of the warehouse. In the evidence bag - what you were hiding.
+
+— Не уезжайте из города.
+— Don't leave town.
+
+Через сорок минут Белова выходит со склада. Пакет для улик пустой.
+Forty minutes later Belova comes out of the warehouse. The evidence bag is empty.
+
+— Пока всё.
+— That's all for now.
+
+Колокольчик. Это Орлов. За ним — Белова.
+The bell. It's Orlov. Belova behind him.
+
+Колокольчик. Никого. Ветер.
+The bell. Nobody. The wind.
+
+Артём больше не придёт.
+Artyom won't come again.
+
+Звонит телефон на кассе. Номер вы знаете.
+The phone at the register rings. You know the number.
+
+Вы набираете номер с карточки Гаврилова.
+You dial the number from Gavrilov's card.
+
+— Последнее предложение. Шестьсот. Завтра будет поздно.
+— Last offer. Six hundred. Tomorrow will be too late.
+
+— Слушаю. Надумали?
+— Listening. Made up your mind?
+
+«Да. Приезжайте».
+"Yes. Come over."
+
+Через пятнадцать минут у входа останавливается его машина. Конверт. Флешка.
+Fifteen minutes later his car stops at the entrance. An envelope. The flash drive.
+
+Визитка: «Орлов. Следственный отдел». Номер от руки на обороте.
+A business card: "Orlov. Investigations Department". A number handwritten on the back.
+
+[Набрать номер]
+[Dial the number]
+
+[Положить визитку обратно]
+[Put the card back]
+
+(сонный голос) — Орлов.
+(sleepy voice) — Orlov.
+
+— Это кассир. С Заводской. Я… хочу рассказать про четырнадцатое.
+— It's the cashier. From Zavodskaya. I… want to tell you about the fourteenth.
+
+(пауза) — Я буду через двадцать минут. Не закрывайтесь.
+(a pause) — I'll be there in twenty minutes. Don't close.
+
+Визитка ложится обратно под прилавок.
+The card goes back under the counter.
+
+Ваш шкафчик у кассы: сменная футболка, визитки, мобильный телефон.
+Your locker by the register: a spare T-shirt, business cards, your mobile phone.
+
+[Прочитать письмо]
+[Read the letter]
+
+[Перечитать письмо]
+[Read the letter again]
+
+[Спрятать письмо в шкафчик]
+[Hide the letter in the locker]
+
+[Достать письмо из шкафчика и прочитать]
+[Take the letter out of the locker and read it]
+
+[Уничтожить письмо]
+[Destroy the letter]
+
+[Сходить на склад за флешкой из коробки с тыквами]
+[Go to the warehouse for the flash drive in the pumpkin box]
+
+[Отнести флешку обратно на склад, в коробку]
+[Take the flash drive back to the warehouse, into the box]
+
+[Бросить флешку в мусорный пресс]
+[Throw the flash drive into the trash compactor]
+
+[Отправить флешку Орлову по почте, без имени]
+[Mail the flash drive to Orlov, without a name]
+
+[Позвонить Гаврилову]
+[Call Gavrilov]
+
+[Позвонить Орлову]
+[Call Orlov]
+
+[Закрыть]
+[Close]
+
+Письмо лежит в шкафчике, под сменной футболкой.
+The letter lies in the locker, under the spare T-shirt.
+
+Коробка из-под тыкв. На дне, под картонной прокладкой, — флешка.
+A pumpkin box. At the bottom, under a cardboard liner - the flash drive.
+
+Она лёгкая. Почти ничего не весит.
+It's light. It weighs almost nothing.
+
+Флешка снова на дне коробки, среди сотни таких же коробок.
+The flash drive is back at the bottom of the box, among a hundred boxes just like it.
+
+Бумага рвётся легко. Обрывки — в мусорный контейнер. Обратно уже не собрать.
+The paper tears easily. The scraps go into the trash bin. There's no putting it back together.
+
+Пресс опускается со скрипом. Внутри что-то тихо хрустит.
+The compactor comes down with a creak. Something inside crunches quietly.
+
+Правда о «Севере» больше не всплывёт.
+The truth about Sever will never come out now.
+
+Конверт, адрес с визитки, марка. Утром почтальон заберёт его из ящика у входа.
+An envelope, the address from the card, a stamp. In the morning the postman will collect it from the box by the entrance.
+
+Служебная дверь. На ней табличка, написанная от руки: «НЕ ОТКРЫВАТЬ. ГРУЗИМ С ПЕРЕДНЕГО ВХОДА».
+The back door. A handwritten sign on it: "DO NOT OPEN. LOADING AT THE FRONT ENTRANCE".
+
+Служебная дверь. За ней пандус.
+The back door. Behind it is the ramp.
+
+Снаружи у двери сидит рыжий кот. Смотрит на дверь.
+A ginger cat sits outside the door. He's looking at the door.
+
+[Открыть]
+[Open]
+
+[Покормить кота] ($3)
+[Feed the cat] ($3)
+
+[Прогнать кота]
+[Shoo the cat away]
+
+[Позвать: «Пломбир!»]
+[Call: "Sundae!"]
+
+[Выйти через служебную дверь и не вернуться]
+[Walk out through the back door and never come back]
+
+[Отойти]
+[Step away]
+
+Кот ест. Но смотрит на дверь, а не на вас.
+The cat eats. But he looks at the door, not at you.
+
+В кассе нет даже трёх долларов на корм.
+There isn't even three dollars in the register for cat food.
+
+Кот уходит. Завтра он снова будет здесь.
+The cat leaves. Tomorrow he'll be here again.
+
+Кот поднимает голову. Впервые смотрит не на дверь, а на вас.
+The cat raises his head. For the first time he looks not at the door, but at you.
+
+Потом трётся о ваши ноги. Становится немного теплее.
+Then he rubs against your legs. It gets a little warmer.
+
+Пандус. Дождь. За спиной — касса и гул холодильников.
+The ramp. Rain. Behind you - the register and the hum of the fridges.
+
+[Вернуться к кассе]
+[Go back to the register]
+
+Письмо Михаила
+Mikhail's letter
+
+[E] Служебная дверь (заперта)
+[E] The back door (locked)
+
+[E] Служебная дверь
+[E] The back door
+
+[E] Открыть шкафчик: письмо, визитки, телефон
+[E] Open the locker: the letter, business cards, the phone
+
+Ночь {0} · {1} ноября
+Night {0} · November {1}
+
+Акт I. Обычные ночи
+Act I. Ordinary Nights
+
+Акт II. Трещины
+Act II. Cracks
+
+Акт III. Решения
+Act III. Decisions
+

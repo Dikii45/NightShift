@@ -1,6 +1,7 @@
 package com.nightshift.game.story;
 
 import com.badlogic.gdx.utils.Array;
+import com.nightshift.game.res.Lang;
 
 import static com.nightshift.game.story.Nights.*;
 import static com.nightshift.game.story.StoryState.Clue.*;
@@ -178,14 +179,15 @@ class Endings {
     }
 
     private Scene f() {
-        StringBuilder table = new StringBuilder("чек на 02:17");
-        if (s.where(DVR) == Where.GIVEN) table.append(", кадры с камеры");
-        if (s.where(PHONE) == Where.GIVEN) table.append(", распечатку звонка: «02:34. Сто двенадцать. Четыре секунды»");
-        if (s.where(StoryState.Clue.RITA) == Where.GIVEN) table.append(", показания Риты");
-        if (s.where(DRIVE) == Where.GIVEN) table.append(", флешку из коробки из-под тыкв");
-        if (s.where(LETTER) == Where.GIVEN) table.append(", письмо Михаила");
+        Array<String> table = new Array<>();                 // что лежит на прилавке — через запятую
+        table.add(Lang.story("чек на 02:17"));
+        if (s.where(DVR) == Where.GIVEN) table.add(Lang.story("кадры с камеры"));
+        if (s.where(PHONE) == Where.GIVEN) table.add(Lang.story("распечатку звонка: «02:34. Сто двенадцать. Четыре секунды»"));
+        if (s.where(StoryState.Clue.RITA) == Where.GIVEN) table.add(Lang.story("показания Риты"));
+        if (s.where(DRIVE) == Where.GIVEN) table.add(Lang.story("флешку из коробки из-под тыкв"));
+        if (s.where(LETTER) == Where.GIVEN) table.add(Lang.story("письмо Михаила"));
         Scene scene = Scene.screen("end_f")
-            .text("Орлов и Белова в магазине. Орлов выкладывает на прилавок всё, что у них есть: " + table + ".");
+            .text(Lang.story("Орлов и Белова в магазине. Орлов выкладывает на прилавок всё, что у них есть: {0}.", table.toString(", ")));
         if (s.has("PARTIAL")) scene.say(ORLOV, "— Брату вы рассказали половину. Мы знаем вторую.");
         if (s.where(PHONE) == Where.GIVEN) {
             scene.say(ORLOV, "— Вы набрали скорую. И сбросили. Я двадцать лет на этой работе, и вот это — самое страшное, что я видел в деле. Не толчок. Вот эти четыре секунды.");
@@ -291,13 +293,13 @@ class Endings {
         String cat = s.has("READ_LETTER") ? "Пломбир" : "Рыжий кот";
         int artem = s.get(ARTEM_TRUST), rita = s.get(RITA_TRUST);
         if (e == Ending.I) {
-            lines.add(cat + " ушёл в темноту и больше не вернулся.");
+            lines.add(Lang.story("{0} ушёл в темноту и больше не вернулся.", Lang.story(cat)));
         } else if (artem <= 0 && rita <= 0 && !s.confessedTo("sam")) {
-            lines.add(cat + " остаётся сидеть у служебной двери. Новый кассир его не кормит.");
+            lines.add(Lang.story("{0} остаётся сидеть у служебной двери. Новый кассир его не кормит.", Lang.story(cat)));
         } else if (artem >= rita) {
-            lines.add(cat + " теперь живёт у Артёма. Спит на подоконнике и смотрит на улицу.");
+            lines.add(Lang.story("{0} теперь живёт у Артёма. Спит на подоконнике и смотрит на улицу.", Lang.story(cat)));
         } else {
-            lines.add(cat + " теперь ездит с Ритой. Сидит на переднем сиденье и не любит пассажиров.");
+            lines.add(Lang.story("{0} теперь ездит с Ритой. Сидит на переднем сиденье и не любит пассажиров.", Lang.story(cat)));
         }
 
         if (s.has("LIE_RITA") && truthOut) {
@@ -315,7 +317,8 @@ class Endings {
 
         Scene scene = Scene.screen("epilogue_now");
         for (String line : lines) scene.text(line);
-        String title = e == Ending.E && s.has("E_TOLD") ? Ending.B.title + " (поздно)" : e.title;
-        return scene.say("Конец", "Концовка «" + title + "».\n\nСмена окончена. Спасибо, что отработали «Ночную смену» до конца.");
+        String title = e == Ending.E && s.has("E_TOLD") ? Lang.story("{0} (поздно)", Lang.story(Ending.B.title)) : Lang.story(e.title);
+        return scene.say("Конец", Lang.story("Концовка «{0}».", title) + "\n\n"
+            + Lang.story("Смена окончена. Спасибо, что отработали «Ночную смену» до конца."));
     }
 }

@@ -43,11 +43,13 @@ class PlaythroughTest {
     }
 
     /** What one playthrough went through. */
-    private static final class Run {
+    static final class Run {
         final Shop shop;
         final MapPreferences save = new MapPreferences();
         final Set<String> scenes = new LinkedHashSet<>();
         final List<String> brokenLinks = new ArrayList<>();
+        /** Every text the screen showed during scenes: lines, names, choices (StoryLanguageTest looks here). */
+        final Set<String> shown = new LinkedHashSet<>();
 
         Run() {
             shop = new Shop(Headless.art(), Headless.sounds(), new AutoControls(), save, true);
@@ -99,7 +101,7 @@ class PlaythroughTest {
     // ---------------------------------------------------------------- the player
 
     /** Plays with this seed until the story is over, or until night {@code untilNight} begins. */
-    private static Run play(long seed, int untilNight) throws Exception {
+    static Run play(long seed, int untilNight) throws Exception {
         MathUtils.random.setSeed(seed);                 // покупатели, гости — всё случайное в игре повторяется
         Random choices = new Random(seed);
         Run run = new Run();
@@ -115,6 +117,7 @@ class PlaythroughTest {
             if (story.isBusy()) {
                 Scene scene = story.getScene();
                 if (run.scenes.add(scene.getId())) checkLinks(scene, run.brokenLinks);
+                remember(story, run.shown);
                 story.tick(STEP);
                 if (!story.isBusy()) continue;
                 Array<Scene.Choice> open = story.getChoices();
@@ -144,6 +147,19 @@ class PlaythroughTest {
         }
         fail("seed " + seed + ": the story didn't end in " + MAX_STEPS + " frames (night " + shop.getNight() + ")");
         return run;
+    }
+
+    /** What the screen shows right now in the scene: who speaks, the line, the answer, the choices, the guest's name. */
+    private static void remember(Story story, Set<String> shown) {
+        Scene.Node node = story.getNode();
+        if (node == null) return;
+        if (node.getSpeaker() != null) shown.add(node.getSpeaker());
+        if (node.getText() != null) shown.add(node.getText());
+        if (story.getEcho() != null) shown.add(story.getEcho());
+        for (Scene.Choice c : story.getChoices()) shown.add(c.getText());
+        if (story.getGuest() != null && story.getGuest().getDisplayName() != null) {
+            shown.add(com.nightshift.game.res.Lang.story(story.getGuest().getDisplayName()));
+        }
     }
 
     /**

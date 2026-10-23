@@ -2,6 +2,7 @@ package com.nightshift.game.story;
 
 import com.nightshift.game.Shop;
 import com.nightshift.game.people.Customer;
+import com.nightshift.game.res.Lang;
 import com.nightshift.game.world.Product;
 
 import com.badlogic.gdx.Preferences;
@@ -398,13 +399,13 @@ public class Story {
 
     /** Big title of the night's start screen and the line under it. */
     public String title() {
-        return "Ночь " + night + " · " + (3 + night) + " ноября";
+        return Lang.story("Ночь {0} · {1} ноября", night, 3 + night);
     }
 
     public String subtitle() {
-        if (night <= 5) return "Акт I. Обычные ночи";
-        if (night <= 9) return "Акт II. Трещины";
-        return "Акт III. Решения";
+        if (night <= 5) return Lang.story("Акт I. Обычные ночи");
+        if (night <= 9) return Lang.story("Акт II. Трещины");
+        return Lang.story("Акт III. Решения");
     }
 
     // ---------------------------------------------------------------- saving
